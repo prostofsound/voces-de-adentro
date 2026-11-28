@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="archivo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prueba con tus páginas · Voces de Adentro</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="sitio">
+<header id="cab">
+  <div class="marca">
+    <a class="logo" href="index.html" style="text-decoration:none">VA</a>
+    <div><div class="titulo">Voces de Adentro</div><div class="lema">Documentos históricos venezolanos · OCR revisado por personas</div></div>
+  </div>
+  <span class="sello"></span>
+</header>
+<nav id="pasos">
+  <a class="seccion" href="index.html">Archivo</a>
+  <a class="seccion" href="revisar.html">Revisar</a>
+  <a class="seccion activo" href="subir.html">Prueba con tus páginas</a>
+  <span class="miga">Prueba con tus páginas › <span id="miga-pag"></span></span>
+</nav>
+<div id="cuerpo">
+  <aside id="lateral">
+    <div class="caja-l">
+      <h3>Página</h3>
+      <select id="pag" aria-label="Página"></select>
+      <div id="ajustes" style="margin-top:8px">
+        <label>Umbral de confianza: <b id="umbral-v"></b><br><input type="range" id="umbral" min="0" max="100" step="5" style="width:100%"></label>
+      </div>
+    </div>
+    <div class="caja-l" id="caja-ref" hidden>
+      <h3>Comparar con el archivo</h3>
+      <label class="ayuda" for="ref">Esta página corresponde a:</label>
+      <select id="ref"><option value="">ninguna</option></select>
+    </div>
+    <div class="caja-l">
+      <h3>Marcadas</h3>
+      <span class="contador" id="contador"><b>0</b><b>0</b><b>0</b><b>0</b></span>
+    </div>
+    <div class="caja-l">
+      <h3>Colores</h3>
+      <div class="leyenda"><span class="roja">confianza baja y fuera del diccionario</span><span class="naranja">fuera del diccionario</span><span class="usuario">marcada por ti</span></div>
+    </div>
+    <div class="caja-l oculto">
+      <h3>Cómo funciona</h3>
+      <ul>
+        <li>Sube imágenes o PDF y anota de dónde vienen.</li>
+        <li>El OCR corre en tu navegador: tus archivos no se suben a ningún servidor.</li>
+        <li>Marca y corrige las palabras dudosas.</li>
+        <li>Descarga un ZIP con los textos, los metadatos y su procedencia.</li>
+      </ul>
+    </div>
+  </aside>
+  <main id="app">
+    <nav class="subpasos"><a data-paso="1" class="activo">1. Subir</a><a data-paso="2">2. Marcar errores</a><a data-paso="3">3. Corregir</a><a data-paso="4">4. Descargar y comparar</a></nav>
+    <h2 id="titulo-paso">Paso 1 de 4: subir documentos</h2>
+
+    <!-- ===== Paso 1: subir ===== -->
+    <div id="p1">
+      <div class="sesion" id="sesion" hidden>
+        Tienes una revisión guardada en este navegador (<span id="sesion-n"></span>).
+        <button class="prim" id="sesion-seguir">Continuar</button>
+        <button id="sesion-borrar">Descartarla y empezar otra</button>
+      </div>
+      <p class="ayuda">Toma una foto de una página con tu móvil o sube imágenes o PDF. Todo ocurre en tu navegador: los archivos no se guardan en ningún servidor ni en el repositorio. Para comparar con el archivo, fotografía una de sus páginas (con permiso para capturarla).</p>
+      <label class="boton-foto">📷 Tomar una foto con el móvil<input type="file" id="camara" accept="image/*" capture="environment"></label>
+      <p class="ayuda" style="margin:0 0 6px">Consejos: buena luz sin sombras, la página plana y entera en el cuadro, el móvil paralelo a la hoja.</p>
+      <label class="zona" id="zona">
+        <b>O arrastra aquí tus archivos</b><br>o elígelos (PDF, JPG, PNG o WEBP)
+        <input type="file" id="archivos" multiple accept=".pdf,application/pdf,image/jpeg,image/png,image/webp,image/gif,image/bmp">
+      </label>
+      <ul class="archivos" id="lista-archivos"></ul>
+      <p class="ayuda" style="margin-top:8px">¿Solo quieres probar? <button id="ejemplo">Usar la página de ejemplo</button></p>
+
+      <fieldset>
+        <legend>Procedencia del documento</legend>
+        <p class="ayuda" style="margin-top:0">Estos datos viajan con los textos en todos los archivos que descargues. Rellena lo que sepas: cuanto más completo, más fácil será citar y verificar el original.</p>
+        <div class="form">
+          <label for="m-titulo">Título del documento</label><input id="m-titulo" placeholder="p. ej. El Venezolano, n.º 230">
+          <label for="m-fecha">Fecha del documento</label><input id="m-fecha" placeholder="p. ej. 1845-03-12 o «marzo de 1845»">
+          <label for="m-autor">Autor o editor</label><input id="m-autor" placeholder="si se conoce">
+          <label for="m-archivo">Archivo o institución</label><input id="m-archivo" placeholder="quién conserva el original">
+          <label for="m-coleccion">Colección</label><input id="m-coleccion" placeholder="nombre de la colección o fondo">
+          <label for="m-id">Identificador en el archivo</label><input id="m-id" placeholder="signatura, número de pieza…">
+          <label for="m-url">Enlace al original</label><input id="m-url" type="url" placeholder="https://…">
+          <label for="m-licencia">Licencia del original</label>
+          <select id="m-licencia">
+            <option value="">No la sé todavía</option>
+            <option>CC BY-SA 4.0</option><option>CC BY 4.0</option><option>CC BY-NC-SA 4.0</option>
+            <option>CC0 1.0</option><option>Dominio público</option><option value="otra">Otra (escríbela en Notas)</option>
+          </select>
+          <label for="m-captura">Cómo se capturó</label>
+          <select id="m-captura"><option>foto con móvil</option><option>escaneo</option><option>descarga de un archivo digital</option><option>otro</option></select>
+          <label for="m-persona">Quién revisa</label><input id="m-persona" placeholder="tu nombre o alias (opcional)">
+          <label for="m-notas">Notas</label><textarea id="m-notas" placeholder="estado del original, páginas que faltan, etc."></textarea>
+        </div>
+      </fieldset>
+
+      <div class="barra">
+        <button class="prim" id="ocr">Hacer el OCR</button>
+        <span class="ayuda" id="ocr-nota">La primera vez se descargan los modelos de Tesseract (unos 23 MB). Después quedan guardados en tu navegador.</span>
+      </div>
+      <div id="progreso" hidden><progress id="barra-ocr" max="1" value="0"></progress><div class="ayuda" id="progreso-txt"></div></div>
+    </div>
+
+    <!-- ===== Paso 2: marcar ===== -->
+    <div id="p2" hidden>
+      <p class="ayuda">Haz clic en una palabra (en el texto o en la imagen) para <b>marcarla</b> como error o <b>quitarle</b> la marca. <span id="cuenta"></span> Tu avance se guarda en este navegador.</p>
+      <div class="cols"><div class="lienzo" id="lienzo"><img id="img" alt="Página escaneada"></div><div class="texto" id="texto"></div></div>
+      <div class="barra" style="margin-top:14px"><button class="prim" id="sig">Siguiente: corregir las palabras marcadas →</button></div>
+    </div>
+
+    <!-- ===== Paso 3: corregir ===== -->
+    <div id="p3" hidden>
+      <div class="barra"><button id="volver">← Volver a marcar</button><span class="ayuda">Escribe la forma correcta. Si la palabra estaba bien, déjala igual.</span></div>
+      <div id="lista"></div>
+      <div class="barra" style="margin-top:14px">
+        <button class="prim" id="sig2">Siguiente página →</button>
+        <button id="a-descargar">Ir a descargar</button>
+        <button id="borrar">Empezar de nuevo esta página</button>
+      </div>
+    </div>
+
+    <!-- ===== Paso 4: descargar ===== -->
+    <div id="p4" hidden>
+      <p class="ayuda">Revisa el resumen y descarga el paquete. Puedes volver a los pasos anteriores y descargar otra vez cuando quieras.</p>
+      <table class="resumen" id="resumen"></table>
+      <div id="comparacion" hidden>
+        <p class="ayuda" style="margin-bottom:2px"><b>Comparación con el flujo de OCR del archivo</b></p>
+        <table class="comparacion" id="tabla-comp"></table>
+        <p class="ayuda" id="nota-comp"></p>
+      </div>
+      <p class="ayuda" style="margin-bottom:2px"><b>Cita sugerida</b></p>
+      <div class="cita" id="cita"></div>
+      <label class="ayuda"><input type="checkbox" id="con-imagenes"> Incluir las imágenes de las páginas (el ZIP pesa más)</label>
+      <div class="barra" style="margin-top:12px">
+        <button class="prim" id="exportar">Descargar el paquete (ZIP)</button>
+        <a id="enlace-zip" hidden>Si no se descargó, haz clic aquí</a>
+      </div>
+      <div class="aviso" id="aviso" hidden></div>
+      <p class="ayuda">El ZIP trae: <code>LEEME.txt</code>, <code>metadatos.json</code> (documento, procedencia y proceso), <code>texto_corregido.txt</code>, <code>texto_ocr_sin_revisar.txt</code>, <code>registro_cambios.csv</code> y, en <code>paginas/</code>, un TXT y un JSON por página con cada palabra, su forma del OCR, su corrección, su confianza y su posición.</p>
+    </div>
+  </main>
+</div>
+<script src="lib/tesseract/tesseract.min.js"></script>
+<script src="lib/nspell.min.js"></script>
+<script src="lib/fflate.min.js"></script>
+<script>
+// ======================= Configuración (igual que ocr/config.json) =======================
+const CFG = {
+  version: '2.0.0',
+  idiomas: ['spa', 'spa_old'],
+  umbral: 70,
+  ampliacion: 'auto',            // ×3 si la imagen mide menos de 1500 px de ancho
+  dpi_pdf: 300,
+  ancho_max_web: 1600,
+  sospechosas: ['do', 'so', 'cn', 'on'],
+  permitidas: ['sres', 'sr', 'sra', 'd', 'dr', 'dna', 'ud', 'vd', 'etc'],
+  modelos: 'tessdata_best (spa + spa_old)',
+  // Se prueban en orden: copia del propio sitio y, si no está, las de GitHub.
+  rutas_modelos: ['lib/tessdata', 'https://cdn.jsdelivr.net/gh/tesseract-ocr/tessdata_best@main', 'https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/main'],
+  diccionario: 'lib/diccionario/es_VE',
+  versiones: {tesseract_js: '5.1.1', tesseract_core: 'tesseract.js-core 5.1.1', pdf_js: '4.10.38', nspell: '2.1.5', fflate: '0.8.2'}
+};
+const $ = id => document.getElementById(id);
+const COLOR = {roja:'#e00000', naranja:'#f08c00', usuario:'#1f5fbf'};
+const AJUSTES = new URLSearchParams(location.search).has('ajustes');
+if (AJUSTES) document.body.classList.add('ajustes');
+const CAMPOS = ['titulo','fecha','autor','archivo','coleccion','id','url','licencia','captura','persona','notas'];
+
+let paginas = [];      // [{nombre, origen, ancho, alto, blob, palabras, procesado, estado}]
+let originales = [];   // [{nombre, tipo, bytes, sha256, paginas}]
+let pg = null, estado = null, paso = 1;
+let pendientes = [];   // archivos elegidos y aún sin OCR
+
+// ======================= Utilidades =======================
+const sinTildes = s => s.normalize('NFD').replace(/\p{Mn}/gu, '');
+const PUNT = '.,;:()[]¿?¡!«»"“”\'‘’';
+const limpiar = w => { let a = 0, b = w.length; while (a < b && PUNT.includes(w[a])) a++; while (b > a && PUNT.includes(w[b-1])) b--; return w.slice(a, b); };
+const ahora = () => new Date().toISOString();
+async function sha256(buf){ const h = await crypto.subtle.digest('SHA-256', buf); return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2,'0')).join(''); }
+function metadatos(){ const m = {}; CAMPOS.forEach(k => m[k] = $('m-' + k).value.trim()); return m; }
+function ponerMetadatos(m){ CAMPOS.forEach(k => { if (m && m[k] != null) $('m-' + k).value = m[k]; }); }
+
+// ======================= Guardado en el navegador (IndexedDB) =======================
+const BD = new Promise((ok, mal) => { const r = indexedDB.open('voces-de-adentro', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('sesion'); r.onsuccess = () => ok(r.result); r.onerror = () => mal(r.error); });
+async function bd(modo, f){ const db = await BD; return new Promise((ok, mal) => { const t = db.transaction('sesion', modo); const r = f(t.objectStore('sesion')); t.oncomplete = () => ok(r && r.result); t.onerror = () => mal(t.error); }); }
+let temporizador = null;
+function guardarEstado(){ clearTimeout(temporizador); temporizador = setTimeout(guardarYa, 400); }
+function guardarYa(){
+  const datos = {metadatos: metadatos(), originales: originales.map(({bytes, ...o}) => o),
+                 paginas: paginas.map(({url, ...p}) => p), actual: pg ? pg.nombre : null};
+  bd('readwrite', s => s.put(datos, 'actual')).catch(e => console.warn('No se pudo guardar', e));
+}
+CAMPOS.forEach(k => $('m-' + k).addEventListener('input', () => { guardarEstado(); if (paso === 4) resumen(); }));
+
+// ======================= Diccionario y marcado (igual que ocr/marcas.py) =======================
+let dicPromesa = null;
+function diccionario(){
+  return dicPromesa ||= Promise.all(['aff','dic'].map(e => fetch(CFG.diccionario + '.' + e).then(r => { if (!r.ok) throw new Error('diccionario ' + r.status); return r.text(); })))
+    .then(([aff, dic]) => nspell(aff, dic));
+}
+const TILDE = {a:'á', e:'é', i:'í', o:'ó', u:'ú'};
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+function enDiccionario(palabra, dic){
+  const base = sinTildes(palabra.toLowerCase());
+  const c = new Set([palabra, palabra.toLowerCase(), base, cap(base)]);
+  [...base].forEach((ch, i) => { if (TILDE[ch]){ const con = base.slice(0,i) + TILDE[ch] + base.slice(i+1); c.add(con); c.add(cap(con)); } });
+  return [...c].some(w => dic.correct(w));
+}
+function marcar(palabras, umbral, dic){
+  const permitidas = new Set(CFG.permitidas.map(w => sinTildes(w.toLowerCase())));
+  const sospechosas = new Set(CFG.sospechosas);
+  const n = palabras.length, unida = new Array(n).fill(null);
+  palabras.forEach((p, i) => {
+    const t = limpiar(p.texto);
+    if (t.endsWith('-') && i + 1 < n && palabras[i+1].linea.join() !== p.linea.join())
+      unida[i] = unida[i+1] = t.slice(0, -1) + limpiar(palabras[i+1].texto);
+  });
+  palabras.forEach((p, i) => {
+    const t = unida[i] || limpiar(p.texto).replace(/-+$/, '');
+    const k = sinTildes(t.toLowerCase());
+    Object.assign(p, {marca: null, motivo: '', fuera: false, mayus: false});
+    if (!/\p{L}/u.test(k) || /\d/.test(k)) return;
+    const sospechosa = sospechosas.has(k);
+    const fuera = sospechosa || (!permitidas.has(k) && !enDiccionario(t, dic));
+    const baja = p.conf < umbral, mayus = t[0] !== t[0].toLowerCase();
+    p.fuera = fuera; p.mayus = mayus;
+    if (fuera && baja){ p.marca = 'roja'; p.motivo = 'confianza baja y no está en el diccionario'; }
+    else if (fuera && !mayus){ p.marca = 'naranja'; p.motivo = sospechosa ? 'palabra sospechosa' : 'no está en el diccionario'; }
+  });
+  return palabras;
+}
+
+// ======================= OCR =======================
+let workerPromesa = null, alProgresar = () => {};
+async function crearWorker(){
+  let ultimoError = null;
+  for (const ruta of CFG.rutas_modelos){
+    try {
+      const w = await Tesseract.createWorker(CFG.idiomas, 1, {
+        workerPath: 'lib/tesseract/worker.min.js', corePath: 'lib/tesseract/', langPath: ruta, gzip: false,
+        logger: m => alProgresar(m)});
+      await w.setParameters({tessedit_pageseg_mode: '3', user_defined_dpi: '300', preserve_interword_spaces: '0'});
+      CFG.ruta_modelos_usada = ruta;
+      return w;
+    } catch(e){ ultimoError = e; console.warn('Modelos no disponibles en', ruta, e); }
+  }
+  throw new Error('No se pudieron cargar los modelos de Tesseract (' + ultimoError + ')');
+}
+const worker = () => workerPromesa ||= crearWorker().catch(e => { workerPromesa = null; throw e; });
+
+// Imagen de entrada (canvas) → gris, ampliación y autocontraste 1 % (como ocr/ocr_paginas.py)
+function preparar(fuente, ancho, alto){
+  const escala = CFG.ampliacion === 'auto' ? (ancho < 1500 ? 3 : 1) : CFG.ampliacion;
+  const cv = document.createElement('canvas'); cv.width = Math.round(ancho * escala); cv.height = Math.round(alto * escala);
+  const ctx = cv.getContext('2d', {willReadFrequently: true});
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(fuente, 0, 0, cv.width, cv.height);
+  const im = ctx.getImageData(0, 0, cv.width, cv.height), d = im.data, hist = new Uint32Array(256), N = cv.width * cv.height;
+  for (let i = 0; i < d.length; i += 4){ const g = Math.round(d[i]*0.299 + d[i+1]*0.587 + d[i+2]*0.114); d[i] = g; hist[g]++; }
+  let lo = 0, hi = 255, acc = 0;
+  for (acc = 0; lo < 255 && (acc += hist[lo]) <= N * 0.01; lo++);
+  for (acc = 0; hi > 0 && (acc += hist[hi]) <= N * 0.01; hi--);
+  const k = hi > lo ? 255 / (hi - lo) : 1;
+  for (let i = 0; i < d.length; i += 4){ const g = hi > lo ? Math.max(0, Math.min(255, Math.round((d[i] - lo) * k))) : d[i]; d[i] = d[i+1] = d[i+2] = g; d[i+3] = 255; }
+  ctx.putImageData(im, 0, 0);
+  return {cv, escala};
+}
+function leerTSV(tsv, escala){
+  const palabras = [];
+  for (const fila of tsv.split('\n')){
+    const c = fila.split('\t');
+    if (c.length < 12 || c[0] !== '5') continue;
+    const texto = c.slice(11).join('\t').trim();
+    if (!texto) continue;
+    palabras.push({texto, conf: Math.round(parseFloat(c[10]) * 10) / 10, linea: [+c[2], +c[3], +c[4]],
+                   caja: [+c[6], +c[7], +c[8], +c[9]].map(v => v / escala)});
+  }
+  return palabras;
+}
+async function aJPG(fuente, ancho, alto){
+  const f = Math.min(1, CFG.ancho_max_web / ancho);
+  const cv = document.createElement('canvas'); cv.width = Math.round(ancho * f); cv.height = Math.round(alto * f);
+  const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.imageSmoothingQuality = 'high'; ctx.drawImage(fuente, 0, 0, cv.width, cv.height);
+  const blob = await new Promise(ok => cv.toBlob(ok, 'image/jpeg', 0.88));
+  return {blob, f, ancho: cv.width, alto: cv.height};
+}
+async function procesarImagen(fuente, ancho, alto, nombre, origen){
+  const t = performance.now();
+  const {cv, escala} = preparar(fuente, ancho, alto);
+  const w = await worker();
+  const r = await w.recognize(cv, {}, {tsv: true, text: false, blocks: false, hocr: false});
+  const palabras = leerTSV(r.data.tsv, escala);
+  marcar(palabras, CFG.umbral, await diccionario());
+  const web = await aJPG(fuente, ancho, alto);
+  palabras.forEach(p => p.caja = p.caja.map(v => Math.round(v * web.f)));
+  return {nombre, origen, ancho: web.ancho, alto: web.alto, blob: web.blob, palabras,
+          procesado: {fecha: ahora(), ancho_original: ancho, alto_original: alto, ampliacion: escala,
+                      segundos: Math.round((performance.now() - t) / 100) / 10},
+          estado: {umbral: CFG.umbral, cambios: {}}};
+}
+let pdfjs = null;
+async function cargarPdfjs(){
+  if (!pdfjs){ pdfjs = await import('./lib/pdfjs/pdf.min.mjs'); pdfjs.GlobalWorkerOptions.workerSrc = 'lib/pdfjs/pdf.worker.min.mjs'; }
+  return pdfjs;
+}
+function nombreUnico(base){
+  base = base.replace(/[^\p{L}\p{N}_.-]+/gu, '_');
+  let n = base, i = 2; const usados = new Set(paginas.map(p => p.nombre));
+  while (usados.has(n)) n = base + '_' + i++;
+  return n;
+}
+
+// ======================= Paso 1: subir =======================
+function mostrarPendientes(){
+  const L = $('lista-archivos'); L.innerHTML = '';
+  pendientes.forEach(a => { const li = document.createElement('li'); li.className = a.clase || '';
+    li.innerHTML = '<span></span><span class="est"></span>'; li.firstChild.textContent = a.file.name + ' (' + Math.round(a.file.size/1024) + ' KB)';
+    li.lastChild.textContent = a.estado || 'listo para el OCR'; L.appendChild(li); });
+}
+function agregar(files){
+  for (const f of files){
+    if (!/\.(pdf|jpe?g|png|webp|gif|bmp)$/i.test(f.name)){ pendientes.push({file: f, estado: 'formato no admitido (usa PDF, JPG o PNG)', clase: 'error', malo: true}); continue; }
+    pendientes.push({file: f});
+  }
+  mostrarPendientes();
+}
+$('archivos').onchange = e => { agregar(e.target.files); e.target.value = ''; };
+$('camara').onchange = e => {
+  // El móvil nombra todas las fotos igual (image.jpg): les damos un nombre con la hora
+  const t = new Date().toISOString().slice(0, 19).replace(/[-:]/g, '').replace('T', '_');
+  agregar([...e.target.files].map((f, k) => new File([f], `foto_${t}${k ? '_' + k : ''}.${(f.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg')}`, {type: f.type, lastModified: f.lastModified})));
+  $('m-captura').value = 'foto con móvil'; guardarEstado(); e.target.value = '';
+};
+const zona = $('zona');
+zona.ondragover = e => { e.preventDefault(); zona.classList.add('encima'); };
+zona.ondragleave = () => zona.classList.remove('encima');
+zona.ondrop = e => { e.preventDefault(); zona.classList.remove('encima'); agregar(e.dataTransfer.files); };
+$('ejemplo').onclick = async () => {
+  const b = await (await fetch('ejemplo/muestra.jpg')).blob();
+  agregar([new File([b], 'muestra.jpg', {type: 'image/jpeg'})]);
+};
+
+$('ocr').onclick = async () => {
+  const cola = pendientes.filter(a => !a.malo && !a.hecho);
+  if (!cola.length){ $('progreso').hidden = false; $('progreso-txt').textContent = 'Primero elige uno o más archivos.'; return; }
+  $('ocr').disabled = true; $('progreso').hidden = false; $('sesion').hidden = true;
+  const barra = $('barra-ocr'), txt = $('progreso-txt');
+  let total = 0, hechas = 0, fase = '';
+  const pintar = (extra) => { txt.textContent = fase + (extra ? ' · ' + extra : ''); };
+  alProgresar = m => {
+    if (m.status === 'recognizing text'){ barra.value = (hechas + m.progress) / Math.max(total, 1); }
+    else if (/loading|initializ/.test(m.status)) pintar(m.status.replace('loading language traineddata', 'descargando modelos').replace('initializing api', 'preparando Tesseract').replace('initializing tesseract', 'preparando Tesseract').replace('loading tesseract core', 'cargando Tesseract') + (m.progress ? ' ' + Math.round(m.progress * 100) + ' %' : ''));
+  };
+  try {
+    fase = 'Preparando Tesseract y el diccionario…'; pintar();
+    await Promise.all([worker(), diccionario()]);
+    for (const a of cola){
+      a.estado = 'procesando…'; mostrarPendientes();
+      const buf = await a.file.arrayBuffer();
+      const orig = {nombre: a.file.name, tipo: a.file.type || (a.file.name.endsWith('.pdf') ? 'application/pdf' : ''), bytes: a.file.size,
+                    sha256: await sha256(buf), modificado: a.file.lastModified ? new Date(a.file.lastModified).toISOString() : null, paginas: 1, cargado: ahora()};
+      const base = a.file.name.replace(/\.[^.]+$/, '');
+      try {
+        if (/\.pdf$/i.test(a.file.name)){
+          const lib = await cargarPdfjs();
+          const doc = await lib.getDocument({data: new Uint8Array(buf)}).promise;
+          orig.paginas = doc.numPages; total += doc.numPages;
+          for (let i = 1; i <= doc.numPages; i++){
+            fase = `${a.file.name}: página ${i} de ${doc.numPages}`; pintar();
+            const page = await doc.getPage(i), vp = page.getViewport({scale: CFG.dpi_pdf / 72});
+            const cv = document.createElement('canvas'); cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+            await page.render({canvasContext: cv.getContext('2d'), viewport: vp, background: '#ffffff'}).promise;
+            const nombre = nombreUnico(base + '_p' + String(i).padStart(3, '0'));
+            paginas.push(await procesarImagen(cv, cv.width, cv.height, nombre, {archivo: a.file.name, sha256: orig.sha256, pagina: i, paginas: doc.numPages, render: `pdf.js ${CFG.versiones.pdf_js}, ${CFG.dpi_pdf} ppp`}));
+            hechas++; refrescarSelector(); guardarEstado();
+            cv.width = cv.height = 0; page.cleanup();
+          }
+          doc.destroy();
+        } else {
+          total += 1; fase = a.file.name; pintar();
+          const bmp = await createImageBitmap(a.file);
+          paginas.push(await procesarImagen(bmp, bmp.width, bmp.height, nombreUnico(base), {archivo: a.file.name, sha256: orig.sha256, pagina: null, paginas: 1, render: 'imagen original'}));
+          bmp.close(); hechas++; refrescarSelector(); guardarEstado();
+        }
+        originales.push(orig); a.hecho = true; a.estado = 'listo ✓'; a.clase = 'ok';
+      } catch(e){ console.error(e); a.estado = 'error: ' + (e.message || e); a.clase = 'error'; a.malo = true; }
+      mostrarPendientes();
+    }
+    barra.value = 1; fase = `Listo: ${paginas.length} página(s) con OCR.`; pintar();
+    guardarYa();
+    if (paginas.length){ elegir(paginas[paginas.length - hechas] || paginas[0]); mostrar(2); }
+  } catch(e){ console.error(e); fase = 'No se pudo hacer el OCR: ' + (e.message || e); pintar(); }
+  finally { $('ocr').disabled = false; }
+};
+
+// ======================= Selector de páginas y navegación =======================
+function refrescarSelector(){
+  const s = $('pag'), v = s.value; s.innerHTML = '';
+  paginas.forEach(p => { const o = document.createElement('option'); o.value = p.nombre; o.textContent = p.nombre; s.appendChild(o); });
+  if (v && paginas.some(p => p.nombre === v)) s.value = v;
+  document.querySelectorAll('.subpasos a').forEach(a => a.classList.toggle('inactivo', +a.dataset.paso > 1 && !paginas.length));
+}
+function elegir(p){
+  pg = p; estado = p.estado;
+  if (!AJUSTES) estado.umbral = CFG.umbral;
+  $('umbral').value = estado.umbral; $('umbral-v').textContent = estado.umbral;
+  $('pag').value = p.nombre; $('miga-pag').textContent = p.nombre;
+  $('ref').value = p.referencia || '';
+  if (!p.url) p.url = URL.createObjectURL(p.blob);
+  $('img').src = p.url;
+}
+const TITULOS = {1: 'Paso 1 de 4: tomar o subir páginas', 2: 'Paso 2 de 4: marcar errores', 3: 'Paso 3 de 4: corregir', 4: 'Paso 4 de 4: descargar y comparar'};
+async function mostrar(n){
+  if (n > 1 && !paginas.length) return;
+  paso = n;
+  [1,2,3,4].forEach(i => $('p' + i).hidden = i !== n);
+  document.querySelectorAll('.subpasos a').forEach(a => a.classList.toggle('activo', +a.dataset.paso === n));
+  $('titulo-paso').textContent = TITULOS[n];
+  $('aviso').hidden = true;
+  if (n === 2 || n === 3){ await $('img').decode().catch(() => {}); }
+  if (n === 2) dibujar(); else if (n === 3) lista(); else if (n === 4) resumen();
+  if (pg) contar();
+}
+$('pag').onchange = () => { const p = paginas.find(q => q.nombre === $('pag').value); if (p){ elegir(p); mostrar(paso === 1 || paso === 4 ? 2 : paso); guardarEstado(); } };
+document.querySelectorAll('.subpasos a').forEach(a => a.onclick = () => mostrar(+a.dataset.paso));
+
+// ======================= Pasos 2 y 3: revisar (igual que antes) =======================
+function marcaAuto(p, u){
+  if (p.fuera && p.conf < u) return 'roja';
+  if (p.fuera && !p.mayus) return 'naranja';
+  return null;
+}
+function marcaActual(i, p = pg){ const c = p.estado.cambios[i]; return (c && 'm' in c) ? c.m : marcaAuto(p.palabras[i], p.estado.umbral); }
+function correccion(i, p = pg){ const c = p.estado.cambios[i]; return (c && 'c' in c) ? c.c : p.palabras[i].texto; }
+function cambiar(i, obj){ estado.cambios[i] = Object.assign(estado.cambios[i] || {}, obj); guardarEstado(); }
+function alternar(i){
+  const auto = marcaAuto(pg.palabras[i], estado.umbral);
+  cambiar(i, {m: marcaActual(i) ? null : (auto || 'usuario')});
+  dibujar();
+}
+function contar(){
+  const n = pg.palabras.filter((p, i) => marcaActual(i)).length;
+  $('cuenta').textContent = n + ' palabra(s) marcada(s).';
+  $('contador').innerHTML = String(n).padStart(4, '0').split('').map(d => '<b>' + d + '</b>').join('');
+}
+function dibujar(){
+  const lz = $('lienzo'); lz.querySelectorAll('.caja').forEach(e => e.remove());
+  const tx = $('texto'); tx.innerHTML = '';
+  let ant = null;
+  pg.palabras.forEach((p, i) => {
+    if (ant){
+      if (p.linea.join() !== ant.join()){
+        tx.appendChild(document.createElement('br'));
+        if (p.linea[0] !== ant[0] || p.linea[1] !== ant[1]) tx.appendChild(document.createElement('br'));
+      } else tx.appendChild(document.createTextNode(' '));
+    }
+    const m = marcaActual(i), corr = correccion(i);
+    const s = document.createElement('span'); s.textContent = corr;
+    s.title = 'confianza ' + Math.round(p.conf) + (p.motivo ? ' · ' + p.motivo : '') + (corr !== p.texto ? ' · OCR: ' + p.texto : '');
+    if (corr !== p.texto) s.classList.add('cambiada');
+    if (m){
+      s.classList.add(m);
+      const [x,y,w,h] = p.caja, c = document.createElement('div'); c.className = 'caja';
+      Object.assign(c.style, {left:(x-2)/pg.ancho*100+'%', top:(y-2)/pg.alto*100+'%', width:(w+4)/pg.ancho*100+'%', height:(h+4)/pg.alto*100+'%', borderColor:COLOR[m]});
+      lz.appendChild(c);
+    }
+    s.onclick = () => alternar(i);
+    tx.appendChild(s); ant = p.linea;
+  });
+  contar();
+}
+$('lienzo').onclick = ev => {
+  const r = $('img').getBoundingClientRect();
+  const x = (ev.clientX - r.left) / r.width * pg.ancho, y = (ev.clientY - r.top) / r.height * pg.alto;
+  const i = pg.palabras.findIndex(p => x >= p.caja[0]-3 && x <= p.caja[0]+p.caja[2]+3 && y >= p.caja[1]-3 && y <= p.caja[1]+p.caja[3]+3);
+  if (i >= 0) alternar(i);
+};
+function lista(){
+  const L = $('lista'); L.innerHTML = '';
+  const img = $('img');
+  const fx = img.naturalWidth / pg.ancho, fy = img.naturalHeight / pg.alto;
+  const marcadas = pg.palabras.map((p,i) => i).filter(i => marcaActual(i));
+  const k = paginas.indexOf(pg);
+  $('sig2').hidden = k >= paginas.length - 1;
+  if (!marcadas.length){ L.innerHTML = '<p>No hay palabras marcadas en esta página.</p>'; return; }
+  marcadas.forEach(i => {
+    const p = pg.palabras[i], m = marcaActual(i);
+    const misma = pg.palabras.filter(q => q.linea.join() === p.linea.join());
+    const x0 = Math.min(...misma.map(q=>q.caja[0]))-6, y0 = Math.min(...misma.map(q=>q.caja[1]))-6;
+    const x1 = Math.max(...misma.map(q=>q.caja[0]+q.caja[2]))+6, y1 = Math.max(...misma.map(q=>q.caja[1]+q.caja[3]))+6;
+    const esc = Math.max(1, 720/(x1-x0));
+    const cv = document.createElement('canvas'); cv.width = (x1-x0)*esc; cv.height = (y1-y0)*esc;
+    const ctx = cv.getContext('2d'); ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, x0*fx, y0*fy, (x1-x0)*fx, (y1-y0)*fy, 0, 0, cv.width, cv.height);
+    ctx.strokeStyle = COLOR[m]; ctx.lineWidth = 2;
+    ctx.strokeRect((p.caja[0]-x0-2)*esc, (p.caja[1]-y0-2)*esc, (p.caja[2]+4)*esc, (p.caja[3]+4)*esc);
+    const f = document.createElement('div'); f.className = 'fila';
+    const inp = document.createElement('input'); inp.value = correccion(i);
+    inp.oninput = () => cambiar(i, {c: inp.value});
+    inp.onkeydown = e => { if (e.key === 'Enter'){ const t = [...L.querySelectorAll('input')]; const k = t.indexOf(inp); if (t[k+1]) t[k+1].focus(); } };
+    const d = document.createElement('div'), ctxt = document.createElement('div'); ctxt.className = 'ctx';
+    ctxt.textContent = 'OCR: «' + p.texto + '» · confianza ' + Math.round(p.conf) + ' · ' + (m === 'usuario' ? 'marcada por ti' : p.motivo);
+    d.append(inp, ctxt); f.append(cv, d); L.appendChild(f);
+  });
+}
+$('sig').onclick = () => mostrar(3);
+$('volver').onclick = () => mostrar(2);
+$('sig2').onclick = () => { const k = paginas.indexOf(pg); if (paginas[k+1]){ elegir(paginas[k+1]); mostrar(2); } };
+$('a-descargar').onclick = () => mostrar(4);
+$('umbral').oninput = () => { estado.umbral = +$('umbral').value; $('umbral-v').textContent = estado.umbral; guardarEstado(); paso === 3 ? lista() : dibujar(); };
+$('borrar').onclick = () => {
+  const b = $('borrar');
+  if (b.dataset.seguro){ estado.cambios = {}; guardarEstado(); delete b.dataset.seguro; b.textContent = 'Empezar de nuevo esta página'; mostrar(2); }
+  else { b.dataset.seguro = '1'; b.textContent = '¿Seguro? Pulsa otra vez para borrar marcas y correcciones'; }
+};
+
+// ======================= Paso 4: descargar con procedencia =======================
+function textoDe(p, corregido){
+  let s = '', ant = null;
+  p.palabras.forEach((w, i) => {
+    if (ant){ if (w.linea.join() !== ant.join()) s += (w.linea[0]!==ant[0] || w.linea[1]!==ant[1]) ? '\n\n' : '\n'; else s += ' '; }
+    s += corregido ? correccion(i, p) : w.texto; ant = w.linea;
+  });
+  return s + '\n';
+}
+function estadisticas(p){
+  let marcadas = 0, corregidas = 0, auto = 0, desmarcadas = 0, aMano = 0;
+  p.palabras.forEach((w, i) => {
+    const a = marcaAuto(w, p.estado.umbral), f = marcaActual(i, p);
+    if (a) auto++; if (f) marcadas++; if (a && !f) desmarcadas++; if (f === 'usuario') aMano++;
+    if (correccion(i, p) !== w.texto) corregidas++;
+  });
+  return {palabras: p.palabras.length, marcadas_automaticamente: auto, marcadas_a_mano: aMano, desmarcadas, marcadas_al_final: marcadas, corregidas};
+}
+function citaSugerida(m, hoy){
+  const partes = [];
+  partes.push(m.titulo || '[título del documento]');
+  if (m.autor) partes.push(m.autor);
+  partes.push(m.fecha ? m.fecha : 's. f.');
+  if (m.coleccion) partes.push(m.coleccion);
+  if (m.archivo) partes.push(m.archivo);
+  if (m.id) partes.push(m.id);
+  let c = partes.map(x => x.endsWith('.') ? x : x + '.').join(' ');
+  if (m.url) c += ' ' + m.url + '.';
+  if (m.licencia && m.licencia !== 'otra') c += ' Licencia: ' + m.licencia + '.';
+  if (m.captura) c += ' Captura: ' + m.captura + '.';
+  c += ` Transcripción por OCR (Tesseract) revisada por ${m.persona || 'personas voluntarias'} con Voces de Adentro, ${hoy.slice(0,10)}.`;
+  return c;
+}
+function resumen(){
+  const m = metadatos(), tot = paginas.map(estadisticas).reduce((a, s) => { for (const k in s) a[k] = (a[k]||0) + s[k]; return a; }, {});
+  const filas = [['Documento', m.titulo || '(sin título: complétalo en el paso 1)'], ['Fecha', m.fecha || '—'], ['Archivo', [m.archivo, m.coleccion].filter(Boolean).join(' · ') || '—'],
+    ['Enlace al original', m.url || '—'], ['Licencia', m.licencia === 'otra' ? 'otra (ver notas)' : (m.licencia || 'no indicada')],
+    ['Archivos subidos', originales.map(o => o.nombre).join(', ') || '—'], ['Páginas', paginas.length],
+    ['Palabras', `${tot.palabras || 0} · ${tot.marcadas_al_final || 0} marcadas · ${tot.corregidas || 0} corregidas`]];
+  $('resumen').innerHTML = ''; filas.forEach(([a, b]) => { const tr = $('resumen').insertRow(); tr.insertCell().textContent = a; tr.insertCell().textContent = b; });
+  $('cita').textContent = citaSugerida(m, ahora());
+  comparar().catch(e => console.warn(e));
+}
+const csvc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+function bajar(nombre, blob){
+  const a = $('enlace-zip'); if (a.href) URL.revokeObjectURL(a.href);
+  a.href = URL.createObjectURL(blob); a.download = nombre; a.hidden = false;
+  const b = document.createElement('a'); b.href = a.href; b.download = nombre; document.body.appendChild(b); b.click(); b.remove();
+}
+async function exportar(){
+  const hoy = ahora(), m = metadatos(), {strToU8, zipSync} = fflate;
+  const herramienta = {nombre: 'Voces de Adentro', version: CFG.version, url: location.origin + location.pathname,
+                       codigo: 'https://github.com/prostofsound/voces-de-adentro'};
+  const proceso = {
+    herramienta, fecha_descarga: hoy, navegador: navigator.userAgent,
+    pasos: [
+      {paso: 'carga', descripcion: 'Archivos elegidos por la persona; se calcula su huella SHA-256 para poder verificar que son los mismos originales.'},
+      {paso: 'conversion_pdf', descripcion: `Cada página de un PDF se convierte en imagen a ${CFG.dpi_pdf} ppp con pdf.js ${CFG.versiones.pdf_js}.`},
+      {paso: 'preprocesado', descripcion: 'Escala de grises, ampliación ×3 si la imagen mide menos de 1500 px de ancho, y autocontraste recortando el 1 % de cada extremo del histograma.'},
+      {paso: 'ocr', descripcion: `OCR con Tesseract.js ${CFG.versiones.tesseract_js} (modelos LSTM ${CFG.modelos}, segmentación automática de página).`, motor: `Tesseract.js ${CFG.versiones.tesseract_js} (${CFG.versiones.tesseract_core}, LSTM)`, modelos: CFG.modelos,
+       origen_modelos: 'https://github.com/tesseract-ocr/tessdata_best', copia_usada: CFG.ruta_modelos_usada || null, segmentacion: 'PSM 3 (automática)'},
+      {paso: 'marcado_automatico', descripcion: `Marcado automático: roja si la confianza es menor que ${CFG.umbral} y la palabra no está en el diccionario Hunspell es_VE; naranja si no está en el diccionario y va en minúscula, o es sospechosa.`, umbral_confianza: CFG.umbral, diccionario: 'Hunspell es_VE de LibreOffice (https://github.com/LibreOffice/dictionaries), comparado sin tildes', revisor: `nspell ${CFG.versiones.nspell}`,
+       palabras_sospechosas: CFG.sospechosas, palabras_permitidas: CFG.permitidas,
+       reglas: 'roja: confianza < umbral y fuera del diccionario; naranja: fuera del diccionario y en minúscula, o sospechosa; las palabras cortadas con guion al final de línea se revisan unidas'},
+      {paso: 'revision_humana', persona: m.persona || null, descripcion: 'La persona marca o desmarca palabras y escribe la forma correcta de las marcadas.'}
+    ]
+  };
+  const docMeta = {titulo: m.titulo || null, fecha: m.fecha || null, autor: m.autor || null, archivo: m.archivo || null, coleccion: m.coleccion || null,
+                   identificador: m.id || null, url_original: m.url || null, licencia_original: m.licencia || null, notas: m.notas || null};
+  const archivos = {};
+  const filas = [['pagina','archivo_origen','pagina_en_archivo','n','ocr','corregida','confianza','marca_auto','marca_final','cambio','x','y','ancho','alto'].join(',')];
+  const desmarcadas = new Set();
+  const listaPag = [];
+  let completo = '', ocrCompleto = '';
+  for (const p of paginas){
+    const u = p.estado.umbral;
+    const palabras = p.palabras.map((w, i) => ({texto: correccion(i, p), ocr: w.texto, conf: w.conf, linea: w.linea, caja: w.caja,
+                                                marca_auto: marcaAuto(w, u), marca_final: marcaActual(i, p), motivo: w.motivo || null}));
+    palabras.forEach((w, i) => {
+      if (w.marca_auto && !w.marca_final && p.palabras[i].fuera) desmarcadas.add(limpiar(w.ocr).replace(/-+$/, ''));
+      if (!w.marca_auto && !w.marca_final && w.texto === w.ocr) return;
+      filas.push([p.nombre, p.origen.archivo, p.origen.pagina ?? '', i, w.ocr, w.texto, Math.round(w.conf), w.marca_auto, w.marca_final, w.texto !== w.ocr ? 'sí' : 'no', ...w.caja].map(csvc).join(','));
+    });
+    const est = estadisticas(p);
+    const procedencia = {documento: docMeta, archivo_origen: p.origen.archivo, sha256_origen: p.origen.sha256, pagina_en_archivo: p.origen.pagina,
+                         conversion: p.origen.render, ocr: p.procesado, herramienta};
+    const txt = textoDe(p, true);
+    archivos[`paginas/${p.nombre}.txt`] = strToU8(txt);
+    archivos[`paginas/${p.nombre}.json`] = strToU8(JSON.stringify({nombre: p.nombre, procedencia, umbral: u, revision: {fecha: hoy, persona: m.persona || null, ...est},
+                                                                   imagen: {ancho: p.ancho, alto: p.alto, nota: 'las cajas están en píxeles de esta imagen reducida'}, palabras}, null, 1));
+    if ($('con-imagenes').checked) archivos[`paginas/${p.nombre}.jpg`] = new Uint8Array(await p.blob.arrayBuffer());
+    completo += `\n===== ${p.nombre} · ${p.origen.archivo}${p.origen.pagina ? ', página ' + p.origen.pagina : ''} =====\n\n` + txt;
+    ocrCompleto += `\n===== ${p.nombre} · ${p.origen.archivo}${p.origen.pagina ? ', página ' + p.origen.pagina : ''} =====\n\n` + textoDe(p, false);
+    listaPag.push({nombre: p.nombre, archivo_origen: p.origen.archivo, pagina_en_archivo: p.origen.pagina, sha256_origen: p.origen.sha256,
+                   texto: `paginas/${p.nombre}.txt`, datos: `paginas/${p.nombre}.json`, ...est});
+  }
+  const cita = citaSugerida(m, hoy);
+  const cabecera = ['# ' + (m.titulo || 'Documento sin título'), '# Fecha: ' + (m.fecha || 's. f.'), '# Original: ' + ([m.archivo, m.coleccion, m.id].filter(Boolean).join(' · ') || 'no indicado'),
+                    '# Enlace: ' + (m.url || 'no indicado'), '# Licencia del original: ' + (m.licencia || 'no indicada'), '# Cita: ' + cita,
+                    '# Generado con Voces de Adentro ' + CFG.version + ' el ' + hoy + '. Detalles en metadatos.json.', ''].join('\n');
+  const total = listaPag.reduce((a, s) => { for (const k of ['palabras','marcadas_al_final','corregidas']) a[k] = (a[k]||0) + s[k]; return a; }, {});
+  const meta = {
+    esquema: 'voces-de-adentro/metadatos v1',
+    documento: docMeta,
+    cita_sugerida: cita,
+    dublin_core: {'dc:title': m.titulo || null, 'dc:creator': m.autor || null, 'dc:date': m.fecha || null, 'dc:source': [m.archivo, m.coleccion, m.id, m.url].filter(Boolean).join(' · ') || null,
+                  'dc:rights': m.licencia || null, 'dc:language': 'es', 'dc:type': 'Text', 'dc:format': 'text/plain',
+                  'dc:description': 'Transcripción por OCR revisada por personas', 'dc:contributor': m.persona || null},
+    archivos_originales: originales.map(o => ({nombre: o.nombre, tipo: o.tipo, bytes: o.bytes, sha256: o.sha256, paginas: o.paginas, modificado: o.modificado})),
+    proceso, totales: {paginas: paginas.length, ...total}, paginas: listaPag,
+    contenido_del_paquete: {'LEEME.txt': 'qué es este paquete y cómo citarlo', 'metadatos.json': 'este archivo', 'texto_corregido.txt': 'todas las páginas, revisadas',
+                            'texto_ocr_sin_revisar.txt': 'salida del OCR antes de la revisión', 'registro_cambios.csv': 'palabras marcadas o corregidas, con su posición',
+                            'paginas/': 'un .txt y un .json por página'}
+  };
+  meta.comparacion_con_el_archivo = await comparar().catch(() => []);
+  if (meta.comparacion_con_el_archivo.length) meta.contenido_del_paquete['metadatos.json'] += ' (incluye la comparación con el OCR del archivo)';
+  archivos['metadatos.json'] = strToU8(JSON.stringify(meta, null, 1));
+  archivos['texto_corregido.txt'] = strToU8(cabecera + completo);
+  archivos['texto_ocr_sin_revisar.txt'] = strToU8(cabecera.replace('# Generado', '# Texto SIN revisar. Generado') + ocrCompleto);
+  archivos['registro_cambios.csv'] = strToU8('﻿' + filas.join('\n') + '\n');
+  if (desmarcadas.size) archivos['palabras_para_permitir.txt'] = strToU8([...desmarcadas].join('\n') + '\n');
+  archivos['LEEME.txt'] = strToU8([
+    (m.titulo || 'Documento sin título') + (m.fecha ? ' (' + m.fecha + ')' : ''), '',
+    'Transcripción hecha con OCR y revisada por personas con Voces de Adentro ' + CFG.version + ' (' + herramienta.url + ').', '',
+    'PROCEDENCIA', '  Archivo o institución: ' + (m.archivo || 'no indicado'), '  Colección: ' + (m.coleccion || 'no indicada'), '  Identificador: ' + (m.id || 'no indicado'),
+    '  Enlace al original: ' + (m.url || 'no indicado'), '  Licencia del original: ' + (m.licencia || 'no indicada'), m.notas ? '  Notas: ' + m.notas : null, '',
+    'ARCHIVOS ORIGINALES (con su huella SHA-256 para verificarlos)', ...originales.map(o => `  ${o.nombre} · ${o.paginas} página(s) · ${o.sha256}`), '',
+    'CÓMO CITAR', '  ' + cita, '',
+    'PROCESO', ...proceso.pasos.map(s => '  - ' + (s.descripcion || [s.motor, s.modelos].filter(Boolean).join(', ') || s.paso) ), '',
+    `RESULTADO: ${paginas.length} página(s), ${total.palabras || 0} palabras, ${total.marcadas_al_final || 0} marcadas, ${total.corregidas || 0} corregidas.`, '',
+    ...(meta.comparacion_con_el_archivo.length ? ['COMPARACIÓN CON EL ARCHIVO (error de caracteres, menos es mejor)', ...meta.comparacion_con_el_archivo.map(c => '  ' + c.pagina + ' ↔ ' + c.pagina_del_archivo + ': ' +
+      (c.cer_ocr_de_tu_captura != null ? `OCR de tu captura ${c.cer_ocr_de_tu_captura} %, OCR del archivo ${c.cer_ocr_del_archivo} %, tu texto revisado ${c.cer_tu_texto_revisado} %` : `diferencia con el OCR del archivo ${c.diferencia_con_ocr_del_archivo} %`)), ''] : []),
+    'CONTENIDO', ...Object.entries(meta.contenido_del_paquete).map(([k, v]) => `  ${k}: ${v}`),
+    desmarcadas.size ? '  palabras_para_permitir.txt: palabras que el diccionario marcó y la persona dio por buenas' : null,
+    '', 'Las transcripciones derivadas siguen la licencia del documento original.', ''
+  ].filter(l => l !== null).join('\n'));
+  const zip = zipSync(archivos, {level: 6, mtime: new Date()});
+  const nombre = (m.titulo ? m.titulo.normalize('NFD').replace(/\p{Mn}/gu,'').replace(/[^\w]+/g, '_').replace(/^_|_$/g, '').slice(0, 50) : 'voces_de_adentro') + '_' + hoy.slice(0,10) + '.zip';
+  bajar(nombre, new Blob([zip], {type: 'application/zip'}));
+  $('aviso').hidden = false;
+  $('aviso').textContent = `Descargado ${nombre}: ${paginas.length} página(s), ${total.corregidas || 0} palabra(s) corregida(s)` +
+    (desmarcadas.size ? `, y ${desmarcadas.size} palabra(s) que desmarcaste (en palabras_para_permitir.txt).` : '.');
+}
+$('exportar').onclick = () => exportar().catch(e => { $('aviso').hidden = false; $('aviso').textContent = 'No se pudo crear el ZIP: ' + e; });
+
+// ======================= Comparar con el flujo de OCR del archivo =======================
+let ARCHIVO = null;
+fetch('datos/indice.json', {cache: 'no-store'}).then(r => r.json()).then(ind => {
+  ARCHIVO = ind.paginas.map(p => typeof p === 'string' ? {nombre: p} : p);
+  if (!ARCHIVO.length) return;
+  $('caja-ref').hidden = false;
+  ARCHIVO.forEach(p => { const o = document.createElement('option'); o.value = p.nombre;
+    o.textContent = (p.titulo && p.titulo !== p.nombre ? p.titulo + ' · ' : '') + p.nombre + (p.corregida ? ' ✓' : ''); $('ref').appendChild(o); });
+  if (pg) $('ref').value = pg.referencia || '';
+}).catch(() => {});
+$('ref').onchange = () => { if (pg){ pg.referencia = $('ref').value || null; guardarEstado(); if (paso === 4) resumen(); } };
+const normTxt = s => s.normalize('NFC').replace(/\s+/g, ' ').trim();
+function lev(a, b){
+  let prev = new Uint32Array(b.length + 1).map((_, j) => j), cur = new Uint32Array(b.length + 1);
+  for (let i = 1; i <= a.length; i++){
+    cur[0] = i; const ca = a.charCodeAt(i - 1);
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j-1] + 1, prev[j-1] + (ca === b.charCodeAt(j - 1) ? 0 : 1));
+    [prev, cur] = [cur, prev];
+  }
+  return prev[b.length];
+}
+const cer = (hip, ref) => { hip = normTxt(hip); ref = normTxt(ref); return ref.length ? Math.round(lev(hip, ref) / ref.length * 1000) / 10 : null; };
+function textoPal(pal){
+  let s = '', ant = null;
+  pal.forEach(w => { if (ant){ if (w.linea.join() !== ant.join()) s += (w.linea[0]!==ant[0] || w.linea[1]!==ant[1]) ? '\n\n' : '\n'; else s += ' '; } s += w.texto; ant = w.linea; });
+  return s + '\n';
+}
+const cacheArchivo = {};
+async function datosArchivo(nombre){
+  if (!cacheArchivo[nombre]){
+    const info = ARCHIVO.find(p => p.nombre === nombre) || {};
+    const ocr = await (await fetch('datos/' + encodeURIComponent(nombre) + '.json')).json();
+    let corr = null;
+    if (info.corregida){ try { corr = await (await fetch('correcciones/' + encodeURIComponent(nombre) + '.json')).json(); } catch(e){} }
+    cacheArchivo[nombre] = {info, ocr, corr};
+  }
+  return cacheArchivo[nombre];
+}
+async function comparar(){
+  const con = paginas.filter(p => p.referencia);
+  if (!con.length || !ARCHIVO){ $('comparacion').hidden = true; return []; }
+  const filas = [], T = $('tabla-comp'); T.innerHTML = '';
+  const fila = (txt, v, extra) => { const tr = T.insertRow(); tr.insertCell().textContent = txt;
+    tr.insertCell().innerHTML = v == null ? '—' : `<b>${v.toLocaleString('es')} %</b> <span class="barra-cer" style="width:${Math.min(160, v * 4)}px"></span>`;
+    tr.insertCell().textContent = extra || ''; };
+  let hayRef = false;
+  for (const p of con){
+    const d = await datosArchivo(p.referencia), m = metadatos();
+    const f = {pagina: p.nombre, pagina_del_archivo: p.referencia, captura: m.captura || null, referencia: d.corr ? 'texto corregido del archivo' : 'OCR del archivo (sin revisar)'};
+    const th = T.insertRow().insertCell(); th.colSpan = 3; th.innerHTML = `<b>${p.nombre}</b> ↔ ${p.referencia} <span class="ayuda">(${f.referencia})</span>`;
+    if (d.corr){
+      hayRef = true;
+      const ref = textoPal(d.corr.palabras);
+      f.cer_ocr_de_tu_captura = cer(textoDe(p, false), ref);
+      f.cer_ocr_del_archivo = cer(textoPal(d.ocr.palabras), ref);
+      f.cer_tu_texto_revisado = cer(textoDe(p, true), ref);
+      fila('OCR de tu ' + (m.captura || 'captura'), f.cer_ocr_de_tu_captura);
+      fila('OCR del archivo (Actions)', f.cer_ocr_del_archivo, (d.ocr.procedencia && d.ocr.procedencia.conversion) || '');
+      fila('Tu texto revisado', f.cer_tu_texto_revisado);
+    } else {
+      f.diferencia_con_ocr_del_archivo = cer(textoDe(p, false), textoPal(d.ocr.palabras));
+      fila('Diferencia con el OCR del archivo', f.diferencia_con_ocr_del_archivo, 'la página del archivo aún no está revisada');
+    }
+    filas.push(f);
+  }
+  $('nota-comp').textContent = hayRef
+    ? 'Porcentaje de caracteres que habría que cambiar para llegar al texto corregido del archivo (CER): menos es mejor. Si la foto incluye texto de más o de menos (márgenes, otra columna), el porcentaje sube aunque el OCR sea bueno.'
+    : 'Sin una revisión de esa página en el archivo solo se puede medir cuánto se parecen los dos OCR, no cuál es mejor. Revisa la página en «Revisar» y vuelve a comparar.';
+  $('comparacion').hidden = false;
+  return filas;
+}
+
+// ======================= Al abrir: ¿hay una revisión guardada? =======================
+refrescarSelector();
+bd('readonly', s => s.get('actual')).then(d => {
+  if (!d || !d.paginas || !d.paginas.length){ if (d && d.metadatos) ponerMetadatos(d.metadatos); return; }
+  $('sesion').hidden = false; $('sesion-n').textContent = d.paginas.length + ' página(s)' + (d.metadatos && d.metadatos.titulo ? ' de «' + d.metadatos.titulo + '»' : '');
+  $('sesion-seguir').onclick = () => {
+    paginas = d.paginas; originales = d.originales || []; ponerMetadatos(d.metadatos);
+    refrescarSelector(); $('sesion').hidden = true;
+    elegir(paginas.find(p => p.nombre === d.actual) || paginas[0]); mostrar(2);
+  };
+  $('sesion-borrar').onclick = () => { bd('readwrite', s => s.delete('actual')); $('sesion').hidden = true; };
+}).catch(() => {});
+</script>
+
+<footer id="pie">
+  <div>Voces de Adentro · OCR con Tesseract, revisión por personas · <a href="https://github.com/prostofsound/voces-de-adentro" style="color:inherit">código</a><span class="extra"></span></div>
+  <div class="botones88"><span>HTML<br>a mano</span><span>OCR<br>Tesseract</span><span>Revisado<br>por personas</span><span>Voces de<br>Adentro</span></div>
+</footer>
+</div>
+</body>
+</html>

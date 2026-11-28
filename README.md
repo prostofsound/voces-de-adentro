@@ -1,63 +1,56 @@
-# Archivo Abierto: OCR y revisión
+# Voces de Adentro
 
-Pipeline sin servidor para pasar a texto las páginas de archivos de la historia venezolana y revisarlas a mano.
+Archivo web de documentos históricos venezolanos: OCR con Tesseract en GitHub Actions, revisión por personas y publicación en GitHub Pages, con búsqueda, lectura lado a lado y descarga de imágenes, textos y metadatos con su procedencia.
 
-1. **OCR en GitHub Actions.** Subes imágenes o PDF a `imagenes/`. El workflow corre Tesseract 5 (modelos `tessdata_best` `spa` + `spa_old`) y marca las palabras dudosas. Luego guarda en `docs/datos/` un JSON por página, con cada palabra, su posición, su confianza y sus marcas.
-2. **Revisión en GitHub Pages.** `docs/index.html` es una página estática: no necesita servidor ni instalar nada. Carga la imagen y su JSON. Ahí marcas o desmarcas palabras con un clic, las corriges junto al recorte de la imagen y descargas el resultado.
+**Sitio:** `https://<usuario>.github.io/voces-de-adentro/`
 
-## Correr
+## Las tres secciones
 
-Necesitas [Miniconda](https://docs.conda.io/en/latest/miniconda.html) o Miniforge. El entorno trae Python, Tesseract y poppler (para PDF), así que no hay que instalar nada más. Funciona igual en Windows, macOS y Linux.
+| Sección | Para qué |
+|---|---|
+| **Archivo** (`docs/index.html`) | Buscar un término en todas las páginas, sin importar tildes ni mayúsculas, y abrir una página con la imagen, el OCR y la corrección lado a lado. El término se resalta en los tres. Cada página tiene su cita y sus descargas, y está el paquete completo en ZIP. |
+| **Revisar** (`docs/revisar.html`) | Marcar y corregir las palabras dudosas de una página. La corrección se descarga como `<página>.json` y se sube a `docs/correcciones/`. |
+| **Prueba con tus páginas** (`docs/subir.html`) | Tomar una foto con el móvil, o subir imágenes o PDF, y pasarla a texto en el navegador, sin instalar nada ni subir nada a un servidor. Si la foto es de una página del archivo, compara su OCR con el del flujo de Actions. |
 
-**Correr una sola vez:**
+## El flujo
+
+1. **Elegir.** Pon las páginas (JPG, PNG, TIF o PDF) en `imagenes/` y su procedencia en `fuentes.json`: título, fecha, archivo, colección, identificador, enlace y licencia.
+2. **Reconocer.** Al hacer push, el workflow *OCR y publicación del archivo* convierte los PDF con Poppler (`pdftoppm`, 300 ppp) y corre Tesseract 5 (`tessdata_best` `spa` + `spa_old`, con ampliación ×3 y autocontraste). Luego marca las palabras dudosas con el diccionario `es_VE` y guarda `docs/datos/<página>.json`.
+3. **Revisar.** En *Revisar*, marca y corrige; en el paso 3, descarga `<página>.json` y súbelo a `docs/correcciones/`. El workflow vuelve a publicar solo.
+4. **Publicar.** `ocr/publicar.py`, que el workflow ejecuta, genera:
+   - `docs/datos/indice.json`: la lista de páginas con sus metadatos y su estado.
+   - `docs/descargas/textos/`: `<página>_ocr.txt` y `<página>_corregido.txt`.
+   - `docs/descargas/metadatos/<página>.json`: el documento, la procedencia (archivo de origen, página dentro del PDF, SHA-256 del original, conversión, motor y modelos de OCR, parámetros), la revisión (quién y cuándo) y la cita sugerida.
+   - `docs/descargas/voces-de-adentro.zip`: todo lo anterior junto con las imágenes, el registro de cambios y un `LEEME.txt`.
+
+Una página que ya tiene corrección no vuelve a pasar por el OCR, aunque cambies `ocr/`, porque la corrección dejaría de coincidir. Para rehacerla de todos modos: `python ocr/ocr_paginas.py --todas --forzar`.
+
+## Publicarlo
+
+1. **Settings → Actions → General → Workflow permissions:** *Read and write permissions*.
+2. **Settings → Pages:** *Deploy from a branch*, rama `main`, carpeta `/docs`.
+
+## Correrlo en tu computadora (opcional)
+
 ```
 conda env create -f environment.yml
 conda activate archivo-ocr
-python ocr/preparar.py
+python ocr/preparar.py              # una sola vez: modelos y diccionario
+python ocr/ocr_paginas.py --ver     # OCR de las páginas nuevas, publicar y abrir la web
 ```
-`preparar.py` descarga los modelos de Tesseract (`spa`, `spa_old`) y el diccionario de español de Venezuela.
-
-**Cada vez:** pon tus imágenes o PDF en `imagenes/` y ejecuta
-```
-conda activate archivo-ocr
-python ocr/ocr_paginas.py --ver
-```
-Hace el OCR de las páginas nuevas y abre la página de revisión en tu navegador (`http://localhost:8000`). Para cerrarla, pulsa `Ctrl+C`. Si quieres rehacer todas las páginas, añade `--todas`.
-
-## Uso
-
-- **Añadir páginas:** sube imágenes (`.jpg`, `.png`, `.tif`) o PDF a `imagenes/`. Los PDF se convierten a 300 dpi, una imagen por página. El workflow *OCR de páginas* corre solo y, al terminar, las páginas aparecen en el selector de la web.
-- **Rehacer todo:** en *Actions → OCR de páginas → Run workflow*, marca la casilla para rehacer todas las páginas. También se rehacen solas si cambias algo en `ocr/`.
-- **Revisar:**
-  - **Pantalla 1:** haz clic en una palabra (en el texto o en la imagen) para marcarla o desmarcarla. El control *Umbral* cambia cuántas palabras se marcan solas. El avance se guarda en tu navegador.
-  - **Pantalla 2:** escribe la forma correcta de cada palabra marcada. *Enter* pasa a la siguiente.
-  - **Descargar:** baja `<página>_corregido.txt`, `<página>_corregido.json` (cada palabra con su forma del OCR y la corregida, útil para la exposición) y `<página>_registro.csv` con los cambios.
-  - **Palabras desmarcadas:** si desmarcaste palabras que había marcado el diccionario, también baja `<página>_palabras_para_permitir.txt`. Copia esas palabras en `ocr/palabras_permitidas.txt` para que no se vuelvan a marcar.
 
 ## Cómo se marcan las palabras
 
 | Color | Regla |
 |---|---|
-| Rojo | Confianza menor al umbral **y** la palabra no está en el diccionario |
-| Naranja | La palabra no está en el diccionario y va en minúscula, o es una de las `sospechosas` de `ocr/config.json` (*do*, *so*, *cn*, *on*) |
+| Rojo | Confianza menor que 70 **y** la palabra no está en el diccionario |
+| Naranja | La palabra no está en el diccionario y va en minúscula, o es una de las sospechosas (*do*, *so*, *cn*, *on*) |
 | Azul | Marcada a mano |
 
-- **Diccionario:** Hunspell `es_VE`, sin distinguir tildes, así que *fué*, *á*, *ó* y *leida* no se marcan.
-- **Palabras partidas con guion:** al final de línea se revisan unidas (*culti-* + *var*).
-- **Mayúsculas:** apellidos y lugares solo se marcan si además tienen confianza baja.
-- **Lo que no se revisa:** números y ordinales.
+El diccionario se compara sin tildes (*fué*, *á* y *leida* no se marcan). Las palabras cortadas con guion al final de línea se revisan unidas. Los números no se revisan. Los ajustes están en `ocr/config.json`. Las personas que revisan no ven el umbral; quien mantiene el sitio puede moverlo abriendo `revisar.html?ajustes`.
 
-Con la página de muestra (238 palabras, 24 errores del OCR), este marcado atrapa **15 errores con 1 falsa alarma**. Usando solo la confianza (umbral 70) se atrapan 4 errores con 12 falsas alarmas.
+## Licencias
 
-## Ajustes (`ocr/config.json`)
-
-- `umbral`: el umbral de confianza inicial. En la web se puede mover.
-- `ampliacion`: `"auto"` amplía ×3 las imágenes de menos de 1500 px de ancho. También acepta un número.
-- `sospechosas`: palabras que existen en el diccionario, pero que en estos impresos suelen ser errores del OCR.
-- `ancho_max_web`: ancho máximo de la imagen que se publica en la web.
-
-## Licencia
-
-- **Código** (`ocr/`, `docs/index.html`, `.github/`): [MIT](LICENSE). Cualquiera puede usarlo, copiarlo y modificarlo si conserva el aviso de copyright.
-- **Imágenes y textos de *El Venezolano*** (lo que subas a `imagenes/` y lo que se genera en `docs/datos/` y `docs/paginas/`): siguen la licencia del archivo de origen. Los escaneos de la Fundación Red de Historia Digital Venezolana se publican bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es), así que las transcripciones derivadas deben compartirse con esa misma licencia y citar al archivo. Confírmalo con la Red antes de publicar.
-- **Componentes de terceros** que se descargan al correr y no se incluyen en el repositorio: los modelos de Tesseract `tessdata_best` (Apache 2.0) y el diccionario `es_VE` de LibreOffice (licencia del proyecto de diccionarios de LibreOffice).
+- **Código** (`docs/*.html`, `docs/estilo.css`, `ocr/`, `.github/`): [MIT](LICENSE).
+- **`docs/lib/`** (para *Prueba con tus páginas*): Tesseract.js y tesseract.js-core (Apache 2.0), modelos `tessdata_best` (Apache 2.0), pdf.js (Apache 2.0), nspell (MIT), fflate (MIT) y el diccionario `es_VE` de LibreOffice (GPL 3 / LGPL 3 / MPL 1.1). Cada uno lleva su licencia.
+- **Documentos y transcripciones:** siguen la licencia del archivo de origen. Por ejemplo, los escaneos de la Fundación Red de Historia Digital Venezolana se publican bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es), así que las transcripciones derivadas se comparten igual y citan al archivo.

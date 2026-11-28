@@ -1,10 +1,11 @@
 """OCR de las páginas en imagenes/ y un JSON por página en docs/datos/ para la página de revisión.
 
 Uso:  python ocr/ocr_paginas.py [--todas] [--ver]
+Al final ejecuta ocr/publicar.py (índice, textos, metadatos y paquete de descarga).
 Sin --todas solo procesa las páginas que aún no tienen JSON.
 Con --ver abre la página de revisión en el navegador al terminar.
 """
-import argparse, csv, io, json, os, subprocess, sys, time
+import argparse, csv, hashlib, io, json, os, subprocess, sys, time
 from PIL import Image, ImageOps
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from marcas import Dictionary, marcar, sin_tildes
@@ -16,18 +17,35 @@ DATOS = os.path.join(RAIZ, 'docs', 'datos')
 PAGINAS = os.path.join(RAIZ, 'docs', 'paginas')
 EXT = ('.jpg', '.jpeg', '.png', '.tif', '.tiff')
 
+def sha256(ruta):
+    h = hashlib.sha256()
+    with open(ruta, 'rb') as f:
+        for bloque in iter(lambda: f.read(1 << 20), b''):
+            h.update(bloque)
+    return h.hexdigest()
+
+def version(cmd):
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        return (r.stdout or r.stderr).strip().splitlines()[0]
+    except Exception:
+        return None
+
 def listar_paginas():
-    """Devuelve [(nombre_base, imagen PIL o ruta)] incluyendo cada página de los PDF a 300 dpi."""
+    """Devuelve [(nombre_base, abrir_imagen, origen)] incluyendo cada página de los PDF a 300 dpi."""
     for nombre in sorted(os.listdir(ENTRADA)):
         ruta = os.path.join(ENTRADA, nombre)
         base, ext = os.path.splitext(nombre)
         if ext.lower() in EXT:
-            yield base, lambda r=ruta: Image.open(r)
+            yield base, lambda r=ruta: Image.open(r), {'archivo_origen': nombre, 'pagina_en_archivo': None,
+                                                       'paginas_en_archivo': 1, 'conversion': 'imagen original'}
         elif ext.lower() == '.pdf':
             from pdf2image import convert_from_path, pdfinfo_from_path
             n = pdfinfo_from_path(ruta)['Pages']
             for i in range(1, n + 1):
-                yield f'{base}_p{i:03d}', lambda r=ruta, i=i: convert_from_path(r, dpi=300, first_page=i, last_page=i)[0]
+                yield (f'{base}_p{i:03d}', lambda r=ruta, i=i: convert_from_path(r, dpi=300, first_page=i, last_page=i)[0],
+                       {'archivo_origen': nombre, 'pagina_en_archivo': i, 'paginas_en_archivo': n,
+                        'conversion': f'pdftoppm ({version(["pdftoppm", "-v"])}) a 300 ppp'})
 
 def preparar(im, escala, ruta_salida):
     im = im.convert('L')
@@ -62,6 +80,7 @@ def guardar_json(ruta, d):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--todas', action='store_true')
+    ap.add_argument('--forzar', action='store_true', help='rehacer también las páginas ya revisadas (sus correcciones dejarán de valer)')
     ap.add_argument('--ver', action='store_true', help='abrir la página de revisión al terminar')
     args = ap.parse_args()
     os.makedirs(DATOS, exist_ok=True); os.makedirs(PAGINAS, exist_ok=True)
@@ -75,10 +94,15 @@ def main():
         permitidas = {sin_tildes(l.strip().lower()) for l in f if l.strip() and not l.startswith('#')}
     sospechosas = set(CFG['sospechosas'])
     indice = []
-    for base, abrir in listar_paginas():
+    motor = version(['tesseract', '--version'])
+    huellas = {}
+    for base, abrir, origen in listar_paginas():
         indice.append(base)
         destino = os.path.join(DATOS, base + '.json')
         if os.path.exists(destino) and not args.todas:
+            continue
+        if os.path.exists(destino) and os.path.exists(os.path.join(RAIZ, 'docs', 'correcciones', base + '.json')) and not args.forzar:
+            print(f'{base}: ya está revisada; no se rehace su OCR (usa --forzar para rehacerla)')
             continue
         t = time.time()
         im = abrir().convert('RGB')
@@ -94,12 +118,24 @@ def main():
         web.save(os.path.join(PAGINAS, base + '.jpg'), quality=88)
         for p in palabras:
             p['caja'] = [round(v * f) for v in p['caja']]
+        ruta_origen = os.path.join(ENTRADA, origen['archivo_origen'])
+        huellas.setdefault(ruta_origen, sha256(ruta_origen))
+        procedencia = dict(origen, sha256_origen=huellas[ruta_origen], ancho_original=im.width, alto_original=im.height,
+                           ocr={'fecha': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'motor': motor,
+                                'modelos': 'tessdata_best ' + CFG['idiomas'], 'ampliacion': escala,
+                                'preprocesado': 'escala de grises, ampliación y autocontraste (1 %)',
+                                'diccionario': 'Hunspell es_VE (LibreOffice), sin distinguir tildes',
+                                'umbral': CFG['umbral'], 'sospechosas': CFG['sospechosas'],
+                                'herramienta': 'ocr/ocr_paginas.py' + (' en GitHub Actions' if os.environ.get('GITHUB_ACTIONS') else ' (local)')})
         guardar_json(destino, {'nombre': base, 'imagen': f'paginas/{base}.jpg', 'ancho': web.width,
-                               'alto': web.height, 'umbral': CFG['umbral'], 'palabras': palabras})
+                               'alto': web.height, 'umbral': CFG['umbral'], 'procedencia': procedencia,
+                               'palabras': palabras})
         rojas = sum(p['marca'] == 'roja' for p in palabras); nar = sum(p['marca'] == 'naranja' for p in palabras)
         print(f'{base}: {len(palabras)} palabras, {rojas} rojas, {nar} naranjas, {time.time()-t:.1f} s')
     json.dump({'paginas': indice}, open(os.path.join(DATOS, 'indice.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print(f'{len(indice)} página(s) en docs/datos/indice.json')
+    print(f'{len(indice)} página(s) con OCR.')
+    import publicar
+    publicar.main()
     if args.ver:
         ver()
 

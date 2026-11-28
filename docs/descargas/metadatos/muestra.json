@@ -1,0 +1,49 @@
+{
+ "nombre": "muestra",
+ "documento": {
+  "titulo": "Página de muestra",
+  "fecha": "",
+  "autor": "",
+  "archivo": "",
+  "coleccion": "",
+  "identificador": "",
+  "url": "",
+  "licencia": "",
+  "captura": "escaneo del archivo",
+  "notas": "Página de prueba del flujo de OCR. Reemplázala por las páginas elegidas para el reto."
+ },
+ "cita_sugerida": "Página de muestra. s. f. Transcripción por OCR (Tesseract) sin revisión humana, en Voces de Adentro (muestra).",
+ "procedencia": {
+  "archivo_origen": "muestra.jpg",
+  "pagina_en_archivo": null,
+  "paginas_en_archivo": 1,
+  "conversion": "imagen original",
+  "sha256_origen": "163df99a8a4a51239e8035221a8de43decb31e6a5a84c52d83c37f64540ff356",
+  "ancho_original": 500,
+  "alto_original": 755,
+  "ocr": {
+   "fecha": "2026-11-28T21:25:31Z",
+   "motor": "tesseract 5.3.4",
+   "modelos": "tessdata_best spa+spa_old",
+   "ampliacion": 3,
+   "preprocesado": "escala de grises, ampliación y autocontraste (1 %)",
+   "diccionario": "Hunspell es_VE (LibreOffice), sin distinguir tildes",
+   "umbral": 70,
+   "sospechosas": [
+    "do",
+    "so",
+    "cn",
+    "on"
+   ],
+   "herramienta": "ocr/ocr_paginas.py (GitHub Actions)"
+  }
+ },
+ "revision": null,
+ "archivos": {
+  "imagen": "paginas/muestra.jpg",
+  "datos_ocr": "datos/muestra.json",
+  "texto_ocr": "descargas/textos/muestra_ocr.txt",
+  "metadatos": "descargas/metadatos/muestra.json"
+ },
+ "nota_licencia": "La transcripción sigue la licencia del documento original."
+}

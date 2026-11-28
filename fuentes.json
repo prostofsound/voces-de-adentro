@@ -1,0 +1,21 @@
+{
+ "_ayuda": "Procedencia de cada archivo de imagenes/. 'por_defecto' vale para todos; en 'archivos' se completa o cambia por nombre de archivo. Si cambias este archivo, el workflow vuelve a publicar los metadatos sin repetir el OCR.",
+ "por_defecto": {
+  "titulo": "",
+  "fecha": "",
+  "autor": "",
+  "archivo": "",
+  "coleccion": "",
+  "identificador": "",
+  "url": "",
+  "licencia": "",
+  "captura": "escaneo del archivo",
+  "notas": ""
+ },
+ "archivos": {
+  "muestra.jpg": {
+   "titulo": "Página de muestra",
+   "notas": "Página de prueba del flujo de OCR. Reemplázala por las páginas elegidas para el reto."
+  }
+ }
+}

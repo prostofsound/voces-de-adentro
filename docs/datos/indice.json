@@ -1,10 +1,24 @@
 {
+ "sitio": "Voces de Adentro",
+ "paquete": "descargas/voces-de-adentro.zip",
  "paginas": [
-  "Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-25_p001",
-  "Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-26_p001",
-  "Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-27_p001",
-  "Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-28_p001",
-  "Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-29_p001",
-  "muestra"
+  {
+   "nombre": "muestra",
+   "titulo": "Página de muestra",
+   "fecha": "",
+   "archivo": "",
+   "licencia": "",
+   "url": "",
+   "archivo_origen": "muestra.jpg",
+   "pagina_en_archivo": null,
+   "corregida": false,
+   "revisor": null,
+   "palabras": 238,
+   "corregidas": 0,
+   "imagen": "paginas/muestra.jpg",
+   "datos_ocr": "datos/muestra.json",
+   "texto_ocr": "descargas/textos/muestra_ocr.txt",
+   "metadatos": "descargas/metadatos/muestra.json"
+  }
  ]
 }

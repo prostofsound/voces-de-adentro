@@ -1,0 +1,175 @@
+
+/* ===== Estructura común ===== */
+*{box-sizing:border-box}
+body{margin:0}
+#sitio{margin:0 auto;max-width:1180px}
+#cab{position:relative;display:flex;align-items:center;gap:16px}
+.marca{display:flex;align-items:center;gap:14px}
+.logo{flex:none;display:flex;align-items:center;justify-content:center}
+#pasos{display:flex;align-items:flex-end;flex-wrap:wrap}
+#pasos a{cursor:pointer;user-select:none}
+#pasos .miga{margin-left:auto}
+#cuerpo{display:flex;gap:18px;align-items:flex-start}
+#lateral{width:205px;flex:none}
+#lateral ul{margin:0;padding-left:16px}
+#lateral li{margin-bottom:4px}
+.leyenda span{display:block;padding:2px 8px;margin:3px 0;border-radius:3px;color:#1d1d1d}
+#app{flex:1;min-width:0}
+.cols{display:flex;gap:14px;align-items:flex-start}
+.lienzo{position:relative;width:50%;flex:none;cursor:crosshair}
+.lienzo img{width:100%;display:block}
+.caja{position:absolute;box-sizing:border-box;border:2px solid;pointer-events:none}
+.texto{flex:1;font-family:Georgia,"DejaVu Serif",serif;font-size:16px;line-height:1.7;padding:10px 14px;color:#1d1d1d}
+.texto span{cursor:pointer;border-radius:3px;padding:0 1px}
+.texto span:hover{outline:1px dashed #888}
+.texto span.cambiada{text-decoration:underline dotted #1f5fbf}
+.roja{background:#ffd0d0}.naranja{background:#ffe0a8}.usuario{background:#cfe0ff}
+.barra{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}
+button{cursor:pointer}
+.fila{display:flex;gap:14px;align-items:center;padding:8px 0}
+.fila canvas{max-width:62%}
+.fila input{font-size:17px;padding:4px 8px;width:230px;font-family:Georgia,"DejaVu Serif",serif}
+.fila .ctx{font-size:12px;max-width:280px;margin-top:3px}
+.aviso{padding:8px 12px;background:#e8f5e9;border:1px solid #9c9;margin:8px 0;color:#1d1d1d}
+.contador{display:inline-flex;gap:2px;vertical-align:middle}
+.contador b{display:inline-block;width:15px;text-align:center;font:bold 14px/20px "Courier New",FreeMono,monospace}
+.botones88{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.botones88 span{width:88px;height:31px;display:flex;align-items:center;justify-content:center;text-align:center;font:bold 9px/1.05 Verdana,"DejaVu Sans",sans-serif;text-transform:uppercase}
+#ajustes{display:none}
+.ajustes #ajustes{display:block}
+@media (max-width:900px){#cuerpo,.cols{flex-direction:column}#lateral,.lienzo{width:100%}#cuerpo{flex-direction:column!important}}
+
+
+/* archivo */
+[data-tema=archivo] body{background:#e6e0d2;font:11px/1.5 Verdana,"DejaVu Sans",Tahoma,sans-serif;color:#222}
+[data-tema=archivo] #sitio{max-width:1040px;background:#fff;border-left:1px solid #7f8899;border-right:1px solid #7f8899}
+[data-tema=archivo] #cab{background:#1c1c1c;border-bottom:4px solid #b07d2b;padding:14px 18px}
+[data-tema=archivo] .logo{width:50px;height:50px;border-radius:50%;border:3px double #b07d2b;color:#b07d2b;font:italic bold 20px Georgia,"DejaVu Serif",serif}
+[data-tema=archivo] .titulo{font:normal 27px Georgia,"DejaVu Serif",serif;color:#fff;font-variant:small-caps;letter-spacing:1px}
+[data-tema=archivo] .lema{color:#d9cfbb;font-size:11px}
+[data-tema=archivo] .sello{margin-left:auto;color:#b07d2b;font-size:10px;text-transform:uppercase;letter-spacing:2px;border:1px solid #b07d2b;padding:3px 8px}
+[data-tema=archivo] #pasos{background:#b07d2b;border-bottom:1px solid #a39a86;padding:5px 18px;gap:14px}
+[data-tema=archivo] #pasos a{color:#1c1c1c;text-decoration:underline}
+[data-tema=archivo] #pasos a::before{content:"» "}
+[data-tema=archivo] #pasos a.activo{font-weight:bold;text-decoration:none;color:#000}
+[data-tema=archivo] #pasos .miga{color:#556}
+[data-tema=archivo] #cuerpo{gap:0;align-items:stretch}
+[data-tema=archivo] #lateral{width:195px;background:#f3efe5;border-right:1px solid #cfc7b4;padding:10px}
+[data-tema=archivo] #app{padding:12px 16px 18px}
+[data-tema=archivo] .caja-l{border:1px solid #a39a86;background:#fff;margin-bottom:10px;padding:0 0 6px}
+[data-tema=archivo] .caja-l h3{background:#1c1c1c;color:#fff;font-size:10px;margin:0 0 6px;padding:3px 6px;text-transform:uppercase;letter-spacing:1px}
+[data-tema=archivo] .caja-l > :not(h3){margin-left:6px;margin-right:6px}
+[data-tema=archivo] #lateral ul{list-style:square}
+[data-tema=archivo] h2{font:bold 15px Georgia,"DejaVu Serif",serif;color:#1c1c1c;border-bottom:1px solid #b07d2b;padding-bottom:3px;margin:0 0 6px}
+[data-tema=archivo] .ayuda{color:#444}
+[data-tema=archivo] button{font:11px Tahoma,Verdana,"DejaVu Sans",sans-serif;padding:3px 10px;border:2px outset #e8e8e8;background:#dcdcdc;color:#000;border-radius:0}
+[data-tema=archivo] button:active{border-style:inset}
+[data-tema=archivo] button.prim{background:#1c1c1c;color:#fff;border-color:#555555}
+[data-tema=archivo] select{font:11px Verdana,"DejaVu Sans",sans-serif;width:calc(100% - 12px)}
+[data-tema=archivo] .lienzo{border:1px solid #7f8899}
+[data-tema=archivo] .texto{background:#fff;border:1px solid #cfc7b4;font-size:15px}
+[data-tema=archivo] .fila{border-bottom:1px solid #dde1e8}
+[data-tema=archivo] .fila canvas{border:1px solid #a39a86}
+[data-tema=archivo] .fila input{border:2px inset #ddd}
+[data-tema=archivo] .ctx{color:#666}
+[data-tema=archivo] .contador b{background:#000;color:#ffcc00;border:1px solid #555}
+[data-tema=archivo] #pie{background:#1c1c1c;color:#d9cfbb;font-size:10px;padding:10px;text-align:center;border-top:4px solid #b07d2b}
+[data-tema=archivo] #pie .extra::after{content:" · Optimizado para 1024×768"}
+[data-tema=archivo] .botones88 span{border:1px solid #b07d2b;background:#000000;color:#b07d2b}
+[data-tema=archivo] .sello::after{content:"Colección digital"}
+[data-tema=archivo] .sello::after{content:"Archivo histórico"}
+[data-tema=archivo] #cab{padding:20px 22px}
+[data-tema=archivo] .logo{border-radius:0;border:2px solid #b07d2b;font:bold 18px Georgia,"DejaVu Serif",serif;font-style:normal}
+[data-tema=archivo] .titulo{font:normal 28px Georgia,"DejaVu Serif",serif;text-transform:uppercase;letter-spacing:6px;font-variant:normal}
+[data-tema=archivo] .lema{color:#b07d2b;text-transform:uppercase;letter-spacing:2px;font-size:10px}
+[data-tema=archivo] #pasos{padding:5px 22px;border-bottom:1px solid #1c1c1c}
+[data-tema=archivo] #pasos a{color:#1c1c1c;text-decoration:none;text-transform:uppercase;font-size:10px;letter-spacing:1px;font-weight:bold}
+[data-tema=archivo] #pasos a::before{content:"■ "}
+[data-tema=archivo] #pasos a.activo{color:#fff}
+[data-tema=archivo] #pasos .miga{color:#3a2a10}
+[data-tema=archivo] .caja-l{border:1px dotted #8a8170}
+[data-tema=archivo] .caja-l h3{background:none;color:#1c1c1c;border-bottom:2px solid #b07d2b;margin:0 6px 6px;padding:5px 0 2px}
+[data-tema=archivo] h2{font:normal 18px Georgia,"DejaVu Serif",serif;text-transform:uppercase;letter-spacing:3px;border-bottom:1px solid #1c1c1c}
+[data-tema=archivo] h2::after{content:"";display:block;border-bottom:1px solid #b07d2b;margin-top:3px}
+[data-tema=archivo] button.prim{background:#1c1c1c;border-color:#555;color:#e9c98f}
+[data-tema=archivo] .sello{border-style:double;border-width:3px}
+[data-tema=archivo] #pie .extra::after{content:" · Memoria escrita, memoria abierta"}
+
+
+/* ===== Pasos nuevos: subir y descargar ===== */
+.zona{display:block;border:2px dashed #b07d2b;background:#faf7f0;padding:22px;text-align:center;cursor:pointer;margin:8px 0 14px}
+.zona.encima{background:#f1e6cf}
+.zona b{font:normal 15px Georgia,"DejaVu Serif",serif;letter-spacing:1px;text-transform:uppercase}
+.zona input{display:block;margin:10px auto 0}
+.form{display:grid;grid-template-columns:190px 1fr;gap:7px 12px;align-items:center;max-width:820px}
+.form label{font-weight:bold;text-align:right}
+.form input,.form select,.form textarea{font:12px Verdana,"DejaVu Sans",sans-serif;padding:3px 5px;border:2px inset #ddd;width:100%}
+.form textarea{height:52px}
+.form .nota{grid-column:2;color:#666;font-size:10px;margin-top:-4px}
+fieldset{border:1px dotted #8a8170;margin:0 0 14px;padding:8px 12px 12px}
+legend{font:bold 11px Verdana,"DejaVu Sans",sans-serif;text-transform:uppercase;letter-spacing:1px;padding:0 6px;border-bottom:2px solid #b07d2b}
+.archivos{margin:6px 0 0;padding:0;list-style:none}
+.archivos li{padding:3px 0;border-bottom:1px solid #e6e0d2;display:flex;gap:10px}
+.archivos li .est{margin-left:auto;color:#555}
+.archivos li.ok .est{color:#2e6b2e}.archivos li.error .est{color:#b00}
+progress{width:100%;height:16px;accent-color:#b07d2b}
+.cita{font:13px/1.5 Georgia,"DejaVu Serif",serif;background:#faf7f0;border-left:4px solid #b07d2b;padding:8px 12px;margin:6px 0 12px}
+.resumen td{padding:2px 12px 2px 0;vertical-align:top}
+.resumen td:first-child{font-weight:bold;white-space:nowrap}
+.oculto{display:none!important}
+#pasos a.inactivo{opacity:.45;cursor:not-allowed}
+.sesion{background:#fff8e1;border:1px solid #b07d2b;padding:8px 12px;margin:0 0 12px}
+@media (max-width:700px){.form{grid-template-columns:1fr}.form label{text-align:left}.form .nota{grid-column:1}}
+/* ===== Navegación entre secciones y subpasos ===== */
+#pasos a{text-decoration:none}
+#pasos a.seccion{font-size:11px}
+.subpasos{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 10px}
+.subpasos a{cursor:pointer;padding:4px 10px;border:1px solid #1c1c1c;font:bold 10px Verdana,"DejaVu Sans",sans-serif;text-transform:uppercase;letter-spacing:1px;color:#1c1c1c;background:#fff}
+.subpasos a.activo{background:#1c1c1c;color:#e9c98f}
+.subpasos a.inactivo{opacity:.4;cursor:not-allowed}
+/* ===== Archivo: lista, búsqueda y lectura ===== */
+.buscador{display:flex;gap:4px}
+.buscador input{flex:1;min-width:0;font:12px Verdana,"DejaVu Sans",sans-serif;padding:3px 5px;border:2px inset #ddd}
+.lista-pag{list-style:none;padding:0;margin:0}
+.lista-pag li{margin:0 0 4px}
+.lista-pag a{color:#1c1c1c}
+.tabla{border-collapse:collapse;width:100%}
+.tabla td,.tabla th{border-bottom:1px solid #e6e0d2;padding:6px 8px;text-align:left;vertical-align:top}
+.tabla th{font-size:10px;text-transform:uppercase;letter-spacing:1px;border-bottom:2px solid #b07d2b}
+.tabla img{width:70px;border:1px solid #a39a86;display:block}
+.estado{display:inline-block;padding:1px 6px;font-size:10px;text-transform:uppercase;letter-spacing:1px;border:1px solid}
+.estado.si{color:#2e6b2e;border-color:#2e6b2e}.estado.no{color:#8a6d1f;border-color:#b07d2b}
+.resultado{border-bottom:1px dotted #8a8170;padding:8px 0}
+.resultado .frag{font:14px/1.6 Georgia,"DejaVu Serif",serif;margin:4px 0}
+mark,.hallada{background:#ffe066;color:#000;outline:1px solid #b07d2b}
+.meta-linea{color:#555;margin:-2px 0 10px}
+.ver{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.tres{display:flex;gap:12px;align-items:flex-start}
+.tres > div{flex:1;min-width:0}
+.tres .col-img{flex:1.1;position:relative}
+.tres h4{margin:0 0 4px;font:bold 10px Verdana,"DejaVu Sans",sans-serif;text-transform:uppercase;letter-spacing:1px;border-bottom:2px solid #b07d2b;padding-bottom:2px}
+.tres .texto{font-size:15px;max-height:80vh;overflow:auto}
+.marco{position:relative}
+.marco img{width:100%;display:block;border:1px solid #7f8899}
+.texto .distinta{text-decoration:line-through;text-decoration-color:#c00;color:#8a1d1d}
+.texto .corregida{background:#d9f0d3;border-bottom:2px solid #2e6b2e}
+.descargas{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.descargas a{display:inline-block;padding:4px 10px;border:2px outset #e8e8e8;background:#dcdcdc;color:#000;text-decoration:none;font-size:11px}
+.descargas a.prim{background:#1c1c1c;color:#e9c98f;border-color:#555}
+.boton-foto{display:block;text-align:center;background:#1c1c1c;color:#e9c98f;padding:14px;font:bold 14px Verdana,"DejaVu Sans",sans-serif;letter-spacing:1px;cursor:pointer;margin:6px 0 8px;border:2px outset #555}
+.boton-foto input{display:none}
+.comparacion td{padding:3px 12px 3px 0}
+.comparacion .barra-cer{display:inline-block;height:10px;background:#b07d2b;vertical-align:middle}
+/* ===== Pantallas chicas (móvil) ===== */
+@media (max-width:900px){#lateral{order:2}#app{order:1}.tres{flex-direction:column}.tres > div{width:100%}}
+@media (max-width:600px){
+  .titulo{font-size:19px!important;letter-spacing:3px!important}
+  .lema{font-size:9px!important;letter-spacing:1px!important}
+  .sello,#pasos .miga{display:none}
+  #cab{padding:12px!important}
+  #pasos{padding:4px 10px!important;gap:10px!important}
+  #app{padding:10px!important}
+  .fila{flex-direction:column;align-items:stretch}.fila canvas{max-width:100%}
+  .fila input{width:100%}
+  .tabla img{width:48px}
+}

@@ -1,9 +1,9 @@
-name: OCR de páginas
+name: OCR y publicación del archivo
 
 on:
   push:
     branches: [main]
-    paths: ['imagenes/**', 'ocr/**']
+    paths: ['imagenes/**', 'ocr/**', 'fuentes.json', 'docs/correcciones/**']
   workflow_dispatch:
     inputs:
       todas:
@@ -56,6 +56,8 @@ jobs:
           ANTES: ${{ github.event.before }}
         run: |
           # Si cambió la configuración o las palabras permitidas, se rehacen todas las páginas
+          # (menos las que ya tienen corrección en docs/correcciones/). Al final se publica:
+          # índice, textos, metadatos con procedencia y paquete ZIP en docs/descargas/.
           ARG=""
           if [ "$TODAS" = "true" ]; then ARG="--todas"; fi
           if [ -n "$ANTES" ] && git diff --name-only "$ANTES" HEAD 2>/dev/null | grep -q '^ocr/'; then ARG="--todas"; fi
@@ -65,6 +67,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/datos docs/paginas
+          git add docs/datos docs/paginas docs/descargas
           if git diff --cached --quiet; then echo "Sin cambios."; else
-            git commit -m "OCR: actualizar páginas" && git push; fi
+            git commit -m "OCR y publicación: actualizar el archivo" && git push; fi

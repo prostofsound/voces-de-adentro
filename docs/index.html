@@ -1,222 +1,230 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-tema="archivo">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Revisión del OCR · Archivo Abierto</title>
-<style>
-body{font-family:system-ui,sans-serif;color:#1d1d1d;background:#fff;margin:0;padding:16px 20px}
-h1{font-size:20px;margin:0 0 10px}
-.barra{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
-button{font-size:14px;padding:6px 14px;border-radius:6px;border:1px solid #999;background:#f3f3f3;cursor:pointer}
-button.prim{background:#1f5fbf;color:#fff;border-color:#1f5fbf}
-.cols{display:flex;gap:16px;align-items:flex-start}
-.lienzo{position:relative;width:50%;flex:none;border:1px solid #ccc;cursor:crosshair}
-.lienzo img{width:100%;display:block}
-.caja{position:absolute;box-sizing:border-box;border:2px solid;pointer-events:none}
-.texto{flex:1;font-family:Georgia,serif;font-size:16px;line-height:1.7;background:#fafafa;padding:10px 14px}
-.texto span{cursor:pointer;border-radius:3px;padding:0 1px}
-.texto span:hover{outline:1px dashed #888}
-.texto span.cambiada{text-decoration:underline dotted #1f5fbf}
-.roja{background:#ffd0d0}.naranja{background:#ffe0a8}.usuario{background:#cfe0ff}
-.leyenda span{display:inline-block;padding:1px 8px;margin-right:6px;border-radius:3px;font-size:13px}
-.fila{display:flex;gap:14px;align-items:center;border-bottom:1px solid #e3e3e3;padding:8px 0}
-.fila canvas{border:1px solid #ccc;max-width:62%}
-.fila input{font-size:17px;padding:4px 8px;width:230px;font-family:Georgia,serif}
-.fila .ctx{font-size:12px;color:#666;max-width:280px}
-.aviso{padding:8px 12px;background:#e8f5e9;border:1px solid #9c9;border-radius:6px;margin:8px 0}
-.ayuda{color:#444;font-size:14px;margin:4px 0 10px}
-@media (max-width:900px){.cols{flex-direction:column}.lienzo{width:100%}}
-</style>
+<title>Archivo · Voces de Adentro</title>
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<h1>Revisión del OCR</h1>
-<div class="barra">
-  <label>Página: <select id="pag"></select></label>
-  <label>Umbral de confianza: <input type="range" id="umbral" min="0" max="100" step="5"> <b id="umbral-v"></b></label>
-  <span class="leyenda"><span class="roja">confianza baja + fuera del diccionario</span><span class="naranja">fuera del diccionario</span><span class="usuario">marcada por ti</span></span>
-</div>
-<div id="p1">
-  <p class="ayuda">Haz clic en una palabra (en el texto o en la imagen) para <b>marcarla</b> como error o <b>quitarle</b> la marca. <span id="cuenta"></span> Tu avance se guarda en este navegador.</p>
-  <div class="cols"><div class="lienzo" id="lienzo"><img id="img" alt="Página escaneada"></div><div class="texto" id="texto"></div></div>
-  <div class="barra" style="margin-top:12px"><button class="prim" id="sig">Siguiente: corregir las palabras marcadas →</button></div>
-</div>
-<div id="p2" hidden>
-  <div class="barra"><button id="volver">← Volver a marcar</button><span class="ayuda">Escribe la forma correcta. Si la palabra estaba bien, déjala igual.</span></div>
-  <div id="lista"></div>
-  <div class="barra" style="margin-top:12px">
-    <button class="prim" id="exportar">Descargar esta página corregida</button>
-    <button id="borrar">Empezar de nuevo esta página</button>
+<div id="sitio">
+<header id="cab">
+  <div class="marca">
+    <a class="logo" href="index.html" style="text-decoration:none">VA</a>
+    <div><div class="titulo">Voces de Adentro</div><div class="lema">Documentos históricos venezolanos · OCR revisado por personas</div></div>
   </div>
-  <div class="aviso" id="aviso" hidden></div>
-  <div id="copias" hidden>
-    <p class="ayuda">Si tu navegador no descargó los archivos, cópialos desde aquí:</p>
-    <div class="barra"><button data-c="txt">Copiar texto corregido</button><button data-c="json">Copiar JSON</button><button data-c="csv">Copiar registro CSV</button><span id="copiado"></span></div>
-  </div>
+  <span class="sello"></span>
+</header>
+<nav id="pasos">
+  <a class="seccion activo" href="index.html">Archivo</a>
+  <a class="seccion" href="revisar.html">Revisar</a>
+  <a class="seccion" href="subir.html">Prueba con tus páginas</a>
+  <span class="miga">Archivo › <span id="miga-pag"></span></span>
+</nav>
+<div id="cuerpo">
+  <aside id="lateral">
+    <div class="caja-l">
+      <h3>Buscar</h3>
+      <form class="buscador" id="f-buscar"><input id="q" type="search" placeholder="palabra o frase" aria-label="Buscar"><button>Buscar</button></form>
+      <p class="ayuda" style="margin:6px 0 0">Busca en el texto corregido y en el OCR sin revisar, sin importar tildes ni mayúsculas.</p>
+    </div>
+    <div class="caja-l">
+      <h3>Páginas</h3>
+      <ul class="lista-pag" id="lista-pag"></ul>
+    </div>
+    <div class="caja-l">
+      <h3>Descargas</h3>
+      <div class="descargas"><a class="prim" id="paquete" href="descargas/voces-de-adentro.zip" download>Paquete completo (ZIP)</a></div>
+      <p class="ayuda" style="margin:0">Imágenes, textos, datos de cada palabra, metadatos con su procedencia y cita.</p>
+    </div>
+    <div class="caja-l">
+      <h3>Colores</h3>
+      <div class="leyenda"><span class="hallada">término buscado</span><span style="background:#d9f0d3">corregido por una persona</span><span style="color:#8a1d1d;text-decoration:line-through">error del OCR</span></div>
+    </div>
+  </aside>
+  <main id="app">
+    <!-- Portada: lista de páginas o resultados -->
+    <div id="v-lista">
+      <h2 id="titulo-lista">El archivo</h2>
+      <p class="ayuda" id="intro">Páginas de documentos históricos pasadas a texto con OCR y revisadas por personas. Busca un término, abre una página y compara la imagen con el OCR y la corrección.</p>
+      <div id="resultados"></div>
+      <table class="tabla" id="tabla"><thead><tr><th></th><th>Documento</th><th>Origen</th><th>Estado</th></tr></thead><tbody></tbody></table>
+    </div>
+    <!-- Lectura de una página -->
+    <div id="v-pagina" hidden>
+      <div class="barra" style="margin-top:0"><a href="#" id="volver-lista">← Volver al archivo</a><span id="nav-res"></span></div>
+      <h2 id="titulo-pag"></h2>
+      <div class="meta-linea" id="meta-pag"></div>
+      <div class="ver">
+        <b>Mostrar:</b>
+        <label><input type="checkbox" data-col="img" checked> Imagen</label>
+        <label><input type="checkbox" data-col="ocr" checked> OCR sin revisar</label>
+        <label><input type="checkbox" data-col="corr" checked> Corrección</label>
+        <span class="ayuda" id="cuenta-q"></span>
+      </div>
+      <div class="tres">
+        <div class="col-img" data-col="img"><h4>Imagen</h4><div class="marco" id="marco"><img id="img" alt="Imagen de la página"></div></div>
+        <div data-col="ocr"><h4>OCR sin revisar</h4><div class="texto" id="t-ocr"></div></div>
+        <div data-col="corr"><h4>Corrección</h4><div class="texto" id="t-corr"></div></div>
+      </div>
+      <p class="ayuda" style="margin-bottom:2px"><b>Cómo citar esta página</b></p>
+      <div class="cita" id="cita-pag"></div>
+      <div class="descargas" id="desc-pag"></div>
+    </div>
+  </main>
 </div>
 <script>
 const $ = id => document.getElementById(id);
-const COLOR = {roja:'#e00000', naranja:'#f08c00', usuario:'#1f5fbf'};
-let pg = null;        // página actual
-let estado = null;    // {umbral, cambios: {i: {m: marca|null, c: corrección}}}
+const sinTildes = s => s.normalize('NFD').replace(/\p{Mn}/gu, '');
+const PUNT = '.,;:()[]¿?¡!«»"“”\'‘’';
+const limpiar = w => { let a = 0, b = w.length; while (a < b && PUNT.includes(w[a])) a++; while (b > a && PUNT.includes(w[b-1])) b--; return w.slice(a, b); };
+const norm = w => sinTildes(limpiar(w).toLowerCase()).replace(/-+$/, '');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let IND = null; const PAG = {};   // nombre → {info, ocr, corr}
 
-const clave = () => 'revision:' + pg.nombre;
-function guardarEstado(){ try { localStorage.setItem(clave(), JSON.stringify(estado)); } catch(e){} }
-
-function marcaAuto(p, u){
-  if (p.fuera && p.conf < u) return 'roja';
-  if (p.fuera && !p.mayus) return 'naranja';
-  return null;
-}
-function marcaActual(i){
-  const c = estado.cambios[i];
-  return (c && 'm' in c) ? c.m : marcaAuto(pg.palabras[i], estado.umbral);
-}
-function correccion(i){ const c = estado.cambios[i]; return (c && 'c' in c) ? c.c : pg.palabras[i].texto; }
-function cambiar(i, obj){ estado.cambios[i] = Object.assign(estado.cambios[i] || {}, obj); guardarEstado(); }
-
-function alternar(i){
-  const auto = marcaAuto(pg.palabras[i], estado.umbral);
-  cambiar(i, {m: marcaActual(i) ? null : (auto || 'usuario')});
-  dibujar();
+async function cargar(){
+  IND = await (await fetch('datos/indice.json', {cache: 'no-store'})).json();
+  if (IND.paquete) $('paquete').href = IND.paquete;
+  IND.paginas = IND.paginas.map(p => typeof p === 'string' ? {nombre: p, titulo: p} : p);
+  await Promise.all(IND.paginas.map(async info => {
+    const ocr = await (await fetch('datos/' + encodeURIComponent(info.nombre) + '.json', {cache: 'no-store'})).json();
+    let corr = null;
+    if (info.corregida){ try { corr = await (await fetch('correcciones/' + encodeURIComponent(info.nombre) + '.json', {cache: 'no-store'})).json(); } catch(e){} }
+    PAG[info.nombre] = {info, ocr, corr};
+  }));
+  $('lista-pag').innerHTML = IND.paginas.map(p => `<li><a href="?p=${encodeURIComponent(p.nombre)}">${esc(p.titulo || p.nombre)}</a>${p.titulo && p.titulo !== p.nombre ? ' <span class="ayuda">(' + esc(p.nombre) + ')</span>' : ''} ${p.corregida ? '✓' : ''}</li>`).join('');
+  route();
 }
 
-async function cargarIndice(){
-  const ind = await (await fetch('datos/indice.json', {cache:'no-store'})).json();
-  ind.paginas.forEach(n => { const o = document.createElement('option'); o.value = o.textContent = n; $('pag').appendChild(o); });
-  const pedida = new URLSearchParams(location.search).get('pagina');
-  if (pedida && ind.paginas.includes(pedida)) $('pag').value = pedida;
-  await cargarPagina($('pag').value);
+// Unidades de búsqueda: cada palabra, uniendo las cortadas con guion al final de línea
+function unidades(palabras){
+  const u = [];
+  for (let i = 0; i < palabras.length; i++){
+    const t = limpiar(palabras[i].texto), sig = palabras[i+1];
+    if (t.endsWith('-') && sig && sig.linea.join() !== palabras[i].linea.join()){
+      u.push({n: norm(t.slice(0, -1) + limpiar(sig.texto)), i: [i, i+1]}); i++;
+    } else u.push({n: norm(palabras[i].texto), i: [i]});
+  }
+  return u;
 }
-async function cargarPagina(nombre){
-  pg = await (await fetch('datos/' + encodeURIComponent(nombre) + '.json', {cache:'no-store'})).json();
-  let guardado = null; try { guardado = JSON.parse(localStorage.getItem('revision:' + pg.nombre) || 'null'); } catch(e){}
-  estado = guardado || {umbral: pg.umbral ?? 70, cambios: {}};
-  $('umbral').value = estado.umbral; $('umbral-v').textContent = estado.umbral;
-  $('img').src = pg.imagen;
-  await $('img').decode().catch(()=>{});
-  mostrar(1);
+function buscarEn(palabras, q){
+  const qs = q.split(/\s+/).map(norm).filter(Boolean);
+  if (!qs.length || !palabras) return [];
+  const u = unidades(palabras), res = [];
+  for (let k = 0; k + qs.length <= u.length; k++){
+    const ok = qs.length === 1 ? u[k].n.includes(qs[0])
+      : qs.every((w, j) => j === 0 ? u[k+j].n.endsWith(w) : j === qs.length - 1 ? u[k+j].n.startsWith(w) : u[k+j].n === w);
+    if (ok) res.push({k, len: qs.length, idx: u.slice(k, k + qs.length).flatMap(x => x.i), u});
+  }
+  return res;
 }
-function mostrar(n){ $('p1').hidden = n!==1; $('p2').hidden = n!==2; $('aviso').hidden = true; $('copias').hidden = true; n===1 ? dibujar() : lista(); }
-
-function dibujar(){
-  const lz = $('lienzo'); lz.querySelectorAll('.caja').forEach(e => e.remove());
-  const tx = $('texto'); tx.innerHTML = '';
-  let ant = null, n = 0;
-  pg.palabras.forEach((p, i) => {
-    if (ant){
-      if (p.linea.join() !== ant.join()){
-        tx.appendChild(document.createElement('br'));
-        if (p.linea[0] !== ant[0] || p.linea[1] !== ant[1]) tx.appendChild(document.createElement('br'));
-      } else tx.appendChild(document.createTextNode(' '));
-    }
-    const m = marcaActual(i), corr = correccion(i);
-    const s = document.createElement('span'); s.textContent = corr;
-    s.title = 'confianza ' + Math.round(p.conf) + (p.motivo ? ' · ' + p.motivo : '') + (corr !== p.texto ? ' · OCR: ' + p.texto : '');
-    if (corr !== p.texto) s.classList.add('cambiada');
-    if (m){
-      s.classList.add(m); n++;
-      const [x,y,w,h] = p.caja, c = document.createElement('div'); c.className = 'caja';
-      Object.assign(c.style, {left:(x-2)/pg.ancho*100+'%', top:(y-2)/pg.alto*100+'%', width:(w+4)/pg.ancho*100+'%', height:(h+4)/pg.alto*100+'%', borderColor:COLOR[m]});
-      lz.appendChild(c);
-    }
-    s.onclick = () => alternar(i);
-    tx.appendChild(s); ant = p.linea;
-  });
-  $('cuenta').textContent = n + ' palabra(s) marcada(s).';
+function fragmento(palabras, r){
+  const a = Math.max(0, r.k - 8), b = Math.min(r.u.length, r.k + r.len + 8);
+  const marcados = new Set(r.idx);
+  let s = a > 0 ? '… ' : '';
+  for (let k = a; k < b; k++) for (const i of r.u[k].i){ const w = esc(palabras[i].texto); s += (marcados.has(i) ? '<mark>' + w + '</mark>' : w) + ' '; }
+  return s + (b < r.u.length ? '…' : '');
 }
+const corrPal = d => d.corr ? d.corr.palabras.map(p => ({texto: p.texto, linea: p.linea})) : null;
 
-$('lienzo').onclick = ev => {
-  const r = $('img').getBoundingClientRect();
-  const x = (ev.clientX - r.left) / r.width * pg.ancho, y = (ev.clientY - r.top) / r.height * pg.alto;
-  const i = pg.palabras.findIndex(p => x >= p.caja[0]-3 && x <= p.caja[0]+p.caja[2]+3 && y >= p.caja[1]-3 && y <= p.caja[1]+p.caja[3]+3);
-  if (i >= 0) alternar(i);
-};
-
-function lista(){
-  const L = $('lista'); L.innerHTML = '';
-  const img = $('img');
-  const fx = img.naturalWidth / pg.ancho, fy = img.naturalHeight / pg.alto;
-  const marcadas = pg.palabras.map((p,i) => i).filter(i => marcaActual(i));
-  if (!marcadas.length){ L.innerHTML = '<p>No hay palabras marcadas en esta página.</p>'; return; }
-  marcadas.forEach(i => {
-    const p = pg.palabras[i], m = marcaActual(i);
-    const misma = pg.palabras.filter(q => q.linea.join() === p.linea.join());
-    const x0 = Math.min(...misma.map(q=>q.caja[0]))-6, y0 = Math.min(...misma.map(q=>q.caja[1]))-6;
-    const x1 = Math.max(...misma.map(q=>q.caja[0]+q.caja[2]))+6, y1 = Math.max(...misma.map(q=>q.caja[1]+q.caja[3]))+6;
-    const esc = Math.max(1, 720/(x1-x0));
-    const cv = document.createElement('canvas'); cv.width = (x1-x0)*esc; cv.height = (y1-y0)*esc;
-    const ctx = cv.getContext('2d'); ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(img, x0*fx, y0*fy, (x1-x0)*fx, (y1-y0)*fy, 0, 0, cv.width, cv.height);
-    ctx.strokeStyle = COLOR[m]; ctx.lineWidth = 2;
-    ctx.strokeRect((p.caja[0]-x0-2)*esc, (p.caja[1]-y0-2)*esc, (p.caja[2]+4)*esc, (p.caja[3]+4)*esc);
-    const f = document.createElement('div'); f.className = 'fila';
-    const inp = document.createElement('input'); inp.value = correccion(i);
-    inp.oninput = () => cambiar(i, {c: inp.value});
-    inp.onkeydown = e => { if (e.key === 'Enter'){ const t = [...L.querySelectorAll('input')]; const k = t.indexOf(inp); if (t[k+1]) t[k+1].focus(); } };
-    const d = document.createElement('div'), ctxt = document.createElement('div'); ctxt.className = 'ctx';
-    ctxt.textContent = 'OCR: «' + p.texto + '» · confianza ' + Math.round(p.conf) + ' · ' + (m === 'usuario' ? 'marcada por ti' : p.motivo);
-    d.append(inp, ctxt); f.append(cv, d); L.appendChild(f);
-  });
+function vistaLista(q){
+  $('v-lista').hidden = false; $('v-pagina').hidden = true;
+  $('q').value = q || '';
+  const tb = $('tabla').tBodies[0]; tb.innerHTML = '';
+  for (const p of IND.paginas){
+    const tr = tb.insertRow(), url = '?p=' + encodeURIComponent(p.nombre) + (q ? '&q=' + encodeURIComponent(q) : '');
+    tr.innerHTML = `<td><a href="${url}"><img src="${esc(p.imagen || 'paginas/' + p.nombre + '.jpg')}" alt="" loading="lazy"></a></td>
+      <td><a href="${url}"><b>${esc(p.titulo || p.nombre)}</b></a><br><span class="ayuda">${esc([p.fecha, p.archivo].filter(Boolean).join(' · ') || p.nombre)}</span></td>
+      <td>${esc(p.archivo_origen || '')}${p.pagina_en_archivo ? ', p. ' + p.pagina_en_archivo : ''}</td>
+      <td>${p.corregida ? `<span class="estado si">revisada</span><br><span class="ayuda">${p.corregidas} palabra(s) corregida(s)${p.revisor ? ' por ' + esc(p.revisor) : ''}</span>` : '<span class="estado no">solo OCR</span>'}</td>`;
+  }
+  const R = $('resultados'); R.innerHTML = '';
+  if (!q){ $('titulo-lista').textContent = 'El archivo'; $('intro').hidden = false; return; }
+  $('intro').hidden = true;
+  let total = 0, html = '';
+  for (const p of IND.paginas){
+    const d = PAG[p.nombre], enCorr = buscarEn(corrPal(d), q), enOcr = buscarEn(d.ocr.palabras, q);
+    if (!enCorr.length && !enOcr.length) continue;
+    total += Math.max(enCorr.length, enOcr.length);
+    const muestra = enCorr[0] ? fragmento(d.corr.palabras, enCorr[0]) : fragmento(d.ocr.palabras, enOcr[0]);
+    const nota = d.corr ? (enCorr.length && !enOcr.length ? ' · <b>solo aparece en la corrección</b>: el OCR no lo había leído bien' :
+                           !enCorr.length ? ' · solo en el OCR sin revisar' : '') : ' · página sin revisar';
+    html += `<div class="resultado"><a href="?p=${encodeURIComponent(p.nombre)}&q=${encodeURIComponent(q)}"><b>${esc(p.titulo || p.nombre)}</b></a>
+      <span class="ayuda">${esc(p.nombre)} · ${d.corr ? enCorr.length + ' en la corrección, ' : ''}${enOcr.length} en el OCR${nota}</span>
+      <div class="frag">${muestra}</div></div>`;
+  }
+  $('titulo-lista').textContent = `Resultados para «${q}»`;
+  R.innerHTML = html || `<p>No se encontró «${esc(q)}». Prueba con otra forma de escribirlo: la ortografía del siglo XIX a veces cambia (fué, á, ó…).</p>`;
 }
 
-function textoCorregido(){
-  let s = '', ant = null;
-  pg.palabras.forEach((p, i) => {
-    if (ant){ if (p.linea.join() !== ant.join()) s += (p.linea[0]!==ant[0] || p.linea[1]!==ant[1]) ? '\n\n' : '\n'; else s += ' '; }
-    s += correccion(i); ant = p.linea;
-  });
-  return s + '\n';
-}
-const csvc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-function bajar(nombre, txt, tipo){
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([txt], {type: tipo + ';charset=utf-8'}));
-  a.download = nombre; document.body.appendChild(a); a.click(); a.remove();
-}
-let ultimo = null;
-document.querySelectorAll('#copias button').forEach(b => b.onclick = async () => {
-  try { await navigator.clipboard.writeText(ultimo[b.dataset.c]); $('copiado').textContent = 'Copiado.'; }
-  catch(e){ $('copiado').textContent = 'No se pudo copiar.'; }
-});
-function exportar(){
-  const u = estado.umbral;
-  const palabras = pg.palabras.map((p, i) => ({texto: correccion(i), ocr: p.texto, conf: p.conf, linea: p.linea, caja: p.caja,
-                                               marca_auto: marcaAuto(p, u), marca_final: marcaActual(i)}));
-  const json = {nombre: pg.nombre, imagen: pg.imagen, ancho: pg.ancho, alto: pg.alto, umbral: u,
-                revisado: new Date().toISOString(), palabras};
-  const filas = [['pagina','n','ocr','corregida','confianza','marca_auto','marca_final','cambio','x','y','ancho','alto'].join(',')];
-  const desmarcadas = new Set();
+function pintarTexto(cont, palabras, clase, distintas, hallados){
+  cont.innerHTML = ''; let ant = null;
   palabras.forEach((p, i) => {
-    if (!p.marca_auto && !p.marca_final && p.texto === p.ocr) return;
-    if (p.marca_auto && !p.marca_final && pg.palabras[i].fuera) desmarcadas.add(p.ocr.replace(/^[.,;:()¿?¡!«»"']+|[.,;:()¿?¡!«»"'-]+$/g, ''));
-    filas.push([pg.nombre, i, p.ocr, p.texto, Math.round(p.conf), p.marca_auto, p.marca_final, p.texto !== p.ocr ? 'sí' : 'no', ...p.caja].map(csvc).join(','));
+    if (ant){
+      if (p.linea.join() !== ant.join()){ cont.appendChild(document.createElement('br')); if (p.linea[0] !== ant[0] || p.linea[1] !== ant[1]) cont.appendChild(document.createElement('br')); }
+      else cont.appendChild(document.createTextNode(' '));
+    }
+    const s = document.createElement('span'); s.textContent = p.texto;
+    if (distintas.has(i)) s.className = clase;
+    if (hallados.has(i)) s.classList.add('hallada');
+    cont.appendChild(s); ant = p.linea;
   });
-  ultimo = {txt: textoCorregido(), json: JSON.stringify(json, null, 1), csv: filas.join('\n') + '\n'};
-  try {
-  bajar(pg.nombre + '_corregido.txt', ultimo.txt, 'text/plain');
-  bajar(pg.nombre + '_corregido.json', JSON.stringify(json, null, 1), 'application/json');
-  bajar(pg.nombre + '_registro.csv', '﻿' + filas.join('\n') + '\n', 'text/csv');
-  if (desmarcadas.size) bajar(pg.nombre + '_palabras_para_permitir.txt', [...desmarcadas].join('\n') + '\n', 'text/plain');
-  } catch(e) {}
-  $('copias').hidden = false;
-  const cambios = palabras.filter(p => p.texto !== p.ocr).length;
-  $('aviso').hidden = false;
-  $('aviso').textContent = `Descargados: texto corregido, JSON y registro (${cambios} palabra(s) cambiada(s))` +
-    (desmarcadas.size ? `, y ${desmarcadas.size} palabra(s) que desmarcaste para añadir a ocr/palabras_permitidas.txt.` : '.');
 }
-
-$('pag').onchange = () => cargarPagina($('pag').value);
-$('umbral').oninput = () => { estado.umbral = +$('umbral').value; $('umbral-v').textContent = estado.umbral; guardarEstado(); $('p1').hidden ? lista() : dibujar(); };
-$('sig').onclick = () => mostrar(2);
-$('volver').onclick = () => mostrar(1);
-$('exportar').onclick = exportar;
-$('borrar').onclick = () => {
-  const b = $('borrar');
-  if (b.dataset.seguro){ try { localStorage.removeItem(clave()); } catch(e){} delete b.dataset.seguro; b.textContent = 'Empezar de nuevo esta página'; cargarPagina(pg.nombre); }
-  else { b.dataset.seguro = '1'; b.textContent = '¿Seguro? Pulsa otra vez para borrar marcas y correcciones'; }
+function vistaPagina(nombre, q){
+  const d = PAG[nombre]; if (!d) return vistaLista(q);
+  $('v-lista').hidden = true; $('v-pagina').hidden = false; $('q').value = q || '';
+  const p = d.info, o = d.ocr, m = d.ocr.procedencia || {};
+  $('titulo-pag').textContent = (p.titulo || p.nombre) + (p.titulo && p.titulo !== p.nombre ? ' · ' + p.nombre : '');
+  $('meta-pag').innerHTML = [p.fecha, p.archivo, p.licencia && 'Licencia: ' + esc(p.licencia),
+    p.url && `<a href="${esc(p.url)}" target="_blank" rel="noopener">ver el original</a>`,
+    'Origen: ' + esc(p.archivo_origen || '') + (p.pagina_en_archivo ? ', página ' + p.pagina_en_archivo : ''),
+    p.corregida ? 'Revisada' + (p.revisor ? ' por ' + esc(p.revisor) : '') : 'Sin revisar'].filter(Boolean).map(x => typeof x === 'string' && !x.includes('<') ? esc(x) : x).join(' · ');
+  $('volver-lista').href = q ? '?q=' + encodeURIComponent(q) : './';
+  // diferencias OCR ↔ corrección (misma palabra, mismo índice)
+  const dif = new Set(); if (d.corr) d.corr.palabras.forEach((w, i) => { if (w.texto !== w.ocr) dif.add(i); });
+  const hOcr = new Set(buscarEn(o.palabras, q || '').flatMap(r => r.idx));
+  const hCorr = new Set(buscarEn(corrPal(d), q || '').flatMap(r => r.idx));
+  pintarTexto($('t-ocr'), o.palabras, 'distinta', dif, hOcr);
+  if (d.corr) pintarTexto($('t-corr'), d.corr.palabras, 'corregida', dif, hCorr);
+  else $('t-corr').innerHTML = '<p class="ayuda">Esta página todavía no tiene revisión. Puedes hacerla en <a href="revisar.html?pagina=' + encodeURIComponent(nombre) + '">Revisar</a>.</p>';
+  $('cuenta-q').textContent = q ? `«${q}»: ${hCorr.size ? 'en la corrección, ' : ''}${hOcr.size ? 'en el OCR' : 'no está en el OCR'}` : '';
+  // cajas sobre la imagen
+  const marco = $('marco'); marco.querySelectorAll('.caja').forEach(e => e.remove());
+  $('img').src = o.imagen;
+  new Set([...hOcr, ...hCorr]).forEach(i => {
+    const [x, y, w, h] = o.palabras[i].caja, c = document.createElement('div'); c.className = 'caja';
+    Object.assign(c.style, {left: (x-2)/o.ancho*100+'%', top: (y-2)/o.alto*100+'%', width: (w+4)/o.ancho*100+'%', height: (h+4)/o.alto*100+'%', borderColor: '#e0a800', background: 'rgba(255,224,102,.35)'});
+    marco.appendChild(c);
+  });
+  // cita y descargas
+  fetch(p.metadatos || 'descargas/metadatos/' + nombre + '.json', {cache: 'no-store'}).then(r => r.json()).then(md => $('cita-pag').textContent = md.cita_sugerida).catch(() => $('cita-pag').textContent = '');
+  const links = [['Imagen (JPG)', p.imagen || o.imagen], ['Texto OCR (TXT)', p.texto_ocr], ['Texto corregido (TXT)', p.texto_corregido],
+                 ['Metadatos y procedencia (JSON)', p.metadatos], ['Palabras del OCR (JSON)', p.datos_ocr], ['Corrección (JSON)', p.correccion]];
+  $('desc-pag').innerHTML = links.filter(l => l[1]).map(([t, u], k) => `<a ${k === 0 ? 'class="prim" ' : ''}href="${esc(u)}" download>${t}</a>`).join('');
+  // siguiente / anterior
+  const k = IND.paginas.findIndex(x => x.nombre === nombre), qs = q ? '&q=' + encodeURIComponent(q) : '';
+  $('nav-res').innerHTML = (k > 0 ? `<a href="?p=${encodeURIComponent(IND.paginas[k-1].nombre)}${qs}">‹ anterior</a> ` : '') +
+                           (k < IND.paginas.length - 1 ? ` <a href="?p=${encodeURIComponent(IND.paginas[k+1].nombre)}${qs}">siguiente ›</a>` : '');
+  document.title = (p.titulo || p.nombre) + ' · Voces de Adentro';
+}
+document.querySelectorAll('.ver input').forEach(c => c.onchange = () => document.querySelectorAll('.tres [data-col="' + c.dataset.col + '"]').forEach(e => e.hidden = !c.checked));
+function route(){
+  const u = new URLSearchParams(location.search), p = u.get('p'), q = (u.get('q') || '').trim();
+  p ? vistaPagina(p, q) : vistaLista(q);
+}
+$('f-buscar').onsubmit = e => {
+  e.preventDefault(); const q = $('q').value.trim(), u = new URLSearchParams(location.search);
+  const p = u.get('p'), url = '?' + (q ? 'q=' + encodeURIComponent(q) : '');
+  history.pushState(null, '', url === '?' ? './' : url); vistaLista(q);
 };
-cargarIndice().catch(e => { document.body.insertAdjacentHTML('beforeend', '<p class="aviso">No se pudieron cargar los datos: ' + e + '</p>'); });
+window.onpopstate = route;
+cargar().catch(e => { $('resultados').innerHTML = '<p class="aviso">No se pudo cargar el archivo: ' + esc(e) + '</p>'; });
 </script>
+
+<footer id="pie">
+  <div>Voces de Adentro · OCR con Tesseract, revisión por personas · <a href="https://github.com/prostofsound/voces-de-adentro" style="color:inherit">código</a><span class="extra"></span></div>
+  <div class="botones88"><span>HTML<br>a mano</span><span>OCR<br>Tesseract</span><span>Revisado<br>por personas</span><span>Voces de<br>Adentro</span></div>
+</footer>
+</div>
 </body>
 </html>
