@@ -1,15 +1,15 @@
 # Archivo Abierto: OCR y revisión
 
-Pipeline sin servidor para pasar a texto las páginas de *El Venezolano* (1845) y revisarlas a mano.
+Pipeline sin servidor para pasar a texto las páginas de archivos de la historia venezolana y revisarlas a mano.
 
 1. **OCR en GitHub Actions.** Subes imágenes o PDF a `imagenes/`. El workflow corre Tesseract 5 (modelos `tessdata_best` `spa` + `spa_old`) y marca las palabras dudosas. Luego guarda en `docs/datos/` un JSON por página, con cada palabra, su posición, su confianza y sus marcas.
 2. **Revisión en GitHub Pages.** `docs/index.html` es una página estática: no necesita servidor ni instalar nada. Carga la imagen y su JSON. Ahí marcas o desmarcas palabras con un clic, las corriges junto al recorte de la imagen y descargas el resultado.
 
-## Correr en tu computadora (rápido)
+## Correr
 
 Necesitas [Miniconda](https://docs.conda.io/en/latest/miniconda.html) o Miniforge. El entorno trae Python, Tesseract y poppler (para PDF), así que no hay que instalar nada más. Funciona igual en Windows, macOS y Linux.
 
-**Una sola vez:**
+**Correr una sola vez:**
 ```
 conda env create -f environment.yml
 conda activate archivo-ocr
@@ -23,13 +23,6 @@ conda activate archivo-ocr
 python ocr/ocr_paginas.py --ver
 ```
 Hace el OCR de las páginas nuevas y abre la página de revisión en tu navegador (`http://localhost:8000`). Para cerrarla, pulsa `Ctrl+C`. Si quieres rehacer todas las páginas, añade `--todas`.
-
-## Publicarlo en GitHub (Actions + Pages)
-
-1. Crea un repositorio en GitHub y sube el contenido de esta carpeta.
-2. **Settings → Actions → General → Workflow permissions:** elige *Read and write permissions*. Así el workflow puede guardar los JSON.
-3. **Settings → Pages:** *Deploy from a branch*, rama `main`, carpeta `/docs`.
-4. La página queda en `https://<usuario>.github.io/<repositorio>/`.
 
 ## Uso
 
