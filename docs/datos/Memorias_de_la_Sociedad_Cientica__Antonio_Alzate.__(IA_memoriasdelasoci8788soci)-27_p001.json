@@ -4,6 +4,31 @@
  "ancho": 1300,
  "alto": 1963,
  "umbral": 70,
+ "procedencia": {
+  "archivo_origen": "Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-27.pdf",
+  "pagina_en_archivo": 1,
+  "paginas_en_archivo": 1,
+  "conversion": "pdftoppm (pdftoppm version 24.02.0) a 300 ppp",
+  "sha256_origen": "a003e413a007f288fdaa510e3893c568553255f012420ae10284fca89e586c60",
+  "ancho_original": 1300,
+  "alto_original": 1963,
+  "ocr": {
+   "fecha": "2026-11-28T22:10:39Z",
+   "motor": "tesseract 5.3.4",
+   "modelos": "tessdata_best spa+spa_old",
+   "ampliacion": 3,
+   "preprocesado": "escala de grises, ampliación y autocontraste (1 %)",
+   "diccionario": "Hunspell es_VE (LibreOffice), sin distinguir tildes",
+   "umbral": 70,
+   "sospechosas": [
+    "do",
+    "so",
+    "cn",
+    "on"
+   ],
+   "herramienta": "ocr/ocr_paginas.py en GitHub Actions"
+  }
+ },
  "palabras": [
   {"texto": "15", "conf": 96.9, "linea": [1, 1, 1], "caja": [570, 165, 25, 21], "marca": null, "motivo": "", "fuera": false, "mayus": false},
   {"texto": "co,", "conf": 96.5, "linea": [2, 1, 1], "caja": [139, 229, 37, 24], "marca": "naranja", "motivo": "no está en el diccionario", "fuera": true, "mayus": false},

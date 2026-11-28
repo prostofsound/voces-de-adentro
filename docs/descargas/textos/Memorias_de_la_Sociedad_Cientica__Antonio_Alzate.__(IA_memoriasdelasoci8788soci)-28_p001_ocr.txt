@@ -1,0 +1,40 @@
+16
+
+ros de un carrete de inducción de Ruhmkorff con la armadura
+Interior y el otro con la exterior. Este tubo está encerrado en
+otro de mayor diámetro y todo el aparato está dispuesto de ma-
+nera que pueden hacerse pasar á la vez dos corrientes de oxí-
+geno, una que se electriza al contacto del alambre interior y la
+otra al contacto de la espiral y las dos corrientes ya ozonizadas
+se confunden al salir del aparato. Se obtiene así cuando se ope-
+ra á baja temperatura, 188 miligramos de ozono por litro de
+oxigeno,
+
+También haciendo obrar un carrete de Ruhmiorff sobre un
+huevo eléctrico lleno de oxígeno puro, se obtiene ozono cuya
+formación puede apreciarse por un papel ozonoscópico.
+
+Berthelot ha demostrado que el ozono se produce igualmen-
+te bajo la influencia de las electricidades positiva y negativa.
+Para esto, encerró oxígeno puro en dos pares de tubos 1dénti-
+cos que contenían una armadura de platino y durante seis ho-
+ras, hizo pasar una serie de chispas eléctricas y después de
+medir la cantidad de ozono producido en los tubos positivo y
+negativo, invirtió las conexiones de manera que el tubo que se
+había electrizado positivamente, se electrizara negativamente y
+así el otro, obteniendo en esta vez igual cantidad de ozono que
+en la primera. En esta experiencia el ozono producido no pasó
+del 8 al 8.5 por ciento del volumen de oxígeno primitivo y por
+este límite, Berthelot cree que existe cierto equilibrio, que ha
+llamade equilibrio químico entre el oxígeno primitivo y el oxigeno mo-
+dificado, el cual sólo depende de la acción eléctrica y no de las
+elevaciones de temperatura. Hautefeuille y Chappuis han en-
+contrado que el oxígeno no puede ozonizarse en presencia del
+cloro aunque esté en muy pequeña proporción y que sí puede
+obtenerse en presencia del ázoe, del hidrógeno y del fluoruro de
+silicio, pudiendo obtenerse mayor cantidad cuando se opera en
+presencia de los dos primeros que cuando se hace con oxígeno
+solo,
+
+Los medios químicos para preparar el ozono son los siguien-
+tes:

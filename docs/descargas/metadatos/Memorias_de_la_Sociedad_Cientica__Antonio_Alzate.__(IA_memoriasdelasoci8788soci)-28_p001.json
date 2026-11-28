@@ -1,0 +1,49 @@
+{
+ "nombre": "Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-28_p001",
+ "documento": {
+  "titulo": "",
+  "fecha": "",
+  "autor": "",
+  "archivo": "",
+  "coleccion": "",
+  "identificador": "",
+  "url": "",
+  "licencia": "",
+  "captura": "escaneo del archivo",
+  "notas": ""
+ },
+ "cita_sugerida": "[título del documento]. s. f. Página 1. Transcripción por OCR (Tesseract) sin revisión humana, en Voces de Adentro (Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-28_p001).",
+ "procedencia": {
+  "archivo_origen": "Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-28.pdf",
+  "pagina_en_archivo": 1,
+  "paginas_en_archivo": 1,
+  "conversion": "pdftoppm (pdftoppm version 24.02.0) a 300 ppp",
+  "sha256_origen": "f4acb851b73577d61d408f0e84f6b0091cd05e0cccf77d9313433ee289bfadad",
+  "ancho_original": 1300,
+  "alto_original": 1963,
+  "ocr": {
+   "fecha": "2026-11-28T22:10:43Z",
+   "motor": "tesseract 5.3.4",
+   "modelos": "tessdata_best spa+spa_old",
+   "ampliacion": 3,
+   "preprocesado": "escala de grises, ampliación y autocontraste (1 %)",
+   "diccionario": "Hunspell es_VE (LibreOffice), sin distinguir tildes",
+   "umbral": 70,
+   "sospechosas": [
+    "do",
+    "so",
+    "cn",
+    "on"
+   ],
+   "herramienta": "ocr/ocr_paginas.py en GitHub Actions"
+  }
+ },
+ "revision": null,
+ "archivos": {
+  "imagen": "paginas/Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-28_p001.jpg",
+  "datos_ocr": "datos/Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-28_p001.json",
+  "texto_ocr": "descargas/textos/Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-28_p001_ocr.txt",
+  "metadatos": "descargas/metadatos/Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-28_p001.json"
+ },
+ "nota_licencia": "La transcripción sigue la licencia del documento original."
+}

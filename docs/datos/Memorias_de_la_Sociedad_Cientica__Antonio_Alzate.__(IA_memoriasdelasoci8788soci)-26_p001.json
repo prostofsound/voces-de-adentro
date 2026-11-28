@@ -4,6 +4,31 @@
  "ancho": 1300,
  "alto": 1963,
  "umbral": 70,
+ "procedencia": {
+  "archivo_origen": "Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-26.pdf",
+  "pagina_en_archivo": 1,
+  "paginas_en_archivo": 1,
+  "conversion": "pdftoppm (pdftoppm version 24.02.0) a 300 ppp",
+  "sha256_origen": "df315c4cfee833a1f5b7a63fc924e0f4fff07f28b584c35e2a1c59347d163a57",
+  "ancho_original": 1300,
+  "alto_original": 1963,
+  "ocr": {
+   "fecha": "2026-11-28T22:10:36Z",
+   "motor": "tesseract 5.3.4",
+   "modelos": "tessdata_best spa+spa_old",
+   "ampliacion": 3,
+   "preprocesado": "escala de grises, ampliación y autocontraste (1 %)",
+   "diccionario": "Hunspell es_VE (LibreOffice), sin distinguir tildes",
+   "umbral": 70,
+   "sospechosas": [
+    "do",
+    "so",
+    "cn",
+    "on"
+   ],
+   "herramienta": "ocr/ocr_paginas.py en GitHub Actions"
+  }
+ },
  "palabras": [
   {"texto": "14", "conf": 96.6, "linea": [1, 1, 1], "caja": [714, 195, 27, 21], "marca": null, "motivo": "", "fuera": false, "mayus": false},
   {"texto": "sideraron", "conf": 92.9, "linea": [2, 1, 1], "caja": [287, 249, 129, 27], "marca": "naranja", "motivo": "no está en el diccionario", "fuera": true, "mayus": false},

@@ -4,6 +4,31 @@
  "ancho": 1300,
  "alto": 1963,
  "umbral": 70,
+ "procedencia": {
+  "archivo_origen": "Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-29.pdf",
+  "pagina_en_archivo": 1,
+  "paginas_en_archivo": 1,
+  "conversion": "pdftoppm (pdftoppm version 24.02.0) a 300 ppp",
+  "sha256_origen": "06269ad3d3ddbeae7063d21ad6ddf16ed54c3ed17ce61f3c39154e8aa5d15aeb",
+  "ancho_original": 1300,
+  "alto_original": 1963,
+  "ocr": {
+   "fecha": "2026-11-28T22:10:46Z",
+   "motor": "tesseract 5.3.4",
+   "modelos": "tessdata_best spa+spa_old",
+   "ampliacion": 3,
+   "preprocesado": "escala de grises, ampliación y autocontraste (1 %)",
+   "diccionario": "Hunspell es_VE (LibreOffice), sin distinguir tildes",
+   "umbral": 70,
+   "sospechosas": [
+    "do",
+    "so",
+    "cn",
+    "on"
+   ],
+   "herramienta": "ocr/ocr_paginas.py en GitHub Actions"
+  }
+ },
  "palabras": [
   {"texto": "17", "conf": 96.8, "linea": [1, 1, 1], "caja": [557, 162, 25, 23], "marca": null, "motivo": "", "fuera": false, "mayus": false},
   {"texto": "1°", "conf": 96.8, "linea": [3, 1, 1], "caja": [176, 219, 30, 26], "marca": null, "motivo": "", "fuera": false, "mayus": false},
