@@ -53,7 +53,7 @@
     <h2 id="titulo-paso">Paso 1 de 3: marcar errores</h2>
     <div id="p1">
       <p class="ayuda">Haz clic en una palabra (en el texto o en la imagen) para <b>marcarla</b> como error o <b>quitarle</b> la marca. <span id="cuenta"></span> Tu avance se guarda en este navegador. <span id="ya-revisada"></span></p>
-      <div class="cols"><div class="lienzo" id="lienzo"><img id="img" alt="Página escaneada"></div><div class="texto" id="texto"></div></div>
+      <div class="cols"><div class="col-visor"><div class="zoom" id="zoom-r"><button type="button" class="zmenos" title="Alejar">−</button><span class="zv">100 %</span><button type="button" class="zmas" title="Acercar">+</button><button type="button" class="zreset">Ajustar</button><span class="ayuda">Ctrl + rueda para acercar; arrastra para moverte</span></div><div class="visor" id="visor-r"><div class="lienzo" id="lienzo"><img id="img" alt="Página escaneada"></div></div></div><div class="texto" id="texto"></div></div>
       <div class="barra" style="margin-top:14px"><button class="prim" id="sig">Siguiente: corregir las palabras marcadas →</button></div>
     </div>
     <div id="p2" hidden>
@@ -105,7 +105,7 @@ function alternar(i){ const auto = marcaAuto(pg.palabras[i], estado.umbral); cam
 async function cargarIndice(){
   IND = await (await fetch('datos/indice.json', {cache: 'no-store'})).json();
   IND.paginas = IND.paginas.map(p => typeof p === 'string' ? {nombre: p} : p);
-  IND.paginas.forEach(p => { const o = document.createElement('option'); o.value = p.nombre; o.textContent = p.nombre + (p.corregida ? ' ✓' : ''); $('pag').appendChild(o); });
+  IND.paginas.forEach(p => { const o = document.createElement('option'); o.value = p.nombre; o.textContent = (p.titulo || p.nombre) + (p.corregida ? ' ✓' : ''); o.title = p.nombre; $('pag').appendChild(o); });
   const pedida = new URLSearchParams(location.search).get('pagina');
   if (pedida && IND.paginas.some(p => p.nombre === pedida)) $('pag').value = pedida;
   try { $('revisor').value = localStorage.getItem('revisor') || ''; } catch(e){}
@@ -127,8 +127,8 @@ async function cargarPagina(nombre){
   }
   if (!AJUSTES) estado.umbral = pg.umbral ?? 70;
   $('umbral').value = estado.umbral; $('umbral-v').textContent = estado.umbral;
-  $('miga-pag').textContent = pg.nombre;
-  $('img').src = pg.imagen;
+  $('miga-pag').textContent = info.titulo || pg.nombre;
+  $('img').src = pg.imagen; zoomR(1);
   await $('img').decode().catch(()=>{});
   mostrar(1);
 }
@@ -235,6 +235,29 @@ function exportar(){
   $('aviso').textContent = `Descargado ${pg.nombre}.json con ${cambios} palabra(s) corregida(s). Súbelo a docs/correcciones/ (paso 2).` +
     (desmarcadas.size ? ` También bajó una lista de ${desmarcadas.size} palabra(s) que desmarcaste: puedes añadirlas a ocr/palabras_permitidas.txt.` : '');
 }
+
+// ===== Zoom de la imagen: botones, Ctrl + rueda y arrastrar para moverse =====
+function zoomable(visor, ctrls){
+  let z = 1, arr = null;
+  const set = nz => {
+    const cx = (visor.scrollLeft + visor.clientWidth / 2) / visor.scrollWidth, cy = (visor.scrollTop + visor.clientHeight / 2) / visor.scrollHeight;
+    z = Math.min(6, Math.max(1, Math.round(nz * 4) / 4));
+    visor.style.setProperty('--zoom', z); visor.classList.toggle('ampliado', z > 1);
+    ctrls.querySelector('.zv').textContent = Math.round(z * 100) + ' %';
+    visor.scrollLeft = cx * visor.scrollWidth - visor.clientWidth / 2; visor.scrollTop = cy * visor.scrollHeight - visor.clientHeight / 2;
+  };
+  ctrls.querySelector('.zmas').onclick = () => set(z + 0.5);
+  ctrls.querySelector('.zmenos').onclick = () => set(z - 0.5);
+  ctrls.querySelector('.zreset').onclick = () => set(1);
+  visor.addEventListener('wheel', e => { if (e.ctrlKey){ e.preventDefault(); set(z * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); } }, {passive: false});
+  visor.addEventListener('pointerdown', e => { if (z > 1) arr = {x: e.clientX, y: e.clientY, l: visor.scrollLeft, t: visor.scrollTop, movido: false}; });
+  window.addEventListener('pointermove', e => { if (!arr) return; const dx = e.clientX - arr.x, dy = e.clientY - arr.y;
+    if (Math.abs(dx) + Math.abs(dy) > 4) arr.movido = true; if (arr.movido){ visor.scrollLeft = arr.l - dx; visor.scrollTop = arr.t - dy; } });
+  window.addEventListener('pointerup', () => { if (arr && arr.movido) visor.dataset.arrastrado = '1'; arr = null; });
+  visor.addEventListener('click', e => { if (visor.dataset.arrastrado){ delete visor.dataset.arrastrado; e.stopPropagation(); e.preventDefault(); } }, true);
+  return set;
+}
+const zoomR = zoomable($('visor-r'), $('zoom-r'));
 $('pag').onchange = () => cargarPagina($('pag').value);
 $('umbral').oninput = () => { estado.umbral = +$('umbral').value; $('umbral-v').textContent = estado.umbral; guardarEstado(); paso === 2 ? lista() : dibujar(); };
 document.querySelectorAll('.subpasos a').forEach(a => a.onclick = () => mostrar(+a.dataset.paso));

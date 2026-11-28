@@ -63,7 +63,7 @@
         <span class="ayuda" id="cuenta-q"></span>
       </div>
       <div class="tres">
-        <div class="col-img" data-col="img"><h4>Imagen</h4><div class="marco" id="marco"><img id="img" alt="Imagen de la página"></div></div>
+        <div class="col-img" data-col="img"><h4>Imagen</h4><div class="zoom" id="zoom-a"><button type="button" class="zmenos" title="Alejar">−</button><span class="zv">100 %</span><button type="button" class="zmas" title="Acercar">+</button><button type="button" class="zreset">Ajustar</button><span class="ayuda">Ctrl + rueda para acercar; arrastra para moverte</span></div><div class="visor" id="visor-a"><div class="marco" id="marco"><img id="img" alt="Imagen de la página"></div></div><a class="ayuda" id="img-completa" target="_blank" rel="noopener">Abrir la imagen en otra pestaña</a></div>
         <div data-col="ocr"><h4>OCR sin revisar</h4><div class="texto" id="t-ocr"></div></div>
         <div data-col="corr"><h4>Corrección</h4><div class="texto" id="t-corr"></div></div>
       </div>
@@ -92,7 +92,7 @@ async function cargar(){
     if (info.corregida){ try { corr = await (await fetch('correcciones/' + encodeURIComponent(info.nombre) + '.json', {cache: 'no-store'})).json(); } catch(e){} }
     PAG[info.nombre] = {info, ocr, corr};
   }));
-  $('lista-pag').innerHTML = IND.paginas.map(p => `<li><a href="?p=${encodeURIComponent(p.nombre)}">${esc(p.titulo || p.nombre)}</a>${p.titulo && p.titulo !== p.nombre ? ' <span class="ayuda">(' + esc(p.nombre) + ')</span>' : ''} ${p.corregida ? '✓' : ''}</li>`).join('');
+  $('lista-pag').innerHTML = IND.paginas.map(p => `<li><a href="?p=${encodeURIComponent(p.nombre)}">${esc(p.titulo || p.nombre)}</a> ${p.corregida ? '✓' : ''}</li>`).join('');
   route();
 }
 
@@ -134,7 +134,7 @@ function vistaLista(q){
   for (const p of IND.paginas){
     const tr = tb.insertRow(), url = '?p=' + encodeURIComponent(p.nombre) + (q ? '&q=' + encodeURIComponent(q) : '');
     tr.innerHTML = `<td><a href="${url}"><img src="${esc(p.imagen || 'paginas/' + p.nombre + '.jpg')}" alt="" loading="lazy"></a></td>
-      <td><a href="${url}"><b>${esc(p.titulo || p.nombre)}</b></a><br><span class="ayuda">${esc([p.fecha, p.archivo].filter(Boolean).join(' · ') || p.nombre)}</span></td>
+      <td><a href="${url}"><b>${esc(p.titulo || p.nombre)}</b></a><br><span class="ayuda">${esc([p.fecha, p.archivo].filter(Boolean).join(' · '))}</span></td>
       <td>${esc(p.archivo_origen || '')}${p.pagina_en_archivo ? ', p. ' + p.pagina_en_archivo : ''}</td>
       <td>${p.corregida ? `<span class="estado si">revisada</span><br><span class="ayuda">${p.corregidas} palabra(s) corregida(s)${p.revisor ? ' por ' + esc(p.revisor) : ''}</span>` : '<span class="estado no">solo OCR</span>'}</td>`;
   }
@@ -174,7 +174,7 @@ function vistaPagina(nombre, q){
   const d = PAG[nombre]; if (!d) return vistaLista(q);
   $('v-lista').hidden = true; $('v-pagina').hidden = false; $('q').value = q || '';
   const p = d.info, o = d.ocr, m = d.ocr.procedencia || {};
-  $('titulo-pag').textContent = (p.titulo || p.nombre) + (p.titulo && p.titulo !== p.nombre ? ' · ' + p.nombre : '');
+  $('titulo-pag').textContent = p.titulo || p.nombre;
   $('meta-pag').innerHTML = [p.fecha, p.archivo, p.licencia && 'Licencia: ' + esc(p.licencia),
     p.url && `<a href="${esc(p.url)}" target="_blank" rel="noopener">ver el original</a>`,
     'Origen: ' + esc(p.archivo_origen || '') + (p.pagina_en_archivo ? ', página ' + p.pagina_en_archivo : ''),
@@ -190,7 +190,7 @@ function vistaPagina(nombre, q){
   $('cuenta-q').textContent = q ? `«${q}»: ${hCorr.size ? 'en la corrección, ' : ''}${hOcr.size ? 'en el OCR' : 'no está en el OCR'}` : '';
   // cajas sobre la imagen
   const marco = $('marco'); marco.querySelectorAll('.caja').forEach(e => e.remove());
-  $('img').src = o.imagen;
+  $('img').src = o.imagen; $('img-completa').href = o.imagen; zoomA(1);
   new Set([...hOcr, ...hCorr]).forEach(i => {
     const [x, y, w, h] = o.palabras[i].caja, c = document.createElement('div'); c.className = 'caja';
     Object.assign(c.style, {left: (x-2)/o.ancho*100+'%', top: (y-2)/o.alto*100+'%', width: (w+4)/o.ancho*100+'%', height: (h+4)/o.alto*100+'%', borderColor: '#e0a800', background: 'rgba(255,224,102,.35)'});
@@ -207,6 +207,29 @@ function vistaPagina(nombre, q){
                            (k < IND.paginas.length - 1 ? ` <a href="?p=${encodeURIComponent(IND.paginas[k+1].nombre)}${qs}">siguiente ›</a>` : '');
   document.title = (p.titulo || p.nombre) + ' · Voces de Adentro';
 }
+
+// ===== Zoom de la imagen: botones, Ctrl + rueda y arrastrar para moverse =====
+function zoomable(visor, ctrls){
+  let z = 1, arr = null;
+  const set = nz => {
+    const cx = (visor.scrollLeft + visor.clientWidth / 2) / visor.scrollWidth, cy = (visor.scrollTop + visor.clientHeight / 2) / visor.scrollHeight;
+    z = Math.min(6, Math.max(1, Math.round(nz * 4) / 4));
+    visor.style.setProperty('--zoom', z); visor.classList.toggle('ampliado', z > 1);
+    ctrls.querySelector('.zv').textContent = Math.round(z * 100) + ' %';
+    visor.scrollLeft = cx * visor.scrollWidth - visor.clientWidth / 2; visor.scrollTop = cy * visor.scrollHeight - visor.clientHeight / 2;
+  };
+  ctrls.querySelector('.zmas').onclick = () => set(z + 0.5);
+  ctrls.querySelector('.zmenos').onclick = () => set(z - 0.5);
+  ctrls.querySelector('.zreset').onclick = () => set(1);
+  visor.addEventListener('wheel', e => { if (e.ctrlKey){ e.preventDefault(); set(z * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); } }, {passive: false});
+  visor.addEventListener('pointerdown', e => { if (z > 1) arr = {x: e.clientX, y: e.clientY, l: visor.scrollLeft, t: visor.scrollTop, movido: false}; });
+  window.addEventListener('pointermove', e => { if (!arr) return; const dx = e.clientX - arr.x, dy = e.clientY - arr.y;
+    if (Math.abs(dx) + Math.abs(dy) > 4) arr.movido = true; if (arr.movido){ visor.scrollLeft = arr.l - dx; visor.scrollTop = arr.t - dy; } });
+  window.addEventListener('pointerup', () => { if (arr && arr.movido) visor.dataset.arrastrado = '1'; arr = null; });
+  visor.addEventListener('click', e => { if (visor.dataset.arrastrado){ delete visor.dataset.arrastrado; e.stopPropagation(); e.preventDefault(); } }, true);
+  return set;
+}
+const zoomA = zoomable($('visor-a'), $('zoom-a'));
 document.querySelectorAll('.ver input').forEach(c => c.onchange = () => document.querySelectorAll('.tres [data-col="' + c.dataset.col + '"]').forEach(e => e.hidden = !c.checked));
 function route(){
   const u = new URLSearchParams(location.search), p = u.get('p'), q = (u.get('q') || '').trim();

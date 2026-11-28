@@ -182,3 +182,16 @@ mark,.hallada{background:#ffe066;color:#000;outline:1px solid #b07d2b}
 #app{min-width:0}
 .botones88{display:none}
 #pie{padding:10px!important}
+/* ===== Zoom de la imagen ===== */
+.zoom{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:0 0 5px}
+.zoom button{min-width:28px;padding:2px 8px}
+.zoom .zv{min-width:46px;text-align:center;font-weight:bold}
+.zoom .ayuda{font-size:10px;margin-left:4px}
+.visor{overflow:auto;max-height:82vh;border:1px solid #7f8899;background:#d9d4c7;touch-action:pan-x pan-y pinch-zoom}
+.visor.ampliado{cursor:grab}
+.visor.ampliado:active{cursor:grabbing}
+.visor > .marco,.visor > .lienzo{width:calc(var(--zoom,1) * 100%)!important;max-width:none}
+.visor .marco img{border:none}
+.col-visor{width:50%;flex:none;min-width:0}
+[data-tema=archivo] .visor .lienzo{border:none}
+@media (max-width:900px){.col-visor{width:100%}}
