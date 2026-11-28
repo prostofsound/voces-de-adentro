@@ -1,6 +1,6 @@
 # Voces de Adentro
 
-Archivo web de documentos históricos venezolanos: OCR con Tesseract en GitHub Actions, revisión por personas y publicación en GitHub Pages, con búsqueda, lectura lado a lado y descarga de imágenes, textos y metadatos con su procedencia.
+Herramienta web de OCR revisado por personas: OCR con Tesseract en GitHub Actions, revisión por personas y publicación en GitHub Pages, con búsqueda, lectura lado a lado y descarga de imágenes, textos y metadatos con su procedencia.
 
 **Sitio:** `https://<usuario>.github.io/voces-de-adentro/`
 
@@ -53,4 +53,4 @@ El diccionario se compara sin tildes (*fué*, *á* y *leida* no se marcan). Las 
 
 - **Código** (`docs/*.html`, `docs/estilo.css`, `ocr/`, `.github/`): [MIT](LICENSE).
 - **`docs/lib/`** (para *Prueba con tus páginas*): Tesseract.js y tesseract.js-core (Apache 2.0), modelos `tessdata_best` (Apache 2.0), pdf.js (Apache 2.0), nspell (MIT), fflate (MIT) y el diccionario `es_VE` de LibreOffice (GPL 3 / LGPL 3 / MPL 1.1). Cada uno lleva su licencia.
-- **Documentos y transcripciones:** siguen la licencia del archivo de origen. Por ejemplo, los escaneos de la Fundación Red de Historia Digital Venezolana se publican bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es), así que las transcripciones derivadas se comparten igual y citan al archivo.
+- **Documentos y transcripciones:** siguen la licencia del archivo de origen. Si el original es CC BY-SA, la transcripción se comparte con la misma licencia y cita al archivo; si es de dominio público, se puede reutilizar libremente, aunque conviene citarlo.

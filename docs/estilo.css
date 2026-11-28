@@ -173,3 +173,12 @@ mark,.hallada{background:#ffe066;color:#000;outline:1px solid #b07d2b}
   .fila input{width:100%}
   .tabla img{width:48px}
 }
+/* Nombres largos sin espacios (p. ej. archivos de Internet Archive): que corten en vez de desbordar */
+#lateral,#app,.tabla td,.lista-pag li,h2,.meta-linea,.resultado,.resumen td,.archivos li{overflow-wrap:anywhere;word-break:break-word}
+.tabla{table-layout:fixed}
+.tabla th:nth-child(1),.tabla td:nth-child(1){width:86px}
+.tabla th:nth-child(3),.tabla td:nth-child(3){width:26%}
+.tabla th:nth-child(4),.tabla td:nth-child(4){width:20%}
+#app{min-width:0}
+.botones88{display:none}
+#pie{padding:10px!important}
