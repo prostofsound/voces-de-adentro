@@ -195,3 +195,4 @@ mark,.hallada{background:#ffe066;color:#000;outline:1px solid #b07d2b}
 .col-visor{width:50%;flex:none;min-width:0}
 [data-tema=archivo] .visor .lienzo{border:none}
 @media (max-width:900px){.col-visor{width:100%}}
+.cols > .texto{min-width:0}
