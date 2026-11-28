@@ -1,21 +1,21 @@
 {
- "_ayuda": "Procedencia de cada archivo de imagenes/. 'por_defecto' vale para todos; en 'archivos' se completa o cambia por nombre de archivo. Si cambias este archivo, el workflow vuelve a publicar los metadatos sin repetir el OCR.",
  "por_defecto": {
-  "titulo": "",
-  "fecha": "",
-  "autor": "",
-  "archivo": "",
-  "coleccion": "",
-  "identificador": "",
-  "url": "",
-  "licencia": "",
+  "titulo": "Memorias de la Sociedad Cientica «Antonio Alzate»",
+  "fecha": "1887",
+  "autor": "Sociedad Cientica «Antonio Alzate»",
+  "archivo": "Biodiversity Heritage Library, vía Wikimedia Commons",
+  "coleccion": "IA collections: museumofcomparativezoology; biodiversity; Harvard_University; americana",
+  "identificador": "memoriasdelasoci8788soci",
+  "url": "https://commons.wikimedia.org/wiki/File:Memorias_de_la_Sociedad_Cientica_%22Antonio_Alzate.%22_(IA_memoriasdelasoci8788soci).pdf",
+  "licencia": "Dominio público (EE. UU.: publicado antes de 1931)",
   "captura": "escaneo del archivo",
   "notas": ""
  },
  "archivos": {
-  "muestra.jpg": {
-   "titulo": "Página de muestra",
-   "notas": "Página de prueba del flujo de OCR. Reemplázala por las páginas elegidas para el reto."
-  }
+  "Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-25.pdf": {"titulo": "Memorias de la Sociedad Científica «Antonio Alzate», p. 25"},
+  "Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-26.pdf": {"titulo": "Memorias de la Sociedad Científica «Antonio Alzate», p. 26"},
+  "Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-27.pdf": {"titulo": "Memorias de la Sociedad Científica «Antonio Alzate», p. 27"},
+  "Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-28.pdf": {"titulo": "Memorias de la Sociedad Científica «Antonio Alzate», p. 28"},
+  "Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-29.pdf": {"titulo": "Memorias de la Sociedad Científica «Antonio Alzate», p. 29"}
  }
 }
