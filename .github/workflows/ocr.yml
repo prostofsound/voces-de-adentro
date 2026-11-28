@@ -1,0 +1,70 @@
+name: OCR de páginas
+
+on:
+  push:
+    branches: [main]
+    paths: ['imagenes/**', 'ocr/**']
+  workflow_dispatch:
+    inputs:
+      todas:
+        description: 'Rehacer el OCR de todas las páginas (no solo las nuevas)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ocr
+  cancel-in-progress: false
+
+jobs:
+  ocr:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Instalar Tesseract y poppler
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr poppler-utils
+
+      - name: Modelos y diccionario (con caché)
+        uses: actions/cache@v4
+        with:
+          path: |
+            tessdata
+            diccionario
+          key: modelos-${{ hashFiles('ocr/preparar.py') }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: ocr/requirements.txt
+
+      - run: pip install -r ocr/requirements.txt
+
+      - run: python ocr/preparar.py
+
+      - name: OCR
+        env:
+          TODAS: ${{ inputs.todas }}
+          ANTES: ${{ github.event.before }}
+        run: |
+          # Si cambió la configuración o las palabras permitidas, se rehacen todas las páginas
+          ARG=""
+          if [ "$TODAS" = "true" ]; then ARG="--todas"; fi
+          if [ -n "$ANTES" ] && git diff --name-only "$ANTES" HEAD 2>/dev/null | grep -q '^ocr/'; then ARG="--todas"; fi
+          python ocr/ocr_paginas.py $ARG
+
+      - name: Guardar resultados en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/datos docs/paginas
+          if git diff --cached --quiet; then echo "Sin cambios."; else
+            git commit -m "OCR: actualizar páginas" && git push; fi
