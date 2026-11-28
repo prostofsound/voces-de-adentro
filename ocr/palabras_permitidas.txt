@@ -1,0 +1,10 @@
+# Una palabra por línea. Estas palabras nunca se marcan como error.
+Sres
+Sr
+Sra
+D
+Dr
+Dña
+Ud
+Vd
+etc

@@ -1,0 +1,14 @@
+{
+  "idiomas": "spa+spa_old",
+  "ampliacion": "auto",
+  "umbral": 70,
+  "diccionario": "diccionario/es_VE",
+  "tessdata": "tessdata",
+  "sospechosas": [
+    "do",
+    "so",
+    "cn",
+    "on"
+  ],
+  "ancho_max_web": 1600
+}
