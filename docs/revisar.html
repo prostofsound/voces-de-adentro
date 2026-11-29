@@ -242,7 +242,7 @@ function exportar(){
 
 // ===== Guardar sin cuenta: servicio intermedio opcional (ver servicio/LEEME.md) =====
 // Si GUARDAR_URL está vacío, solo se ofrece descargar y subir a mano.
-const GUARDAR_URL = '';
+const GUARDAR_URL = 'https://voces-de-adentro.alejandro05official.workers.dev/';
 if (GUARDAR_URL){ $('guardar-gh').hidden = false; $('manual').hidden = true; $('exportar').textContent = 'Solo descargar la corrección'; }
 const espera = ms => new Promise(ok => setTimeout(ok, ms));
 function avisoGH(html, tipo){ const e = $('estado-gh'); e.hidden = false; e.innerHTML = html; e.style.background = tipo === 'error' ? '#fde8e8' : tipo === 'ok' ? '#e8f5e9' : '#fff8e1'; e.style.borderColor = tipo === 'error' ? '#c66' : tipo === 'ok' ? '#9c9' : '#b07d2b'; }
