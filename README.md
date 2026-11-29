@@ -5,7 +5,7 @@
 Páginas antiguas que la máquina lee, las personas corrigen y todo el mundo puede buscar, citar y descargar.</p>
 
 <p align="center">
-  🎬 <a href="ENLACE_DEL_VIDEO_DE_YOUTUBE"><b>Video (YouTube)</b></a> ·
+  🎬 <a href="https://www.youtube.com/watch?v=ujqD57FxZlE"><b>Video (YouTube)</b></a> ·
   🌐 <a href="https://prostofsound.github.io/voces-de-adentro/"><b>Sitio en vivo</b></a> ·
   📄 <a href="COMO-AGREGAR-PAGINAS.md">Agregar páginas</a> ·
   ⚖️ <a href="LICENSE">CC BY 4.0</a>
@@ -101,4 +101,4 @@ Nunca pegues la clave en el repositorio, en el sitio ni en un chat.
 
 ---
 
-<p align="center">Hecho por <b>Pepi-Bolones</b> para el hackathon COAFINA, reto 03.</p>
+<p align="center">Hecho por <b>Pepi-Bolones</b> para el hackathon CoAfina 2026, reto 03.</p>
