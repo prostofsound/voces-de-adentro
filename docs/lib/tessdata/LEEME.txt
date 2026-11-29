@@ -1,0 +1,3 @@
+Modelos tessdata_best de Tesseract (spa, spa_old)
+Fuente: https://github.com/tesseract-ocr/tessdata_best
+Licencia: Apache License 2.0
