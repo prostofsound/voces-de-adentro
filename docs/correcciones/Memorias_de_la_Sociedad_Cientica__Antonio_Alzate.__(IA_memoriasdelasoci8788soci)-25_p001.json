@@ -4,8 +4,8 @@
  "ancho": 1300,
  "alto": 1963,
  "umbral": 70,
- "revisor": "Alejandro",
- "revisado": "2026-11-29T01:49:16.784Z",
+ "revisor": "mia",
+ "revisado": "2026-11-29T02:39:20.983Z",
  "herramienta": "Voces de Adentro · revisar.html (servicio)",
  "procedencia_ocr": {
   "archivo_origen": "Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-25.pdf",
@@ -67,7 +67,7 @@
     27
    ],
    "marca_auto": null,
-   "marca_final": null
+   "marca_final": "usuario"
   },
   {
    "texto": "de",
@@ -121,7 +121,7 @@
     30
    ],
    "marca_auto": null,
-   "marca_final": null
+   "marca_final": "usuario"
   },
   {
    "texto": "propiedades,",
@@ -160,7 +160,7 @@
    "marca_final": null
   },
   {
-   "texto": "y",
+   "texto": "Y",
    "ocr": "Y",
    "conf": 82.5,
    "linea": [
@@ -178,7 +178,7 @@
    "marca_final": null
   },
   {
-   "texto": "usos",
+   "texto": "Usos",
    "ocr": "Usos",
    "conf": 74.3,
    "linea": [
@@ -283,7 +283,7 @@
     17
    ],
    "marca_auto": null,
-   "marca_final": null
+   "marca_final": "usuario"
   },
   {
    "texto": "la",
@@ -1420,7 +1420,7 @@
    "marca_final": null
   },
   {
-   "texto": "su",
+   "texto": "sh",
    "ocr": "sh",
    "conf": 67.9,
    "linea": [
@@ -1435,7 +1435,7 @@
     21
    ],
    "marca_auto": "roja",
-   "marca_final": null
+   "marca_final": "roja"
   },
   {
    "texto": "naturaleza",
@@ -1870,7 +1870,7 @@
    "marca_final": null
   },
   {
-   "texto": "Schönbein,",
+   "texto": "Schónbein,",
    "ocr": "Schónbein,",
    "conf": 87.4,
    "linea": [
@@ -2374,7 +2374,7 @@
    "marca_final": null
   },
   {
-   "texto": "carac-",
+   "texto": "earac-",
    "ocr": "earac-",
    "conf": 69.3,
    "linea": [
@@ -2389,7 +2389,7 @@
     17
    ],
    "marca_auto": "roja",
-   "marca_final": null
+   "marca_final": "roja"
   },
   {
    "texto": "terístico",
@@ -2407,7 +2407,7 @@
     25
    ],
    "marca_auto": "naranja",
-   "marca_final": null
+   "marca_final": "naranja"
   },
   {
    "texto": "y",
@@ -3274,7 +3274,7 @@
    "marca_final": null
   },
   {
-   "texto": "Schönbein",
+   "texto": "Schónbein",
    "ocr": "Schónbein",
    "conf": 87.9,
    "linea": [
@@ -3526,7 +3526,7 @@
    "marca_final": null
   },
   {
-   "texto": "ázoe.",
+   "texto": "ázooe.",
    "ocr": "ázooe.",
    "conf": 41.2,
    "linea": [
@@ -3541,7 +3541,7 @@
     25
    ],
    "marca_auto": "roja",
-   "marca_final": null
+   "marca_final": "roja"
   },
   {
    "texto": "Williamson",
@@ -3760,7 +3760,7 @@
    "marca_final": null
   },
   {
-   "texto": "Schönbein adoptó",
+   "texto": "Schónbein-adoptó",
    "ocr": "Schónbein-adoptó",
    "conf": 48.4,
    "linea": [
@@ -3775,7 +3775,7 @@
     33
    ],
    "marca_auto": "roja",
-   "marca_final": null
+   "marca_final": "roja"
   },
   {
    "texto": "después.",
