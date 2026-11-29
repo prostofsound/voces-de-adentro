@@ -7,13 +7,28 @@ Escribe: docs/datos/indice.json y docs/descargas/ (textos/, metadatos/, voces-de
 
 Uso:  python ocr/paso3_publicar.py   (paso2_reconocer.py ya lo ejecuta al terminar)
 """
-import csv, io, json, os, sys, zipfile
+import csv, io, json, os, re, sys, zipfile
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(RAIZ, 'docs')
 DATOS, CORR, DESC = (os.path.join(DOCS, d) for d in ('datos', 'correcciones', 'descargas'))
 PAQUETE = 'voces-de-adentro.zip'
 SITIO = 'Voces de Adentro'
+EQUIPO = 'Pepi-Bolones'
+# Dirección del sitio: se deduce del repositorio en GitHub Actions (usuario.github.io/repositorio)
+_repo = os.environ.get('GITHUB_REPOSITORY', 'prostofsound/voces-de-adentro')
+URL_SITIO = f"https://{_repo.split('/')[0].lower()}.github.io/{_repo.split('/')[1]}/"
+LIC_PROYECTO = {'nombre': 'CC BY 4.0', 'url': 'https://creativecommons.org/licenses/by/4.0/deed.es'}
+
+
+def licencias(doc):
+    """Licencia del original y de la transcripción. Si el original pide compartir igual (SA), la transcripción la hereda."""
+    orig = doc.get('licencia') or 'sin indicar'
+    if re.search(r'BY-NC-SA|BY-SA|\bSA\b|compartir ?igual|share ?alike', orig, re.I):
+        trans = {'nombre': orig, 'motivo': 'el original pide compartir con la misma licencia'}
+    else:
+        trans = dict(LIC_PROYECTO, motivo='licencia del proyecto; cita también la fuente original')
+    return {'documento_original': orig, 'transcripcion': trans, 'proyecto': LIC_PROYECTO}
 CAMPOS = ['titulo', 'fecha', 'autor', 'archivo', 'coleccion', 'identificador', 'url', 'licencia', 'captura', 'notas']
 
 
@@ -56,16 +71,16 @@ def cita(doc, nombre, origen, revisor):
     if doc['autor']:
         partes.append(doc['autor'])
     partes.append(doc['fecha'] or 's. f.')
-    partes += [doc[k] for k in ('coleccion', 'archivo', 'identificador') if doc[k]]
+    partes += [doc[k] for k in ('archivo',) if doc[k]]
     c = ' '.join(x if x.endswith('.') else x + '.' for x in partes)
-    if origen.get('pagina_en_archivo'):
+    if origen.get('pagina_en_archivo') and (origen.get('paginas_en_archivo') or 1) > 1:
         c += f" Página {origen['pagina_en_archivo']}."
     if doc['url']:
         c += ' ' + doc['url'] + '.'
     if doc['licencia']:
         c += ' Licencia: ' + doc['licencia'] + '.'
     quien = f'revisada por {revisor}' if revisor else 'sin revisión humana'
-    return c + f' Transcripción por OCR (Tesseract) {quien}, en {SITIO} ({nombre}).'
+    return c + f' Transcripción por OCR (Tesseract) {quien}, en {SITIO} ({EQUIPO}): {URL_SITIO}?p={nombre}.'
 
 
 def cargar_correccion(nombre, pg):
@@ -116,9 +131,11 @@ def main():
                                 round(p.get('conf', 0)), p.get('marca_auto') or '', p.get('marca_final') or '', *p['caja']])
         elif os.path.exists(os.path.join(DESC, 'textos', nombre + '_corregido.txt')):
             os.remove(os.path.join(DESC, 'textos', nombre + '_corregido.txt'))
-        meta = {'nombre': nombre, 'documento': doc, 'cita_sugerida': cita(doc, nombre, origen, revisor),
+        meta = {'nombre': nombre, 'enlace': f'{URL_SITIO}?p={nombre}', 'idioma': 'es',
+                'documento': doc, 'licencias': licencias(doc),
+                'cita_sugerida': cita(doc, nombre, origen, revisor),
                 'procedencia': origen, 'revision': revision, 'archivos': archivos,
-                'nota_licencia': 'La transcripción sigue la licencia del documento original.'}
+                'publicado_por': {'proyecto': SITIO, 'equipo': EQUIPO, 'sitio': URL_SITIO}}
         escribir(os.path.join(DESC, 'metadatos', nombre + '.json'), meta)
         todos.append(meta)
         indice.append({'nombre': nombre, 'titulo': doc['titulo'], 'fecha': doc['fecha'], 'archivo': doc['archivo'],
@@ -159,7 +176,10 @@ def main():
               '  4. Las palabras dudosas se marcan con la confianza y el diccionario Hunspell es_VE.',
               '  5. Personas marcan y corrigen las palabras en revisar.html; la corrección se guarda en correcciones/.',
               '  Versiones y parámetros exactos: campo "procedencia" de cada archivo en metadatos/.', '',
-              'Las transcripciones siguen la licencia del documento original.', '']
+              'LICENCIAS',
+              '  Documentos originales: la licencia de cada uno (campo "licencias" en metadatos/).',
+              '  Transcripciones: CC BY 4.0, salvo que el original pida compartir igual (entonces, la misma del original).',
+              '  Cita siempre la fuente original y Voces de Adentro (Pepi-Bolones): ' + URL_SITIO, '']
     textos_zip = {'LEEME.txt': '\n'.join(leeme), 'registro_cambios.csv': '﻿' + registro.getvalue(),
                   'metadatos.json': json.dumps({'sitio': SITIO, 'paginas': todos}, ensure_ascii=False, indent=1) + '\n'}
     os.makedirs(DESC, exist_ok=True)
