@@ -1,18 +1,32 @@
 {
  "nombre": "alzate-1887-p015",
+ "enlace": "https://prostofsound.github.io/voces-de-adentro/?p=alzate-1887-p015",
+ "idioma": "es",
  "documento": {
-  "titulo": "Memorias de la Sociedad Cientica «Antonio Alzate», p. 15",
+  "titulo": "Memorias de la Sociedad Científica «Antonio Alzate», p. 15",
   "fecha": "1887",
-  "autor": "Sociedad Cientica «Antonio Alzate»",
+  "autor": "Sociedad Científica «Antonio Alzate»",
   "archivo": "Biodiversity Heritage Library, vía Wikimedia Commons",
   "coleccion": "IA collections: museumofcomparativezoology; biodiversity; Harvard_University; americana",
   "identificador": "memoriasdelasoci8788soci",
   "url": "https://commons.wikimedia.org/wiki/File:Memorias_de_la_Sociedad_Cientica_%22Antonio_Alzate.%22_(IA_memoriasdelasoci8788soci).pdf",
   "licencia": "Dominio público (EE. UU.: publicado antes de 1931)",
   "captura": "escaneo del archivo",
-  "notas": ""
+  "notas": "En el catálogo de Wikimedia Commons e Internet Archive el título aparece como «Sociedad Cientica» (sin la í); aquí se usa el nombre correcto de la sociedad, «Científica»."
  },
- "cita_sugerida": "Memorias de la Sociedad Cientica «Antonio Alzate», p. 15. Sociedad Cientica «Antonio Alzate». 1887. IA collections: museumofcomparativezoology; biodiversity; Harvard_University; americana. Biodiversity Heritage Library, vía Wikimedia Commons. memoriasdelasoci8788soci. Página 1. https://commons.wikimedia.org/wiki/File:Memorias_de_la_Sociedad_Cientica_%22Antonio_Alzate.%22_(IA_memoriasdelasoci8788soci).pdf. Licencia: Dominio público (EE. UU.: publicado antes de 1931). Transcripción por OCR (Tesseract) revisada por Mía, en Voces de Adentro (alzate-1887-p015).",
+ "licencias": {
+  "documento_original": "Dominio público (EE. UU.: publicado antes de 1931)",
+  "transcripcion": {
+   "nombre": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "motivo": "licencia del proyecto; cita también la fuente original"
+  },
+  "proyecto": {
+   "nombre": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.es"
+  }
+ },
+ "cita_sugerida": "Memorias de la Sociedad Científica «Antonio Alzate», p. 15. Sociedad Científica «Antonio Alzate». 1887. Biodiversity Heritage Library, vía Wikimedia Commons. https://commons.wikimedia.org/wiki/File:Memorias_de_la_Sociedad_Cientica_%22Antonio_Alzate.%22_(IA_memoriasdelasoci8788soci).pdf. Licencia: Dominio público (EE. UU.: publicado antes de 1931). Transcripción por OCR (Tesseract) revisada por Mía, en Voces de Adentro (Pepi-Bolones): https://prostofsound.github.io/voces-de-adentro/?p=alzate-1887-p015.",
  "procedencia": {
   "archivo_origen": "alzate-1887-p015.pdf",
   "pagina_en_archivo": 1,
@@ -53,5 +67,9 @@
   "texto_corregido": "descargas/textos/alzate-1887-p015_corregido.txt",
   "correccion": "correcciones/alzate-1887-p015.json"
  },
- "nota_licencia": "La transcripción sigue la licencia del documento original."
+ "publicado_por": {
+  "proyecto": "Voces de Adentro",
+  "equipo": "Pepi-Bolones",
+  "sitio": "https://prostofsound.github.io/voces-de-adentro/"
+ }
 }
