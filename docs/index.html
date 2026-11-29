@@ -4,13 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Archivo · Voces de Adentro</title>
-<link rel="stylesheet" href="estilo.css?v=dbb74901">
+<link rel="stylesheet" href="estilo.css?v=0daaecf4">
+<script src="config.js"></script>
+<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icono-180.png">
 </head>
 <body>
 <div id="sitio">
 <header id="cab">
   <div class="marca">
-    <a class="logo" href="index.html" style="text-decoration:none">VA</a>
+    <a class="logo" href="index.html" title="Voces de Adentro: inicio"><img src="img/logo.svg" width="62" height="62" alt="Voces de Adentro"></a>
     <div><div class="titulo">Voces de Adentro</div><div class="lema">OCR revisado por personas</div></div>
   </div>
   <span class="sello"></span>
@@ -199,8 +203,8 @@ function vistaPagina(nombre, q){
   // cita y descargas
   fetch(p.metadatos || 'descargas/metadatos/' + nombre + '.json', {cache: 'no-store'}).then(r => r.json()).then(md => $('cita-pag').textContent = md.cita_sugerida).catch(() => $('cita-pag').textContent = '');
   const links = [['Imagen (JPG)', p.imagen || o.imagen], ['Texto OCR (TXT)', p.texto_ocr], ['Texto corregido (TXT)', p.texto_corregido],
-                 ['Metadatos y procedencia (JSON)', p.metadatos], ['Palabras del OCR (JSON)', p.datos_ocr], ['Corrección (JSON)', p.correccion]];
-  $('desc-pag').innerHTML = links.filter(l => l[1]).map(([t, u], k) => `<a ${k === 0 ? 'class="prim" ' : ''}href="${esc(u)}" download>${t}</a>`).join('');
+                 ['Metadatos y procedencia (JSON)', p.metadatos]];
+  $('desc-pag').innerHTML = links.filter(l => l[1]).map(([t, u], k) => `<a ${k === 0 ? 'class="prim" ' : ''}${t.startsWith('Metadatos') ? '' : 'data-intro '}href="${esc(u)}" download>${t}</a>`).join('');
   // siguiente / anterior
   const k = IND.paginas.findIndex(x => x.nombre === nombre), qs = q ? '&q=' + encodeURIComponent(q) : '';
   $('nav-res').innerHTML = (k > 0 ? `<a href="?p=${encodeURIComponent(IND.paginas[k-1].nombre)}${qs}">‹ anterior</a> ` : '') +
@@ -253,10 +257,44 @@ $('f-buscar').onsubmit = e => {
 };
 window.onpopstate = route;
 cargar().catch(e => { $('resultados').innerHTML = '<p class="aviso">No se pudo cargar el archivo: ' + esc(e) + '</p>'; });
+
+// ===== Tarjeta del video de introducción (sale al descargar imagen o textos, una vez por visita) =====
+const VIDEO_YT = (window.VA_CONFIG || {}).VIDEO_YT || '';             // se configura en config.js
+const VIDEO_DURACION = (window.VA_CONFIG || {}).VIDEO_DURACION || '';
+const idVideo = u => (String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/) || [])[1];
+function tarjetaVideo(){
+  const id = idVideo(VIDEO_YT);
+  if (!id || sessionStorage.getItem('va-intro-vista')) return;
+  sessionStorage.setItem('va-intro-vista', '1');
+  const f = document.createElement('div');
+  f.className = 'intro-fondo';
+  f.innerHTML = `<div class="intro" role="dialog" aria-modal="true" aria-labelledby="intro-t">
+    <div class="intro-tb"><b>Ahora en pantalla</b><button type="button" class="intro-x" data-cerrar aria-label="Cerrar">×</button></div>
+    <div class="intro-cuerpo"><p class="intro-ok">✔ Tu descarga ya empezó.</p>
+      <div class="intro-tele"><div class="intro-pant" style="background-image:url('https://i.ytimg.com/vi/${id}/hqdefault.jpg')">
+        <button type="button" class="intro-play" data-ver aria-label="Ver el video"></button>${VIDEO_DURACION ? `<span class="intro-dur">${esc(VIDEO_DURACION)}</span>` : ''}</div>
+        <span class="intro-canal">CANAL VA</span></div>
+      <h3 id="intro-t">¿Primera vez en el archivo?</h3>
+      <p>Mira la introducción en video: de dónde vienen estas páginas.</p>
+      <div class="intro-bts"><button type="button" data-cerrar>Ahora no</button><button type="button" class="prim" data-ver>▶ Ver el video</button></div></div></div>`;
+  document.body.appendChild(f);
+  const cerrar = () => { f.remove(); document.removeEventListener('keydown', tecla); };
+  const tecla = e => { if (e.key === 'Escape') cerrar(); };
+  document.addEventListener('keydown', tecla);
+  f.addEventListener('click', e => {
+    if (e.target === f || e.target.closest('[data-cerrar]')) return cerrar();
+    if (e.target.closest('[data-ver]')){
+      f.querySelector('.intro-pant').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="Introducción a Voces de Adentro" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+      f.querySelector('.intro-bts').innerHTML = `<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Abrir en YouTube</a><button type="button" data-cerrar>Cerrar</button>`;
+    }
+  });
+  f.querySelector('.prim').focus();
+}
+$('desc-pag').addEventListener('click', e => { const a = e.target.closest('a[data-intro]'); if (a) setTimeout(tarjetaVideo, 150); });
 </script>
 
 <footer id="pie">
-  <div>Voces de Adentro · OCR con Tesseract, revisión por personas · Hecho por Pepi-Bolones · <a href="https://github.com/prostofsound/voces-de-adentro" style="color:inherit">código</a></div>
+  <div class="pie-fila"><img class="pepi" src="img/pepibolones.png" srcset="img/pepibolones.png 1x, img/pepibolones@2x.png 2x, img/pepibolones@3x.png 3x" width="64" height="46" alt="Pepi-Bolones"><div>Voces de Adentro · OCR con Tesseract, revisión por personas · Hecho por Pepi-Bolones · <a href="https://github.com/prostofsound/voces-de-adentro" style="color:inherit">código</a></div></div>
 </footer>
 </div>
 </body>

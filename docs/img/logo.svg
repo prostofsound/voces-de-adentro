@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+ <!-- Espiral: oído y caracol, la voz que viene de adentro -->
+ <circle cx="60" cy="60" r="54" fill="#1c1c1c" stroke="#b07d2b" stroke-width="3"/>
+ <circle cx="60" cy="60" r="48" fill="none" stroke="#b07d2b" stroke-width="1" stroke-dasharray="2 3"/>
+ <path d="M60 60 m0 -4 a4 4 0 1 1 -4 4 a8 8 0 0 1 8 -8 a12 12 0 0 1 12 12 a16 16 0 0 1 -16 16 a20 20 0 0 1 -20 -20 a24 24 0 0 1 24 -24 a28 28 0 0 1 28 28 a32 32 0 0 1 -32 32"
+  fill="none" stroke="#e9c98f" stroke-width="4" stroke-linecap="round"/>
+ <circle cx="60" cy="60" r="3.5" fill="#b07d2b"/>
+</svg>

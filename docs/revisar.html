@@ -4,13 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Revisar · Voces de Adentro</title>
-<link rel="stylesheet" href="estilo.css?v=dbb74901">
+<link rel="stylesheet" href="estilo.css?v=0daaecf4">
+<script src="config.js"></script>
+<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icono-180.png">
 </head>
 <body>
 <div id="sitio">
 <header id="cab">
   <div class="marca">
-    <a class="logo" href="index.html" style="text-decoration:none">VA</a>
+    <a class="logo" href="index.html" title="Voces de Adentro: inicio"><img src="img/logo.svg" width="62" height="62" alt="Voces de Adentro"></a>
     <div><div class="titulo">Voces de Adentro</div><div class="lema">OCR revisado por personas</div></div>
   </div>
   <span class="sello"></span>
@@ -242,7 +246,7 @@ function exportar(){
 
 // ===== Guardar sin cuenta: servicio intermedio opcional (ver servicio/LEEME.md) =====
 // Si GUARDAR_URL está vacío, solo se ofrece descargar y subir a mano.
-const GUARDAR_URL = 'https://voces-de-adentro.alejandro05official.workers.dev/';
+const GUARDAR_URL = (window.VA_CONFIG || {}).GUARDAR_URL || '';   // se configura en config.js
 if (GUARDAR_URL){ $('guardar-gh').hidden = false; $('manual').hidden = true; $('exportar').textContent = 'Solo descargar la corrección'; }
 const espera = ms => new Promise(ok => setTimeout(ok, ms));
 function avisoGH(html, tipo){ const e = $('estado-gh'); e.hidden = false; e.innerHTML = html; e.style.background = tipo === 'error' ? '#fde8e8' : tipo === 'ok' ? '#e8f5e9' : '#fff8e1'; e.style.borderColor = tipo === 'error' ? '#c66' : tipo === 'ok' ? '#9c9' : '#b07d2b'; }
@@ -332,7 +336,7 @@ cargarIndice().catch(e => { document.getElementById('app').insertAdjacentHTML('b
 </script>
 
 <footer id="pie">
-  <div>Voces de Adentro · OCR con Tesseract, revisión por personas · Hecho por Pepi-Bolones · <a href="https://github.com/prostofsound/voces-de-adentro" style="color:inherit">código</a></div>
+  <div class="pie-fila"><img class="pepi" src="img/pepibolones.png" srcset="img/pepibolones.png 1x, img/pepibolones@2x.png 2x, img/pepibolones@3x.png 3x" width="64" height="46" alt="Pepi-Bolones"><div>Voces de Adentro · OCR con Tesseract, revisión por personas · Hecho por Pepi-Bolones · <a href="https://github.com/prostofsound/voces-de-adentro" style="color:inherit">código</a></div></div>
 </footer>
 </div>
 </body>

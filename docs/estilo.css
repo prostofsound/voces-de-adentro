@@ -201,3 +201,34 @@ mark,.hallada{background:#ffe066;color:#000;outline:1px solid #b07d2b}
 .tres .texto{max-height:none}
 #estado-gh a{color:inherit;font-weight:bold}
 .form input[type=checkbox]{width:auto;margin-right:5px;vertical-align:middle}
+/* Tarjeta del video de introducción */
+.intro-fondo{position:fixed;inset:0;background:rgba(20,16,10,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:14px}
+.intro{width:430px;max-width:100%;max-height:100%;overflow:auto;background:#f3efe5;border:1px solid #1c1c1c;box-shadow:4px 4px 0 rgba(0,0,0,.35);font:11px/1.5 Verdana,"DejaVu Sans",sans-serif;color:#222}
+.intro-tb{display:flex;align-items:center;padding:3px 4px 3px 8px;background:#1c1c1c;color:#e9c98f;border-bottom:3px solid #b07d2b;font:italic bold 13px Georgia,"DejaVu Serif",serif}
+.intro-tb b{flex:1}
+.intro .intro-x{width:18px;height:16px;padding:0;background:#dcdcdc;border:2px outset #e8e8e8;font:bold 10px Tahoma,sans-serif;color:#000;cursor:pointer}
+.intro-cuerpo{padding:12px 14px}
+.intro-ok{font-size:11px;color:#2e6b2e;margin:0 0 6px}
+.intro-tele{position:relative;background:linear-gradient(#5a4126,#3b2a17);border-radius:14px;padding:14px 64px 14px 14px;box-shadow:inset 0 0 0 2px #2a1d0f}
+.intro-tele::before,.intro-tele::after{content:"";position:absolute;right:20px;width:24px;height:24px;border-radius:50%;background:radial-gradient(#c9a066,#6e4d18);box-shadow:0 1px 2px #000}
+.intro-tele::before{top:22px}.intro-tele::after{top:60px}
+.intro-canal{position:absolute;right:12px;bottom:14px;font:bold 9px Verdana,sans-serif;color:#e9c98f;letter-spacing:1px}
+.intro-pant{position:relative;aspect-ratio:16/9;background:#1c1c1c center/cover;border:3px solid #111;border-radius:18px/14px;overflow:hidden}
+.intro-pant::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 2px,transparent 2px 4px);pointer-events:none}
+.intro-pant iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.intro .intro-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:40px;background:#b07d2b;border:0;border-radius:9px;box-shadow:0 2px 0 #6e4d18;cursor:pointer}
+.intro-play::after{content:"";position:absolute;left:23px;top:11px;border-left:16px solid #1c1c1c;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.intro-dur{position:absolute;right:8px;bottom:8px;background:#000;color:#fff;font:10px Verdana,sans-serif;padding:1px 4px}
+.intro h3{font:bold 15px Georgia,"DejaVu Serif",serif;margin:10px 0 4px}
+.intro p{margin:0 0 10px}
+.intro-bts{display:flex;gap:8px;justify-content:flex-end;align-items:center}
+.intro-bts a{margin-right:auto;color:#6e4d18}
+.intro .intro-bts button{font:11px Tahoma,Verdana,sans-serif;padding:3px 12px;border:2px outset #e8e8e8;background:#dcdcdc;color:#000;cursor:pointer}
+.intro .intro-bts button.prim{background:#1c1c1c;color:#e9c98f;border-color:#555}
+@media (max-width:420px){.intro-tele{padding-right:48px}.intro-tele::before,.intro-tele::after{right:13px;width:20px;height:20px}.intro-canal{right:6px;font-size:8px}}
+/* Logo (espiral) y pie con Pepi-Bolones */
+[data-tema=archivo] .logo{width:auto;height:auto;border:0;border-radius:0;background:none}
+.logo img{display:block;width:62px;height:62px}
+.pie-fila{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.pie-fila .pepi{width:64px;height:auto;display:block}
+@media (max-width:600px){.logo img{width:48px;height:48px}}
