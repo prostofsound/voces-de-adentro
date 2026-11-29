@@ -263,26 +263,32 @@ async function guardarEnGitHub(){
       avisoGH(`<b>¡Gracias! Tu corrección de «${titulo.replace(/</g, '&lt;')}» se envió</b> (${c.cambios} palabra(s) corregida(s)). El equipo la revisará y, cuando la apruebe, aparecerá en el <a href="index.html?p=${encodeURIComponent(nombre)}">Archivo</a>.`, 'ok');
       return;
     }
-    const t0 = Date.now();
-    while (Date.now() - t0 < 10 * 60 * 1000){
-      await espera(8000);
+    const t0 = Date.now(), destino = 'index.html?p=' + encodeURIComponent(nombre), tit = titulo.replace(/</g, '&lt;');
+    let paso = 0;   // 0: esperando que se publique la corrección; 1: esperando que se actualice el archivo
+    while (Date.now() - t0 < 15 * 60 * 1000){
       try {
-        const [pub, ind] = await Promise.all([
-          fetch('correcciones/' + encodeURIComponent(nombre) + '.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null),
-          fetch('datos/indice.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.json())]);
-        const entrada = ind.paginas.find(p => (p.nombre || p) === nombre);
-        if (pub && pub.revisado === c.json.revisado && entrada && entrada.corregida){
-          try { localStorage.removeItem(clave()); } catch(e){}
-          const destino = 'index.html?p=' + encodeURIComponent(nombre);
-          avisoGH(`<b>Se actualizaron las correcciones de «${titulo.replace(/</g, '&lt;')}»</b> (${c.cambios} palabra(s) corregida(s)). Abriendo la página en el Archivo… <a href="${destino}">ir ahora</a>`, 'ok');
-          setTimeout(() => location.href = destino, 3500);
-          return;
+        const pub = await fetch('correcciones/' + encodeURIComponent(nombre) + '.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null);
+        if (pub && pub.revisado === c.json.revisado) paso = Math.max(paso, 1);
+        if (paso >= 1){
+          const ind = await fetch('datos/indice.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.json());
+          const e = ind.paginas.find(p => (p.nombre || p) === nombre);
+          const listo = e && e.corregida &&
+                        await fetch('descargas/metadatos/' + encodeURIComponent(nombre) + '.json?t=' + Date.now(), {cache: 'no-store'})
+                              .then(r => r.ok ? r.json() : null).then(m => !!(m && m.revision && m.revision.fecha === c.json.revisado)).catch(() => false);
+          if (listo){
+            try { localStorage.removeItem(clave()); } catch(e){}
+            avisoGH(`<b>Se actualizaron las correcciones de «${tit}»</b> (${c.cambios} palabra(s) corregida(s)). Abriendo la página en el Archivo… <a href="${destino}">ir ahora</a>`, 'ok');
+            setTimeout(() => location.href = destino, 3500);
+            return;
+          }
         }
       } catch(e){}
-      const s = Math.round((Date.now() - t0) / 1000);
-      avisoGH(`Guardado ✓. Publicando la corrección (suele tardar 2 o 3 minutos)… <span class="ayuda">(${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')})</span>`);
+      const s = Math.round((Date.now() - t0) / 1000), reloj = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+      avisoGH(`Guardado ✓. ${paso ? '2 de 2: actualizando el Archivo y las descargas' : '1 de 2: publicando la corrección'} (suele tardar de 2 a 5 minutos)… <span class="ayuda">(${reloj})</span>` +
+              (s > 120 ? `<br><span class="ayuda">Puedes esperar aquí o <a href="${destino}">ir al Archivo</a>; la corrección ya está guardada y aparecerá sola.</span>` : ''));
+      await espera(8000);
     }
-    avisoGH(`La corrección está guardada, pero la publicación está tardando. Vuelve a abrir la página en el <a href="index.html?p=${encodeURIComponent(nombre)}">Archivo</a> en unos minutos.`, 'error');
+    avisoGH(`La corrección está guardada, pero la publicación está tardando más de lo normal. Abre la página en el <a href="${destino}">Archivo</a> en unos minutos.`, 'error');
   } catch(e){ avisoGH('No se pudo guardar: ' + e.message + '. Puedes descargar la corrección y enviarla al equipo.', 'error'); }
   finally { $('guardar-gh').disabled = false; }
 }
