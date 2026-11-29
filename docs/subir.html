@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prueba con tus páginas · Voces de Adentro</title>
-<link rel="stylesheet" href="estilo.css?v=0daaecf4">
+<link rel="stylesheet" href="estilo.css?v=2bd45ffd">
 <script src="config.js"></script>
 <link rel="icon" type="image/svg+xml" href="img/logo.svg">
 <link rel="icon" type="image/png" href="img/favicon.png">
@@ -166,6 +166,7 @@ const CFG = {
   // Se prueban en orden: copia del propio sitio y, si no está, las de GitHub.
   rutas_modelos: ['lib/tessdata', 'https://cdn.jsdelivr.net/gh/tesseract-ocr/tessdata_best@main', 'https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/main'],
   diccionario: 'lib/diccionario/es_VE',
+  rutas_diccionario: ['lib/diccionario/es_VE', 'https://cdn.jsdelivr.net/gh/LibreOffice/dictionaries@master/es/es_VE', 'https://raw.githubusercontent.com/LibreOffice/dictionaries/master/es/es_VE'],
   versiones: {tesseract_js: '5.1.1', tesseract_core: 'tesseract.js-core 5.1.1', pdf_js: '4.10.38', nspell: '2.1.5', fflate: '0.8.2'}
 };
 const $ = id => document.getElementById(id);
@@ -203,8 +204,15 @@ CAMPOS.forEach(k => $('m-' + k).addEventListener('input', () => { guardarEstado(
 
 // ======================= Diccionario y marcado (igual que ocr/marcas.py) =======================
 let dicPromesa = null;
+// El diccionario se busca en el propio sitio y, si no está, en el repositorio de LibreOffice.
+const bajarDic = async e => {
+  for (const base of CFG.rutas_diccionario){
+    try { const r = await fetch(base + '.' + e); if (r.ok) return await r.text(); } catch(err){}
+  }
+  throw new Error('no se pudo descargar el diccionario');
+};
 function diccionario(){
-  return dicPromesa ||= Promise.all(['aff','dic'].map(e => fetch(CFG.diccionario + '.' + e).then(r => { if (!r.ok) throw new Error('diccionario ' + r.status); return r.text(); })))
+  return dicPromesa ||= Promise.all(['aff','dic'].map(bajarDic))
     .then(([aff, dic]) => nspell(aff, dic));
 }
 const TILDE = {a:'á', e:'é', i:'í', o:'ó', u:'ú'};

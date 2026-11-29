@@ -232,3 +232,10 @@ mark,.hallada{background:#ffe066;color:#000;outline:1px solid #b07d2b}
 .pie-fila{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
 .pie-fila .pepi{width:64px;height:auto;display:block}
 @media (max-width:600px){.logo img{width:48px;height:48px}}
+/* Botones principales en ocre (más visibles que el negro) */
+[data-tema=archivo] button.prim,.descargas a.prim,.intro .intro-bts button.prim{background:#b07d2b;color:#1c1c1c;border:2px outset #d9a24a;font-weight:bold}
+[data-tema=archivo] button.prim:hover,.descargas a.prim:hover,.intro .intro-bts button.prim:hover{background:#c48d35}
+[data-tema=archivo] button.prim:active,.descargas a.prim:active{border-style:inset}
+[data-tema=archivo] button.prim:disabled{background:#d8c39c;color:#6b5a3a;border-color:#e0cfa8}
+.boton-foto{background:#b07d2b !important;color:#1c1c1c !important;border:2px outset #d9a24a !important}
+.boton-foto:hover{background:#c48d35 !important}
