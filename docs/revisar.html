@@ -308,7 +308,8 @@ function zoomable(visor, ctrls, alCambiar = () => {}){
 }
 function ajustarAlto(){
   const t = $('texto'), v = $('visor-r');
-  if (innerWidth <= 900 || $('p1').hidden){ t.style.height = ''; return; }
+  if (innerWidth <= 900 || $('p1').hidden){ t.style.height = ''; t.style.overflowY = ''; return; }
+  t.style.overflowY = 'auto'; t.style.boxSizing = 'border-box';
   t.style.height = Math.max(200, v.getBoundingClientRect().bottom - t.getBoundingClientRect().top) + 'px';
 }
 const zoomR = zoomable($('visor-r'), $('zoom-r'), ajustarAlto);

@@ -69,4 +69,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/datos docs/paginas docs/descargas
           if git diff --cached --quiet; then echo "Sin cambios."; else
-            git commit -m "OCR y publicación: actualizar el archivo" && git push; fi
+            git commit -m "OCR y publicación: actualizar el archivo"
+            # si entretanto llegó otra corrección, se integra antes de subir
+            for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done
+          fi

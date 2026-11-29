@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Archivo · Voces de Adentro</title>
-<link rel="stylesheet" href="estilo.css?v=4fbccf61">
+<link rel="stylesheet" href="estilo.css?v=dbb74901">
 </head>
 <body>
 <div id="sitio">
@@ -209,7 +209,7 @@ function vistaPagina(nombre, q){
 }
 
 // ===== Zoom de la imagen: botones, Ctrl + rueda y arrastrar para moverse =====
-function zoomable(visor, ctrls){
+function zoomable(visor, ctrls, alCambiar = () => {}){
   let z = 1, arr = null;
   const set = nz => {
     const cx = (visor.scrollLeft + visor.clientWidth / 2) / visor.scrollWidth, cy = (visor.scrollTop + visor.clientHeight / 2) / visor.scrollHeight;
@@ -217,6 +217,7 @@ function zoomable(visor, ctrls){
     visor.style.setProperty('--zoom', z); visor.classList.toggle('ampliado', z > 1);
     ctrls.querySelector('.zv').textContent = Math.round(z * 100) + ' %';
     visor.scrollLeft = cx * visor.scrollWidth - visor.clientWidth / 2; visor.scrollTop = cy * visor.scrollHeight - visor.clientHeight / 2;
+    alCambiar();
   };
   ctrls.querySelector('.zmas').onclick = () => set(z + 0.5);
   ctrls.querySelector('.zmenos').onclick = () => set(z - 0.5);
@@ -229,7 +230,17 @@ function zoomable(visor, ctrls){
   visor.addEventListener('click', e => { if (visor.dataset.arrastrado){ delete visor.dataset.arrastrado; e.stopPropagation(); e.preventDefault(); } }, true);
   return set;
 }
-const zoomA = zoomable($('visor-a'), $('zoom-a'));
+function ajustarAltoA(){
+  const v = $('visor-a');
+  ['t-ocr', 't-corr'].forEach(id => { const t = $(id);
+    if (innerWidth <= 900 || v.offsetParent === null){ t.style.height = ''; t.style.overflowY = ''; return; }
+    t.style.overflowY = 'auto'; t.style.boxSizing = 'border-box';
+    t.style.height = Math.max(200, v.getBoundingClientRect().bottom - t.getBoundingClientRect().top) + 'px'; });
+}
+const zoomA = zoomable($('visor-a'), $('zoom-a'), ajustarAltoA);
+window.addEventListener('resize', ajustarAltoA);
+$('img').addEventListener('load', ajustarAltoA);
+document.querySelectorAll('.ver input').forEach(c => c.addEventListener('change', ajustarAltoA));
 document.querySelectorAll('.ver input').forEach(c => c.onchange = () => document.querySelectorAll('.tres [data-col="' + c.dataset.col + '"]').forEach(e => e.hidden = !c.checked));
 function route(){
   const u = new URLSearchParams(location.search), p = u.get('p'), q = (u.get('q') || '').trim();

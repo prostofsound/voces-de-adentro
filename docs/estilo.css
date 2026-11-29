@@ -196,3 +196,8 @@ mark,.hallada{background:#ffe066;color:#000;outline:1px solid #b07d2b}
 [data-tema=archivo] .visor .lienzo{border:none}
 @media (max-width:900px){.col-visor{width:100%}}
 .cols > .texto{min-width:0}
+/* Texto con scroll propio, del mismo alto que la imagen */
+.cols > .texto,.tres .texto{overflow:auto;box-sizing:border-box}
+.tres .texto{max-height:none}
+#estado-gh a{color:inherit;font-weight:bold}
+.form input[type=checkbox]{width:auto;margin-right:5px;vertical-align:middle}
