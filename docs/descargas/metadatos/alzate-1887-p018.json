@@ -12,7 +12,7 @@
   "captura": "escaneo del archivo",
   "notas": ""
  },
- "cita_sugerida": "Memorias de la Sociedad Cientica «Antonio Alzate», p. 18. Sociedad Cientica «Antonio Alzate». 1887. IA collections: museumofcomparativezoology; biodiversity; Harvard_University; americana. Biodiversity Heritage Library, vía Wikimedia Commons. memoriasdelasoci8788soci. Página 1. https://commons.wikimedia.org/wiki/File:Memorias_de_la_Sociedad_Cientica_%22Antonio_Alzate.%22_(IA_memoriasdelasoci8788soci).pdf. Licencia: Dominio público (EE. UU.: publicado antes de 1931). Transcripción por OCR (Tesseract) sin revisión humana, en Voces de Adentro (alzate-1887-p018).",
+ "cita_sugerida": "Memorias de la Sociedad Cientica «Antonio Alzate», p. 18. Sociedad Cientica «Antonio Alzate». 1887. IA collections: museumofcomparativezoology; biodiversity; Harvard_University; americana. Biodiversity Heritage Library, vía Wikimedia Commons. memoriasdelasoci8788soci. Página 1. https://commons.wikimedia.org/wiki/File:Memorias_de_la_Sociedad_Cientica_%22Antonio_Alzate.%22_(IA_memoriasdelasoci8788soci).pdf. Licencia: Dominio público (EE. UU.: publicado antes de 1931). Transcripción por OCR (Tesseract) revisada por Karla, en Voces de Adentro (alzate-1887-p018).",
  "procedencia": {
   "archivo_origen": "alzate-1887-p018.pdf",
   "pagina_en_archivo": 1,
@@ -38,12 +38,20 @@
    "herramienta": "ocr/paso2_reconocer.py en GitHub Actions"
   }
  },
- "revision": null,
+ "revision": {
+  "revisor": "Karla",
+  "fecha": "2026-11-29T15:32:03.128Z",
+  "palabras": 265,
+  "corregidas": 39,
+  "marcadas": 40
+ },
  "archivos": {
   "imagen": "paginas/alzate-1887-p018.jpg",
   "datos_ocr": "datos/alzate-1887-p018.json",
   "texto_ocr": "descargas/textos/alzate-1887-p018_ocr.txt",
-  "metadatos": "descargas/metadatos/alzate-1887-p018.json"
+  "metadatos": "descargas/metadatos/alzate-1887-p018.json",
+  "texto_corregido": "descargas/textos/alzate-1887-p018_corregido.txt",
+  "correccion": "correcciones/alzate-1887-p018.json"
  },
  "nota_licencia": "La transcripción sigue la licencia del documento original."
 }

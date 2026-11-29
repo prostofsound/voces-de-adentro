@@ -103,14 +103,16 @@
    "url": "https://commons.wikimedia.org/wiki/File:Memorias_de_la_Sociedad_Cientica_%22Antonio_Alzate.%22_(IA_memoriasdelasoci8788soci).pdf",
    "archivo_origen": "alzate-1887-p018.pdf",
    "pagina_en_archivo": 1,
-   "corregida": false,
-   "revisor": null,
+   "corregida": true,
+   "revisor": "Karla",
    "palabras": 265,
-   "corregidas": 0,
+   "corregidas": 39,
    "imagen": "paginas/alzate-1887-p018.jpg",
    "datos_ocr": "datos/alzate-1887-p018.json",
    "texto_ocr": "descargas/textos/alzate-1887-p018_ocr.txt",
-   "metadatos": "descargas/metadatos/alzate-1887-p018.json"
+   "metadatos": "descargas/metadatos/alzate-1887-p018.json",
+   "texto_corregido": "descargas/textos/alzate-1887-p018_corregido.txt",
+   "correccion": "correcciones/alzate-1887-p018.json"
   },
   {
    "nombre": "alzate-1887-p025",
