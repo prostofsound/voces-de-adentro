@@ -31,14 +31,16 @@
    "url": "https://commons.wikimedia.org/wiki/File:Memorias_de_la_Sociedad_Cientica_%22Antonio_Alzate.%22_(IA_memoriasdelasoci8788soci).pdf",
    "archivo_origen": "Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-26.pdf",
    "pagina_en_archivo": 1,
-   "corregida": false,
-   "revisor": null,
+   "corregida": true,
+   "revisor": "Mía",
    "palabras": 335,
-   "corregidas": 0,
+   "corregidas": 6,
    "imagen": "paginas/Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-26_p001.jpg",
    "datos_ocr": "datos/Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-26_p001.json",
    "texto_ocr": "descargas/textos/Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-26_p001_ocr.txt",
-   "metadatos": "descargas/metadatos/Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-26_p001.json"
+   "metadatos": "descargas/metadatos/Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-26_p001.json",
+   "texto_corregido": "descargas/textos/Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-26_p001_corregido.txt",
+   "correccion": "correcciones/Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-26_p001.json"
   },
   {
    "nombre": "Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-27_p001",

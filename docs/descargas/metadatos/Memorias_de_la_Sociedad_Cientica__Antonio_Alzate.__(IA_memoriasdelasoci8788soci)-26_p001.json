@@ -12,7 +12,7 @@
   "captura": "escaneo del archivo",
   "notas": ""
  },
- "cita_sugerida": "Memorias de la Sociedad Científica «Antonio Alzate», p. 26. Sociedad Cientica «Antonio Alzate». 1887. IA collections: museumofcomparativezoology; biodiversity; Harvard_University; americana. Biodiversity Heritage Library, vía Wikimedia Commons. memoriasdelasoci8788soci. Página 1. https://commons.wikimedia.org/wiki/File:Memorias_de_la_Sociedad_Cientica_%22Antonio_Alzate.%22_(IA_memoriasdelasoci8788soci).pdf. Licencia: Dominio público (EE. UU.: publicado antes de 1931). Transcripción por OCR (Tesseract) sin revisión humana, en Voces de Adentro (Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-26_p001).",
+ "cita_sugerida": "Memorias de la Sociedad Científica «Antonio Alzate», p. 26. Sociedad Cientica «Antonio Alzate». 1887. IA collections: museumofcomparativezoology; biodiversity; Harvard_University; americana. Biodiversity Heritage Library, vía Wikimedia Commons. memoriasdelasoci8788soci. Página 1. https://commons.wikimedia.org/wiki/File:Memorias_de_la_Sociedad_Cientica_%22Antonio_Alzate.%22_(IA_memoriasdelasoci8788soci).pdf. Licencia: Dominio público (EE. UU.: publicado antes de 1931). Transcripción por OCR (Tesseract) revisada por Mía, en Voces de Adentro (Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-26_p001).",
  "procedencia": {
   "archivo_origen": "Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-26.pdf",
   "pagina_en_archivo": 1,
@@ -38,12 +38,20 @@
    "herramienta": "ocr/ocr_paginas.py en GitHub Actions"
   }
  },
- "revision": null,
+ "revision": {
+  "revisor": "Mía",
+  "fecha": "2026-11-29T04:10:23.166Z",
+  "palabras": 335,
+  "corregidas": 6,
+  "marcadas": 5
+ },
  "archivos": {
   "imagen": "paginas/Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-26_p001.jpg",
   "datos_ocr": "datos/Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-26_p001.json",
   "texto_ocr": "descargas/textos/Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-26_p001_ocr.txt",
-  "metadatos": "descargas/metadatos/Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-26_p001.json"
+  "metadatos": "descargas/metadatos/Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-26_p001.json",
+  "texto_corregido": "descargas/textos/Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-26_p001_corregido.txt",
+  "correccion": "correcciones/Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-26_p001.json"
  },
  "nota_licencia": "La transcripción sigue la licencia del documento original."
 }
