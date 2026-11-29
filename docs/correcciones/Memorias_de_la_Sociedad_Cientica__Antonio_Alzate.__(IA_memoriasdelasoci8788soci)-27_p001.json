@@ -4,8 +4,8 @@
  "ancho": 1300,
  "alto": 1963,
  "umbral": 70,
- "revisor": "Alejandro",
- "revisado": "2026-11-29T02:50:08.678Z",
+ "revisor": "mia",
+ "revisado": "2026-11-29T02:50:10.999Z",
  "herramienta": "Voces de Adentro · revisar.html (servicio)",
  "procedencia_ocr": {
   "archivo_origen": "Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-27.pdf",
@@ -3433,7 +3433,7 @@
     26
    ],
    "marca_auto": "naranja",
-   "marca_final": null
+   "marca_final": "naranja"
   },
   {
    "texto": "salas",
@@ -4261,7 +4261,7 @@
     27
    ],
    "marca_auto": "naranja",
-   "marca_final": null
+   "marca_final": "naranja"
   },
   {
    "texto": "con",
@@ -6457,7 +6457,7 @@
     26
    ],
    "marca_auto": "roja",
-   "marca_final": null
+   "marca_final": "roja"
   }
  ]
 }
