@@ -3,7 +3,7 @@ name: OCR y publicación del archivo
 on:
   push:
     branches: [main]
-    paths: ['imagenes/**', 'ocr/**', 'fuentes.json', 'docs/correcciones/**']
+    paths: ['originales/**', 'ocr/**', 'fuentes.json', 'docs/correcciones/**']
   workflow_dispatch:
     inputs:
       todas:
@@ -38,7 +38,7 @@ jobs:
           path: |
             tessdata
             diccionario
-          key: modelos-${{ hashFiles('ocr/preparar.py') }}
+          key: modelos-${{ hashFiles('ocr/paso1_preparar.py') }}
 
       - uses: actions/setup-python@v5
         with:
@@ -48,7 +48,7 @@ jobs:
 
       - run: pip install -r ocr/requirements.txt
 
-      - run: python ocr/preparar.py
+      - run: python ocr/paso1_preparar.py
 
       - name: OCR
         env:
@@ -61,7 +61,7 @@ jobs:
           ARG=""
           if [ "$TODAS" = "true" ]; then ARG="--todas"; fi
           if [ -n "$ANTES" ] && git diff --name-only "$ANTES" HEAD 2>/dev/null | grep -q '^ocr/'; then ARG="--todas"; fi
-          python ocr/ocr_paginas.py $ARG
+          python ocr/paso2_reconocer.py $ARG
 
       - name: Guardar resultados en el repositorio
         run: |

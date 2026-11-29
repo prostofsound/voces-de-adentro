@@ -1,56 +1,104 @@
-# Voces de Adentro
+<p align="center"><img src="docs/img/logo.svg" width="88" alt="Logo de Voces de Adentro: una espiral en forma de oído"></p>
 
-Herramienta web de OCR revisado por personas: OCR con Tesseract en GitHub Actions, revisión por personas y publicación en GitHub Pages, con búsqueda, lectura lado a lado y descarga de imágenes, textos y metadatos con su procedencia.
+<h1 align="center">Voces de Adentro</h1>
+<p align="center"><b>OCR revisado por personas.</b><br>
+Páginas antiguas que la máquina lee, las personas corrigen y todo el mundo puede buscar, citar y descargar.</p>
 
-**Sitio:** `https://<usuario>.github.io/voces-de-adentro/`
+<p align="center">
+  🎬 <a href="ENLACE_DEL_VIDEO_DE_YOUTUBE"><b>Video (YouTube)</b></a> ·
+  🌐 <a href="https://prostofsound.github.io/voces-de-adentro/"><b>Sitio en vivo</b></a> ·
+  📄 <a href="COMO-AGREGAR-PAGINAS.md">Agregar páginas</a> ·
+  ⚖️ <a href="LICENSE">CC BY 4.0</a>
+</p>
 
-## Las tres secciones
+<p align="center"><sub>Hecho por</sub><br><img src="docs/img/pepibolones.png" height="56" alt="Logo de Pepi-Bolones"><br><b>Pepi-Bolones</b></p>
 
-| Sección | Para qué |
-|---|---|
-| **Archivo** (`docs/index.html`) | Buscar un término en todas las páginas, sin importar tildes ni mayúsculas, y abrir una página con la imagen, el OCR y la corrección lado a lado. El término se resalta en los tres. Cada página tiene su cita y sus descargas, y está el paquete completo en ZIP. |
-| **Revisar** (`docs/revisar.html`) | Marcar y corregir las palabras dudosas de una página. La corrección se descarga como `<página>.json` y se sube a `docs/correcciones/`. |
-| **Prueba con tus páginas** (`docs/subir.html`) | Tomar una foto con el móvil, o subir imágenes o PDF, y pasarla a texto en el navegador, sin instalar nada ni subir nada a un servidor. Si la foto es de una página del archivo, compara su OCR con el del flujo de Actions. |
+---
 
-## El flujo
+## El problema y nuestra solución
 
-1. **Elegir.** Pon las páginas (JPG, PNG, TIF o PDF) en `imagenes/` y su procedencia en `fuentes.json`: título, fecha, archivo, colección, identificador, enlace y licencia.
-2. **Reconocer.** Al hacer push, el workflow *OCR y publicación del archivo* convierte los PDF con Poppler (`pdftoppm`, 300 ppp) y corre Tesseract 5 (`tessdata_best` `spa` + `spa_old`, con ampliación ×3 y autocontraste). Luego marca las palabras dudosas con el diccionario `es_VE` y guarda `docs/datos/<página>.json`.
-3. **Revisar.** En *Revisar*, marca y corrige; en el paso 3, descarga `<página>.json` y súbelo a `docs/correcciones/`. El workflow vuelve a publicar solo.
-4. **Publicar.** `ocr/publicar.py`, que el workflow ejecuta, genera:
-   - `docs/datos/indice.json`: la lista de páginas con sus metadatos y su estado.
-   - `docs/descargas/textos/`: `<página>_ocr.txt` y `<página>_corregido.txt`.
-   - `docs/descargas/metadatos/<página>.json`: el documento, la procedencia (archivo de origen, página dentro del PDF, SHA-256 del original, conversión, motor y modelos de OCR, parámetros), la revisión (quién y cuándo) y la cita sugerida.
-   - `docs/descargas/voces-de-adentro.zip`: todo lo anterior junto con las imágenes, el registro de cambios y un `LEEME.txt`.
+Muchos archivos históricos están digitalizados solo como **imagen**: no se pueden buscar, citar ni leer con lector de pantalla. El OCR automático ayuda, pero con tipografías antiguas **se equivoca**, y nadie sabe cuánto confiar en ese texto.
 
-Una página que ya tiene corrección no vuelve a pasar por el OCR, aunque cambies `ocr/`, porque la corrección dejaría de coincidir. Para rehacerla de todos modos: `python ocr/ocr_paginas.py --todas --forzar`.
+**Voces de Adentro** une máquina y personas en un flujo abierto:
 
-## Publicarlo
+| 1. Elegir | 2. Reconocer | 3. Revisar | 4. Publicar |
+|---|---|---|---|
+| Páginas con derechos abiertos y su procedencia | Tesseract en GitHub Actions, automático | Las palabras dudosas salen en color y cualquiera las corrige, **sin cuenta** | Archivo buscable, con imagen, OCR y corrección lado a lado, cita y descargas |
 
-1. **Settings → Actions → General → Workflow permissions:** *Read and write permissions*.
-2. **Settings → Pages:** *Deploy from a branch*, rama `main`, carpeta `/docs`.
+## Pruébalo en 1 minuto
 
-## Correrlo en tu computadora (opcional)
+1. En el [**Archivo**](https://prostofsound.github.io/voces-de-adentro/), busca **«ozono»** y abre una página: imagen, OCR y corrección lado a lado, con la palabra resaltada.
+2. En [**Revisar**](https://prostofsound.github.io/voces-de-adentro/revisar.html), corrige una palabra y pulsa **«Guardar en el archivo»**. En unos minutos queda publicada.
+3. En el celular, abre [**Prueba con tus páginas**](https://prostofsound.github.io/voces-de-adentro/subir.html) y pasa a texto una foto **sin que la imagen salga de tu teléfono**.
+
+## Cómo funciona
 
 ```
-conda env create -f environment.yml
-conda activate archivo-ocr
-python ocr/preparar.py              # una sola vez: modelos y diccionario
-python ocr/ocr_paginas.py --ver     # OCR de las páginas nuevas, publicar y abrir la web
+originales/ + fuentes.json  →  GitHub Actions (OCR)  →  GitHub Pages (el sitio)
+                                       ↑
+         «Guardar en el archivo»  →  servicio en Cloudflare  →  docs/correcciones/
 ```
 
-## Cómo se marcan las palabras
+- **OCR:** Tesseract 5 con modelos de español moderno y antiguo (`spa+spa_old`) y la imagen ampliada ×3: **2,4 % de error por carácter** en nuestra prueba.
+- **Palabras dudosas:** 🟥 baja confianza y fuera del diccionario · 🟧 fuera del diccionario o confusión típica · 🟦 marcada a mano.
+- **Procedencia:** cada descarga incluye el origen, la huella SHA-256 del original, las versiones del OCR, quién revisó y una cita sugerida.
 
-| Color | Regla |
+<details>
+<summary><b>Estructura del repositorio</b></summary>
+
+| Ruta | Qué hay |
 |---|---|
-| Rojo | Confianza menor que 70 **y** la palabra no está en el diccionario |
-| Naranja | La palabra no está en el diccionario y va en minúscula, o es una de las sospechosas (*do*, *so*, *cn*, *on*) |
-| Azul | Marcada a mano |
+| `originales/` + `fuentes.json` | Páginas originales y su procedencia. **Aquí se agregan páginas.** |
+| `ocr/paso1_preparar.py` → `paso2_reconocer.py` → `paso3_publicar.py` | El flujo de OCR, en orden (`apoyo_marcas.py` decide qué se marca; ajustes en `config.json`). |
+| `.github/workflows/ocr.yml` | Corre los tres pasos en cada cambio. |
+| `docs/` | El sitio: `index.html` (Archivo), `revisar.html`, `subir.html`. `datos/`, `paginas/` y `descargas/` se generan solos. |
+| `docs/correcciones/` | Una corrección por página revisada. |
+| `servicio/` | Servicio de Cloudflare para guardar sin cuenta, con su guía. |
 
-El diccionario se compara sin tildes (*fué*, *á* y *leida* no se marcan). Las palabras cortadas con guion al final de línea se revisan unidas. Los números no se revisan. Los ajustes están en `ocr/config.json`. Las personas que revisan no ven el umbral; quien mantiene el sitio puede moverlo abriendo `revisar.html?ajustes`.
+</details>
 
-## Licencias
+<details>
+<summary><b>Publicar tu propia copia o correrlo en tu computadora</b></summary>
 
-- **Código** (`docs/*.html`, `docs/estilo.css`, `ocr/`, `.github/`): [MIT](LICENSE).
-- **`docs/lib/`** (para *Prueba con tus páginas*): Tesseract.js y tesseract.js-core (Apache 2.0), modelos `tessdata_best` (Apache 2.0), pdf.js (Apache 2.0), nspell (MIT), fflate (MIT) y el diccionario `es_VE` de LibreOffice (GPL 3 / LGPL 3 / MPL 1.1). Cada uno lleva su licencia.
-- **Documentos y transcripciones:** siguen la licencia del archivo de origen. Si el original es CC BY-SA, la transcripción se comparte con la misma licencia y cita al archivo; si es de dominio público, se puede reutilizar libremente, aunque conviene citarlo.
+1. Haz un *fork*. En **Settings → Actions → General** elige *Read and write permissions*.
+2. En **Settings → Pages**: rama `main`, carpeta `/docs`.
+3. Opcional, para guardar sin cuenta: sigue [`servicio/LEEME.md`](servicio/LEEME.md).
+
+En tu computadora:
+
+```bash
+conda env create -f environment.yml && conda activate archivo-ocr
+python ocr/paso1_preparar.py          # una vez: modelos y diccionario
+python ocr/paso2_reconocer.py --ver   # OCR, publicar y abrir el sitio
+```
+
+</details>
+
+## Agregar páginas
+
+Sube los archivos a `originales/`, anota su procedencia en `fuentes.json` y espera unos minutos. Todo se puede hacer desde la web de GitHub: [**guía paso a paso, sin programar**](COMO-AGREGAR-PAGINAS.md).
+
+## Mantenimiento: la clave vence el 26 de febrero de 2027
+
+«Guardar en el archivo» usa una clave de GitHub guardada en Cloudflare, creada el 28 de noviembre de 2026 por 90 días. Si al guardar aparece un error, probablemente venció (lo demás del sitio sigue funcionando).
+
+<details>
+<summary><b>Cómo renovarla (5 minutos)</b></summary>
+
+1. En GitHub: **Settings → Developer settings → Personal access tokens → Fine-grained tokens**. Abre la clave del servicio y pulsa **«Regenerate token»** (solo el repositorio `voces-de-adentro`, permiso **Contents: Read and write**). Copia la clave.
+2. En Cloudflare: **Workers & Pages → voces-de-adentro → Settings → Variables and Secrets**. Edita **`GH_TOKEN`**, pega la clave y pulsa **«Deploy»**.
+3. Prueba guardar una corrección.
+
+Nunca pegues la clave en el repositorio, en el sitio ni en un chat.
+
+</details>
+
+## Fuente y licencias
+
+- **Páginas:** *Memorias de la Sociedad Científica «Antonio Alzate»* (1887), [Biodiversity Heritage Library vía Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Memorias_de_la_Sociedad_Cientica_%22Antonio_Alzate.%22_(IA_memoriasdelasoci8788soci).pdf). Dominio público.
+- **Este proyecto** (código, sitio, documentación y transcripciones): [CC BY 4.0](LICENSE). Úsalo y compártelo citando a *Voces de Adentro, Pepi-Bolones*.
+- **Bibliotecas en `docs/lib/`:** Tesseract.js, modelos `tessdata_best` y pdf.js (Apache 2.0), nspell y fflate (MIT), diccionario `es_VE` de LibreOffice (GPL/LGPL/MPL). Cada una conserva su licencia.
+
+---
+
+<p align="center">Hecho por <b>Pepi-Bolones</b> para el hackathon COAFINA, reto 03.</p>
