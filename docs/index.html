@@ -84,7 +84,7 @@ const PUNT = '.,;:()[]¿?¡!«»"“”\'‘’';
 const limpiar = w => { let a = 0, b = w.length; while (a < b && PUNT.includes(w[a])) a++; while (b > a && PUNT.includes(w[b-1])) b--; return w.slice(a, b); };
 const norm = w => sinTildes(limpiar(w).toLowerCase()).replace(/-+$/, '');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let IND = null; const PAG = {};   // nombre → {info, ocr, corr}
+let IND = null; const PAG = {}; let introMostrada = false;   // nombre → {info, ocr, corr}
 
 async function cargar(){
   IND = await (await fetch('datos/indice.json', {cache: 'no-store'})).json();
@@ -175,6 +175,7 @@ function pintarTexto(cont, palabras, clase, distintas, hallados){
   });
 }
 function vistaPagina(nombre, q){
+  introMostrada = false;
   const d = PAG[nombre]; if (!d) return vistaLista(q);
   $('v-lista').hidden = true; $('v-pagina').hidden = false; $('q').value = q || '';
   const p = d.info, o = d.ocr, m = d.ocr.procedencia || {};
@@ -258,14 +259,14 @@ $('f-buscar').onsubmit = e => {
 window.onpopstate = route;
 cargar().catch(e => { $('resultados').innerHTML = '<p class="aviso">No se pudo cargar el archivo: ' + esc(e) + '</p>'; });
 
-// ===== Tarjeta del video de introducción (sale al descargar imagen o textos, una vez por visita) =====
+// ===== Tarjeta del video de introducción: sale con la primera descarga (imagen o textos) de cada página que se abre =====
 const VIDEO_YT = (window.VA_CONFIG || {}).VIDEO_YT || '';             // se configura en config.js
 const VIDEO_DURACION = (window.VA_CONFIG || {}).VIDEO_DURACION || '';
 const idVideo = u => (String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/) || [])[1];
 function tarjetaVideo(){
   const id = idVideo(VIDEO_YT);
-  if (!id || sessionStorage.getItem('va-intro-vista')) return;
-  sessionStorage.setItem('va-intro-vista', '1');
+  if (!id || introMostrada) return;
+  introMostrada = true;
   const f = document.createElement('div');
   f.className = 'intro-fondo';
   f.innerHTML = `<div class="intro" role="dialog" aria-modal="true" aria-labelledby="intro-t">
