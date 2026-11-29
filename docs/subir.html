@@ -472,7 +472,17 @@ async function mostrar(n){
   if (n === 2 || n === 3){ await $('img').decode().catch(() => {}); }
   if (n === 2) dibujar(); else if (n === 3) lista(); else if (n === 4) resumen();
   if (pg) contar();
+  requestAnimationFrame(ajustarAlto);
 }
+// El texto del paso 2 mide lo mismo que la imagen y se desplaza con su propia barra
+function ajustarAlto(){
+  const t = $('texto'), v = $('lienzo');
+  if (innerWidth <= 900 || $('p2').hidden){ t.style.height = ''; t.style.overflowY = ''; return; }
+  t.style.overflowY = 'auto'; t.style.boxSizing = 'border-box';
+  t.style.height = Math.max(200, v.getBoundingClientRect().bottom - t.getBoundingClientRect().top) + 'px';
+}
+window.addEventListener('resize', ajustarAlto);
+$('img').addEventListener('load', () => requestAnimationFrame(ajustarAlto));
 $('pag').onchange = () => { const p = paginas.find(q => q.nombre === $('pag').value); if (p){ elegir(p); mostrar(paso === 1 || paso === 4 ? 2 : paso); guardarEstado(); } };
 document.querySelectorAll('.subpasos a').forEach(a => a.onclick = () => mostrar(+a.dataset.paso));
 
