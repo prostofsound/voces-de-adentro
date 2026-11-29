@@ -239,3 +239,22 @@ mark,.hallada{background:#ffe066;color:#000;outline:1px solid #b07d2b}
 [data-tema=archivo] button.prim:disabled{background:#d8c39c;color:#6b5a3a;border-color:#e0cfa8}
 .boton-foto{background:#b07d2b !important;color:#1c1c1c !important;border:2px outset #d9a24a !important}
 .boton-foto:hover{background:#c48d35 !important}
+/* Videos de la portada (tarjetas con televisor) y enlaces en cada página */
+.vfranja{display:flex;gap:12px;margin:4px 0 14px;flex-wrap:wrap}
+.vfranja[hidden],.videos-pag[hidden]{display:none}
+.vcard{flex:1;min-width:230px;display:flex;gap:10px;align-items:center;background:#f3efe5;border:1px solid #a39a86;padding:8px;text-decoration:none;color:#222;box-shadow:2px 2px 0 rgba(0,0,0,.15)}
+.vcard:hover{background:#efe6d2}.vcard:hover b{text-decoration:underline}
+.vtele{display:block;flex:none;width:110px;background:linear-gradient(#5a4126,#3b2a17);border-radius:9px;padding:6px 22px 6px 6px;position:relative}
+.vtele::after{content:"";position:absolute;right:6px;top:10px;width:10px;height:10px;border-radius:50%;background:radial-gradient(#c9a066,#6e4d18);box-shadow:0 14px 0 #8e6320}
+.vpant{display:block;aspect-ratio:16/10;border:2px solid #111;border-radius:6px/5px;background:#1c1c1c center/cover;position:relative}
+.vpant::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-40%,-50%);border-left:12px solid #e9c98f;border-top:7px solid transparent;border-bottom:7px solid transparent;filter:drop-shadow(0 0 2px #000)}
+.vcard b{display:block;font:bold 13px Georgia,"DejaVu Serif",serif;color:#1c1c1c}
+.vcard small{color:#6b5a3a}
+.vetq{display:block;font:bold 9px Verdana,sans-serif;letter-spacing:1px;color:#b07d2b;text-transform:uppercase}
+.videos-pag{margin:6px 0 0;font-size:11px}
+.videos-pag a{color:#6e4d18}
+/* Listas largas con su propia barra */
+#lateral .lista-pag{max-height:40vh;overflow-y:auto;padding-right:4px}
+.tabla-caja{max-height:75vh;overflow-y:auto;border-bottom:1px solid #e6e0d2}
+.tabla-caja thead th{position:sticky;top:0;background:#fff;z-index:1}
+@media (max-width:900px){#lateral .lista-pag{max-height:30vh}.tabla-caja{max-height:none}}

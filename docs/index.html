@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Archivo · Voces de Adentro</title>
-<link rel="stylesheet" href="estilo.css?v=2bd45ffd">
+<link rel="stylesheet" href="estilo.css?v=52890d97">
 <script src="config.js"></script>
 <link rel="icon" type="image/svg+xml" href="img/logo.svg">
 <link rel="icon" type="image/png" href="img/favicon.png">
@@ -51,8 +51,9 @@
     <div id="v-lista">
       <h2 id="titulo-lista">El archivo</h2>
       <p class="ayuda" id="intro">Páginas de documentos históricos pasadas a texto con OCR y revisadas por personas. Busca un término, abre una página y compara la imagen con el OCR y la corrección.</p>
+      <div class="vfranja" id="videos-portada" hidden></div>
       <div id="resultados"></div>
-      <table class="tabla" id="tabla"><thead><tr><th></th><th>Documento</th><th>Origen</th><th>Estado</th></tr></thead><tbody></tbody></table>
+      <div class="tabla-caja"><table class="tabla" id="tabla"><thead><tr><th></th><th>Documento</th><th>Origen</th><th>Estado</th></tr></thead><tbody></tbody></table></div>
     </div>
     <!-- Lectura de una página -->
     <div id="v-pagina" hidden>
@@ -73,6 +74,7 @@
       </div>
       <p class="ayuda" style="margin-bottom:2px"><b>Cómo citar esta página</b></p>
       <div class="cita" id="cita-pag"></div>
+      <p class="videos-pag" id="videos-pag" hidden></p>
       <div class="descargas" id="desc-pag"></div>
     </div>
   </main>
@@ -259,37 +261,61 @@ $('f-buscar').onsubmit = e => {
 window.onpopstate = route;
 cargar().catch(e => { $('resultados').innerHTML = '<p class="aviso">No se pudo cargar el archivo: ' + esc(e) + '</p>'; });
 
-// ===== Tarjeta del video de introducción: sale con la primera descarga (imagen o textos) de cada página que se abre =====
-const VIDEO_YT = (window.VA_CONFIG || {}).VIDEO_YT || '';             // se configura en config.js
-const VIDEO_DURACION = (window.VA_CONFIG || {}).VIDEO_DURACION || '';
-const idVideo = u => (String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/) || [])[1];
-function tarjetaVideo(){
-  const id = idVideo(VIDEO_YT);
-  if (!id || introMostrada) return;
-  introMostrada = true;
+// ===== Videos (se configuran en config.js) =====
+const CONF = window.VA_CONFIG || {};
+const VIDEO_YT = CONF.VIDEO_YT || '', VIDEO_DURACION = CONF.VIDEO_DURACION || '';
+const idVideo = u => (String(u || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/) || [])[1];
+const miniatura = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+// Ventana de televisor con un video. Si «reproducir» es verdadero, empieza a sonar al abrirse.
+function ventanaVideo({id, duracion = '', aviso = '', titulo, texto = '', reproducir = false}){
   const f = document.createElement('div');
   f.className = 'intro-fondo';
   f.innerHTML = `<div class="intro" role="dialog" aria-modal="true" aria-labelledby="intro-t">
     <div class="intro-tb"><b>Ahora en pantalla</b><button type="button" class="intro-x" data-cerrar aria-label="Cerrar">×</button></div>
-    <div class="intro-cuerpo"><p class="intro-ok">✔ Tu descarga ya empezó.</p>
-      <div class="intro-tele"><div class="intro-pant" style="background-image:url('https://i.ytimg.com/vi/${id}/hqdefault.jpg')">
-        <button type="button" class="intro-play" data-ver aria-label="Ver el video"></button>${VIDEO_DURACION ? `<span class="intro-dur">${esc(VIDEO_DURACION)}</span>` : ''}</div>
+    <div class="intro-cuerpo">${aviso ? `<p class="intro-ok">${aviso}</p>` : ''}
+      <div class="intro-tele"><div class="intro-pant" style="background-image:url('${miniatura(id)}')">
+        <button type="button" class="intro-play" data-ver aria-label="Ver el video"></button>${duracion ? `<span class="intro-dur">${esc(duracion)}</span>` : ''}</div>
         <span class="intro-canal">CANAL VA</span></div>
-      <h3 id="intro-t">¿Primera vez en el archivo?</h3>
-      <p>Mira la introducción en video: de dónde vienen estas páginas.</p>
+      <h3 id="intro-t">${esc(titulo)}</h3>${texto ? `<p>${esc(texto)}</p>` : ''}
       <div class="intro-bts"><button type="button" data-cerrar>Ahora no</button><button type="button" class="prim" data-ver>▶ Ver el video</button></div></div></div>`;
   document.body.appendChild(f);
   const cerrar = () => { f.remove(); document.removeEventListener('keydown', tecla); };
   const tecla = e => { if (e.key === 'Escape') cerrar(); };
+  const ver = () => {
+    f.querySelector('.intro-pant').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(titulo)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    f.querySelector('.intro-bts').innerHTML = `<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Abrir en YouTube</a><button type="button" data-cerrar>Cerrar</button>`;
+    f.querySelector('[data-cerrar]').focus();
+  };
   document.addEventListener('keydown', tecla);
   f.addEventListener('click', e => {
     if (e.target === f || e.target.closest('[data-cerrar]')) return cerrar();
-    if (e.target.closest('[data-ver]')){
-      f.querySelector('.intro-pant').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="Introducción a Voces de Adentro" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-      f.querySelector('.intro-bts').innerHTML = `<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Abrir en YouTube</a><button type="button" data-cerrar>Cerrar</button>`;
-    }
+    if (e.target.closest('[data-ver]')) ver();
   });
-  f.querySelector('.prim').focus();
+  if (reproducir) ver(); else f.querySelector('.prim').focus();
+}
+// Tarjeta de introducción: sale con la primera descarga (imagen o textos) de cada página que se abre
+function tarjetaVideo(){
+  const id = idVideo(VIDEO_YT);
+  if (!id || introMostrada) return;
+  introMostrada = true;
+  ventanaVideo({id, duracion: VIDEO_DURACION, aviso: '✔ Tu descarga ya empezó.', titulo: '¿Primera vez en el archivo?', texto: 'Mira la introducción en video: de dónde vienen estas páginas.'});
+}
+// Videos de la portada y de cada página
+const VIDEOS = [
+  {etiqueta: 'Antes de explorar', titulo: 'Contexto histórico de la época', url: CONF.VIDEO_CONTEXTO, duracion: CONF.VIDEO_CONTEXTO_DURACION},
+  {etiqueta: '¿Sabías que…?', titulo: 'Un dato curioso del archivo', url: CONF.VIDEO_DATO, duracion: CONF.VIDEO_DATO_DURACION},
+].map(v => ({...v, id: idVideo(v.url)})).filter(v => v.id);
+if (VIDEOS.length){
+  $('videos-portada').innerHTML = VIDEOS.map((v, k) => `<a class="vcard" href="https://www.youtube.com/watch?v=${v.id}" data-video="${k}">
+    <span class="vtele"><span class="vpant" style="background-image:url('${miniatura(v.id)}')"></span></span>
+    <span><span class="vetq">${esc(v.etiqueta)}</span><b>${esc(v.titulo)}</b><small>▶ ver${v.duracion ? ' · ' + esc(v.duracion) : ''}</small></span></a>`).join('');
+  $('videos-pag').innerHTML = VIDEOS.map((v, k) => `<a href="https://www.youtube.com/watch?v=${v.id}" data-video="${k}">▶ ${esc(v.titulo)}</a>`).join(' · ');
+  $('videos-portada').hidden = $('videos-pag').hidden = false;
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-video]'); if (!a) return;
+    e.preventDefault(); const v = VIDEOS[+a.dataset.video];
+    ventanaVideo({id: v.id, duracion: v.duracion, titulo: v.titulo, reproducir: true});
+  });
 }
 $('desc-pag').addEventListener('click', e => { const a = e.target.closest('a[data-intro]'); if (a) setTimeout(tarjetaVideo, 150); });
 </script>

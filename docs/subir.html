@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prueba con tus páginas · Voces de Adentro</title>
-<link rel="stylesheet" href="estilo.css?v=2bd45ffd">
+<link rel="stylesheet" href="estilo.css?v=52890d97">
 <script src="config.js"></script>
 <link rel="icon" type="image/svg+xml" href="img/logo.svg">
 <link rel="icon" type="image/png" href="img/favicon.png">
@@ -112,7 +112,7 @@
     <!-- ===== Paso 2: marcar ===== -->
     <div id="p2" hidden>
       <p class="ayuda">Haz clic en una palabra (en el texto o en la imagen) para <b>marcarla</b> como error o <b>quitarle</b> la marca. <span id="cuenta"></span> Tu avance se guarda en este navegador.</p>
-      <div class="cols"><div class="lienzo" id="lienzo"><img id="img" alt="Página escaneada"></div><div class="texto" id="texto"></div></div>
+      <div class="cols"><div class="col-visor"><div class="zoom" id="zoom-s"><button type="button" class="zmenos" title="Alejar">−</button><span class="zv">100 %</span><button type="button" class="zmas" title="Acercar">+</button><button type="button" class="zreset">Ajustar</button><span class="ayuda">Ctrl + rueda para acercar; arrastra para moverte</span></div><div class="visor" id="visor-s"><div class="lienzo" id="lienzo"><img id="img" alt="Página escaneada"></div></div></div><div class="texto" id="texto"></div></div>
       <div class="barra" style="margin-top:14px"><button class="prim" id="sig">Siguiente: corregir las palabras marcadas →</button></div>
     </div>
 
@@ -460,6 +460,7 @@ function elegir(p){
   $('ref').value = p.referencia || '';
   if (!p.url) p.url = URL.createObjectURL(p.blob);
   $('img').src = p.url;
+  try { zoomS(1); } catch(e){}   // vuelve al tamaño normal al cambiar de página
 }
 const TITULOS = {1: 'Paso 1 de 4: tomar o subir páginas', 2: 'Paso 2 de 4: marcar errores', 3: 'Paso 3 de 4: corregir', 4: 'Paso 4 de 4: descargar y comparar'};
 async function mostrar(n){
@@ -475,12 +476,35 @@ async function mostrar(n){
   requestAnimationFrame(ajustarAlto);
 }
 // El texto del paso 2 mide lo mismo que la imagen y se desplaza con su propia barra
+// ===== Zoom de la imagen: botones, Ctrl + rueda y arrastrar para moverse =====
+function zoomable(visor, ctrls, alCambiar = () => {}){
+  let z = 1, arr = null;
+  const set = nz => {
+    const cx = (visor.scrollLeft + visor.clientWidth / 2) / visor.scrollWidth, cy = (visor.scrollTop + visor.clientHeight / 2) / visor.scrollHeight;
+    z = Math.min(6, Math.max(1, Math.round(nz * 4) / 4));
+    visor.style.setProperty('--zoom', z); visor.classList.toggle('ampliado', z > 1);
+    ctrls.querySelector('.zv').textContent = Math.round(z * 100) + ' %';
+    visor.scrollLeft = cx * visor.scrollWidth - visor.clientWidth / 2; visor.scrollTop = cy * visor.scrollHeight - visor.clientHeight / 2;
+    alCambiar();
+  };
+  ctrls.querySelector('.zmas').onclick = () => set(z + 0.5);
+  ctrls.querySelector('.zmenos').onclick = () => set(z - 0.5);
+  ctrls.querySelector('.zreset').onclick = () => set(1);
+  visor.addEventListener('wheel', e => { if (e.ctrlKey){ e.preventDefault(); set(z * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); } }, {passive: false});
+  visor.addEventListener('pointerdown', e => { if (z > 1) arr = {x: e.clientX, y: e.clientY, l: visor.scrollLeft, t: visor.scrollTop, movido: false}; });
+  window.addEventListener('pointermove', e => { if (!arr) return; const dx = e.clientX - arr.x, dy = e.clientY - arr.y;
+    if (Math.abs(dx) + Math.abs(dy) > 4) arr.movido = true; if (arr.movido){ visor.scrollLeft = arr.l - dx; visor.scrollTop = arr.t - dy; } });
+  window.addEventListener('pointerup', () => { if (arr && arr.movido) visor.dataset.arrastrado = '1'; arr = null; });
+  visor.addEventListener('click', e => { if (visor.dataset.arrastrado){ delete visor.dataset.arrastrado; e.stopPropagation(); e.preventDefault(); } }, true);
+  return set;
+}
 function ajustarAlto(){
-  const t = $('texto'), v = $('lienzo');
+  const t = $('texto'), v = $('visor-s');
   if (innerWidth <= 900 || $('p2').hidden){ t.style.height = ''; t.style.overflowY = ''; return; }
   t.style.overflowY = 'auto'; t.style.boxSizing = 'border-box';
   t.style.height = Math.max(200, v.getBoundingClientRect().bottom - t.getBoundingClientRect().top) + 'px';
 }
+const zoomS = zoomable($('visor-s'), $('zoom-s'), ajustarAlto);
 window.addEventListener('resize', ajustarAlto);
 $('img').addEventListener('load', () => requestAnimationFrame(ajustarAlto));
 $('pag').onchange = () => { const p = paginas.find(q => q.nombre === $('pag').value); if (p){ elegir(p); mostrar(paso === 1 || paso === 4 ? 2 : paso); guardarEstado(); } };
