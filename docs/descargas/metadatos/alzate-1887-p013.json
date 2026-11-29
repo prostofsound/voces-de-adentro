@@ -1,0 +1,49 @@
+{
+ "nombre": "alzate-1887-p013",
+ "documento": {
+  "titulo": "Memorias de la Sociedad Cientica «Antonio Alzate», p. 13",
+  "fecha": "1887",
+  "autor": "Sociedad Cientica «Antonio Alzate»",
+  "archivo": "Biodiversity Heritage Library, vía Wikimedia Commons",
+  "coleccion": "IA collections: museumofcomparativezoology; biodiversity; Harvard_University; americana",
+  "identificador": "memoriasdelasoci8788soci",
+  "url": "https://commons.wikimedia.org/wiki/File:Memorias_de_la_Sociedad_Cientica_%22Antonio_Alzate.%22_(IA_memoriasdelasoci8788soci).pdf",
+  "licencia": "Dominio público (EE. UU.: publicado antes de 1931)",
+  "captura": "escaneo del archivo",
+  "notas": ""
+ },
+ "cita_sugerida": "Memorias de la Sociedad Cientica «Antonio Alzate», p. 13. Sociedad Cientica «Antonio Alzate». 1887. IA collections: museumofcomparativezoology; biodiversity; Harvard_University; americana. Biodiversity Heritage Library, vía Wikimedia Commons. memoriasdelasoci8788soci. Página 1. https://commons.wikimedia.org/wiki/File:Memorias_de_la_Sociedad_Cientica_%22Antonio_Alzate.%22_(IA_memoriasdelasoci8788soci).pdf. Licencia: Dominio público (EE. UU.: publicado antes de 1931). Transcripción por OCR (Tesseract) sin revisión humana, en Voces de Adentro (alzate-1887-p013).",
+ "procedencia": {
+  "archivo_origen": "alzate-1887-p013.pdf",
+  "pagina_en_archivo": 1,
+  "paginas_en_archivo": 1,
+  "conversion": "pdftoppm (pdftoppm version 24.02.0) a 300 ppp",
+  "sha256_origen": "345f3a7e8b7bbd121898631cc14179cc23c90408139d3e45623092bc3cb97f36",
+  "ancho_original": 1300,
+  "alto_original": 1963,
+  "ocr": {
+   "fecha": "2026-11-29T15:01:13Z",
+   "motor": "tesseract 5.3.4",
+   "modelos": "tessdata_best spa+spa_old",
+   "ampliacion": 3,
+   "preprocesado": "escala de grises, ampliación y autocontraste (1 %)",
+   "diccionario": "Hunspell es_VE (LibreOffice), sin distinguir tildes",
+   "umbral": 70,
+   "sospechosas": [
+    "do",
+    "so",
+    "cn",
+    "on"
+   ],
+   "herramienta": "ocr/paso2_reconocer.py en GitHub Actions"
+  }
+ },
+ "revision": null,
+ "archivos": {
+  "imagen": "paginas/alzate-1887-p013.jpg",
+  "datos_ocr": "datos/alzate-1887-p013.json",
+  "texto_ocr": "descargas/textos/alzate-1887-p013_ocr.txt",
+  "metadatos": "descargas/metadatos/alzate-1887-p013.json"
+ },
+ "nota_licencia": "La transcripción sigue la licencia del documento original."
+}

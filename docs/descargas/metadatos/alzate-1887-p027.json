@@ -1,0 +1,57 @@
+{
+ "nombre": "alzate-1887-p027",
+ "documento": {
+  "titulo": "Memorias de la Sociedad Cientica «Antonio Alzate», p. 27",
+  "fecha": "1887",
+  "autor": "Sociedad Cientica «Antonio Alzate»",
+  "archivo": "Biodiversity Heritage Library, vía Wikimedia Commons",
+  "coleccion": "IA collections: museumofcomparativezoology; biodiversity; Harvard_University; americana",
+  "identificador": "memoriasdelasoci8788soci",
+  "url": "https://commons.wikimedia.org/wiki/File:Memorias_de_la_Sociedad_Cientica_%22Antonio_Alzate.%22_(IA_memoriasdelasoci8788soci).pdf",
+  "licencia": "Dominio público (EE. UU.: publicado antes de 1931)",
+  "captura": "escaneo del archivo",
+  "notas": ""
+ },
+ "cita_sugerida": "Memorias de la Sociedad Cientica «Antonio Alzate», p. 27. Sociedad Cientica «Antonio Alzate». 1887. IA collections: museumofcomparativezoology; biodiversity; Harvard_University; americana. Biodiversity Heritage Library, vía Wikimedia Commons. memoriasdelasoci8788soci. Página 1. https://commons.wikimedia.org/wiki/File:Memorias_de_la_Sociedad_Cientica_%22Antonio_Alzate.%22_(IA_memoriasdelasoci8788soci).pdf. Licencia: Dominio público (EE. UU.: publicado antes de 1931). Transcripción por OCR (Tesseract) revisada por mia, en Voces de Adentro (alzate-1887-p027).",
+ "procedencia": {
+  "archivo_origen": "alzate-1887-p027.pdf",
+  "pagina_en_archivo": 1,
+  "paginas_en_archivo": 1,
+  "conversion": "pdftoppm (pdftoppm version 24.02.0) a 300 ppp",
+  "sha256_origen": "a003e413a007f288fdaa510e3893c568553255f012420ae10284fca89e586c60",
+  "ancho_original": 1300,
+  "alto_original": 1963,
+  "ocr": {
+   "fecha": "2026-11-28T22:10:39Z",
+   "motor": "tesseract 5.3.4",
+   "modelos": "tessdata_best spa+spa_old",
+   "ampliacion": 3,
+   "preprocesado": "escala de grises, ampliación y autocontraste (1 %)",
+   "diccionario": "Hunspell es_VE (LibreOffice), sin distinguir tildes",
+   "umbral": 70,
+   "sospechosas": [
+    "do",
+    "so",
+    "cn",
+    "on"
+   ],
+   "herramienta": "ocr/ocr_paginas.py en GitHub Actions"
+  }
+ },
+ "revision": {
+  "revisor": "mia",
+  "fecha": "2026-11-29T02:50:10.999Z",
+  "palabras": 357,
+  "corregidas": 0,
+  "marcadas": 7
+ },
+ "archivos": {
+  "imagen": "paginas/alzate-1887-p027.jpg",
+  "datos_ocr": "datos/alzate-1887-p027.json",
+  "texto_ocr": "descargas/textos/alzate-1887-p027_ocr.txt",
+  "metadatos": "descargas/metadatos/alzate-1887-p027.json",
+  "texto_corregido": "descargas/textos/alzate-1887-p027_corregido.txt",
+  "correccion": "correcciones/alzate-1887-p027.json"
+ },
+ "nota_licencia": "La transcripción sigue la licencia del documento original."
+}

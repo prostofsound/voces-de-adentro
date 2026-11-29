@@ -13,7 +13,7 @@
   "ancho_original": 1300,
   "alto_original": 1963,
   "ocr": {
-   "fecha": "2026-11-29T05:01:58Z",
+   "fecha": "2026-11-29T15:01:37Z",
    "motor": "tesseract 5.3.4",
    "modelos": "tessdata_best spa+spa_old",
    "ampliacion": 3,
@@ -26,7 +26,7 @@
     "cn",
     "on"
    ],
-   "herramienta": "ocr/ocr_paginas.py en GitHub Actions"
+   "herramienta": "ocr/paso2_reconocer.py en GitHub Actions"
   }
  },
  "palabras": [
