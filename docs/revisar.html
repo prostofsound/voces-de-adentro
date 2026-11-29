@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Revisar · Voces de Adentro</title>
-<link rel="stylesheet" href="estilo.css?v=4fbccf61">
+<link rel="stylesheet" href="estilo.css?v=dbb74901">
 </head>
 <body>
 <div id="sitio">
@@ -65,17 +65,19 @@
       </div>
     </div>
     <div id="p3" hidden>
-      <p class="ayuda">Para que tu revisión aparezca en el archivo (búsqueda, lectura y descargas), hay que guardarla en el repositorio, en la carpeta <code>docs/correcciones/</code>.</p>
-      <div class="form" style="max-width:560px;margin-bottom:10px">
+      <p class="ayuda">Al guardar, tu revisión entra al archivo: la página queda como «revisada», aparece en la búsqueda y su texto corregido se suma a las descargas.</p>
+      <div class="form" style="max-width:640px;margin-bottom:10px">
         <label for="revisor">Quién revisa</label><input id="revisor" placeholder="tu nombre o alias; aparece en la cita">
       </div>
-      <ol class="ayuda" style="font-size:12px;line-height:1.8">
-        <li><button class="prim" id="exportar">Descargar la corrección</button> Baja <b id="nombre-json"></b> (y su texto en TXT).</li>
-        <li><a id="subir-gh" target="_blank" rel="noopener">Abre la carpeta docs/correcciones en GitHub</a> y arrastra ahí el archivo <b>.json</b>. Luego pulsa <i>Commit changes</i>.</li>
-        <li>GitHub Actions vuelve a publicar el archivo en uno o dos minutos: la página aparecerá como «revisada».</li>
-      </ol>
+      <div class="barra"><button class="prim" id="guardar-gh" hidden>Guardar en el archivo</button><button id="exportar">Descargar la corrección</button></div>
+      <div class="aviso" id="estado-gh" hidden></div>
       <div class="aviso" id="aviso" hidden></div>
       <p class="ayuda" id="copias" hidden>Si tu navegador no descargó el archivo: <a id="enlace-json">descárgalo aquí</a>.</p>
+      <ol class="ayuda" id="manual" style="line-height:1.8">
+        <li>Pulsa «Descargar la corrección»: baja <b id="nombre-json"></b>.</li>
+        <li><a id="subir-gh" target="_blank" rel="noopener">Abre la carpeta docs/correcciones en GitHub</a>, arrastra ahí el archivo <b>.json</b> y pulsa <i>Commit changes</i>.</li>
+        <li>GitHub Actions publica el cambio en dos o tres minutos.</li>
+      </ol>
     </div>
   </main>
 </div>
@@ -139,7 +141,7 @@ function mostrar(n){
   $('titulo-paso').textContent = TITULOS[n]; $('aviso').hidden = true; $('copias').hidden = true;
   $('nombre-json').textContent = pg.nombre + '.json';
   $('subir-gh').href = `https://github.com/${REPO}/upload/main/docs/correcciones`;
-  if (n === 1) dibujar(); else if (n === 2) lista(); else contar();
+  if (n === 1){ dibujar(); requestAnimationFrame(ajustarAlto); } else if (n === 2) lista(); else contar();
 }
 function contar(){
   const n = pg.palabras.filter((p, i) => marcaActual(i)).length;
@@ -216,28 +218,74 @@ function bajar(nombre, txt, tipo){
   a.download = nombre; document.body.appendChild(a); a.click(); a.remove();
   return a.href;
 }
-function exportar(){
+function armarCorreccion(){
   const u = estado.umbral, revisor = $('revisor').value.trim();
   try { localStorage.setItem('revisor', revisor); } catch(e){}
   const palabras = pg.palabras.map((p, i) => ({texto: correccion(i), ocr: p.texto, conf: p.conf, linea: p.linea, caja: p.caja,
                                                marca_auto: marcaAuto(p, u), marca_final: marcaActual(i)}));
   const json = {nombre: pg.nombre, imagen: pg.imagen, ancho: pg.ancho, alto: pg.alto, umbral: u, revisor: revisor || null,
                 revisado: new Date().toISOString(), herramienta: 'Voces de Adentro · revisar.html', procedencia_ocr: pg.procedencia || null, palabras};
-  const txt = JSON.stringify(json, null, 1) + '\n';
-  const url = bajar(pg.nombre + '.json', txt, 'application/json');
-  bajar(pg.nombre + '_corregido.txt', textoCorregido(), 'text/plain');
   const desmarcadas = new Set();
   palabras.forEach((p, i) => { if (p.marca_auto && !p.marca_final && pg.palabras[i].fuera) desmarcadas.add(p.ocr.replace(/^[.,;:()¿?¡!«»"']+|[.,;:()¿?¡!«»"'-]+$/g, '')); });
-  if (desmarcadas.size) bajar(pg.nombre + '_palabras_para_permitir.txt', [...desmarcadas].join('\n') + '\n', 'text/plain');
+  return {json, texto: JSON.stringify(json, null, 1) + '\n', desmarcadas, cambios: palabras.filter(p => p.texto !== p.ocr).length};
+}
+function exportar(){
+  const c = armarCorreccion();
+  const url = bajar(pg.nombre + '.json', c.texto, 'application/json');
+  bajar(pg.nombre + '_corregido.txt', textoCorregido(), 'text/plain');
+  if (c.desmarcadas.size) bajar(pg.nombre + '_palabras_para_permitir.txt', [...c.desmarcadas].join('\n') + '\n', 'text/plain');
   $('enlace-json').href = url; $('enlace-json').download = pg.nombre + '.json'; $('copias').hidden = false;
-  const cambios = palabras.filter(p => p.texto !== p.ocr).length;
   $('aviso').hidden = false;
-  $('aviso').textContent = `Descargado ${pg.nombre}.json con ${cambios} palabra(s) corregida(s). Súbelo a docs/correcciones/ (paso 2).` +
-    (desmarcadas.size ? ` También bajó una lista de ${desmarcadas.size} palabra(s) que desmarcaste: puedes añadirlas a ocr/palabras_permitidas.txt.` : '');
+  $('aviso').textContent = `Descargado ${pg.nombre}.json con ${c.cambios} palabra(s) corregida(s).` +
+    (c.desmarcadas.size ? ` También bajó una lista de ${c.desmarcadas.size} palabra(s) que desmarcaste: puedes añadirlas a ocr/palabras_permitidas.txt.` : '');
 }
 
+// ===== Guardar sin cuenta: servicio intermedio opcional (ver servicio/LEEME.md) =====
+// Si GUARDAR_URL está vacío, solo se ofrece descargar y subir a mano.
+const GUARDAR_URL = '';
+if (GUARDAR_URL){ $('guardar-gh').hidden = false; $('manual').hidden = true; $('exportar').textContent = 'Solo descargar la corrección'; }
+const espera = ms => new Promise(ok => setTimeout(ok, ms));
+function avisoGH(html, tipo){ const e = $('estado-gh'); e.hidden = false; e.innerHTML = html; e.style.background = tipo === 'error' ? '#fde8e8' : tipo === 'ok' ? '#e8f5e9' : '#fff8e1'; e.style.borderColor = tipo === 'error' ? '#c66' : tipo === 'ok' ? '#9c9' : '#b07d2b'; }
+async function guardarEnGitHub(){
+  const c = armarCorreccion(), nombre = pg.nombre, titulo = info.titulo || nombre;
+  $('guardar-gh').disabled = true;
+  try {
+    avisoGH('Guardando…');
+    const r = await fetch(GUARDAR_URL, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: c.texto});
+    const res = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(res.error || ('error ' + r.status));
+    if (res.modo === 'propuesta'){
+      try { localStorage.removeItem(clave()); } catch(e){}
+      avisoGH(`<b>¡Gracias! Tu corrección de «${titulo.replace(/</g, '&lt;')}» se envió</b> (${c.cambios} palabra(s) corregida(s)). El equipo la revisará y, cuando la apruebe, aparecerá en el <a href="index.html?p=${encodeURIComponent(nombre)}">Archivo</a>.`, 'ok');
+      return;
+    }
+    const t0 = Date.now();
+    while (Date.now() - t0 < 10 * 60 * 1000){
+      await espera(8000);
+      try {
+        const [pub, ind] = await Promise.all([
+          fetch('correcciones/' + encodeURIComponent(nombre) + '.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null),
+          fetch('datos/indice.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.json())]);
+        const entrada = ind.paginas.find(p => (p.nombre || p) === nombre);
+        if (pub && pub.revisado === c.json.revisado && entrada && entrada.corregida){
+          try { localStorage.removeItem(clave()); } catch(e){}
+          const destino = 'index.html?p=' + encodeURIComponent(nombre);
+          avisoGH(`<b>Se actualizaron las correcciones de «${titulo.replace(/</g, '&lt;')}»</b> (${c.cambios} palabra(s) corregida(s)). Abriendo la página en el Archivo… <a href="${destino}">ir ahora</a>`, 'ok');
+          setTimeout(() => location.href = destino, 3500);
+          return;
+        }
+      } catch(e){}
+      const s = Math.round((Date.now() - t0) / 1000);
+      avisoGH(`Guardado ✓. Publicando la corrección (suele tardar 2 o 3 minutos)… <span class="ayuda">(${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')})</span>`);
+    }
+    avisoGH(`La corrección está guardada, pero la publicación está tardando. Vuelve a abrir la página en el <a href="index.html?p=${encodeURIComponent(nombre)}">Archivo</a> en unos minutos.`, 'error');
+  } catch(e){ avisoGH('No se pudo guardar: ' + e.message + '. Puedes descargar la corrección y enviarla al equipo.', 'error'); }
+  finally { $('guardar-gh').disabled = false; }
+}
+$('guardar-gh').onclick = guardarEnGitHub;
+
 // ===== Zoom de la imagen: botones, Ctrl + rueda y arrastrar para moverse =====
-function zoomable(visor, ctrls){
+function zoomable(visor, ctrls, alCambiar = () => {}){
   let z = 1, arr = null;
   const set = nz => {
     const cx = (visor.scrollLeft + visor.clientWidth / 2) / visor.scrollWidth, cy = (visor.scrollTop + visor.clientHeight / 2) / visor.scrollHeight;
@@ -245,6 +293,7 @@ function zoomable(visor, ctrls){
     visor.style.setProperty('--zoom', z); visor.classList.toggle('ampliado', z > 1);
     ctrls.querySelector('.zv').textContent = Math.round(z * 100) + ' %';
     visor.scrollLeft = cx * visor.scrollWidth - visor.clientWidth / 2; visor.scrollTop = cy * visor.scrollHeight - visor.clientHeight / 2;
+    alCambiar();
   };
   ctrls.querySelector('.zmas').onclick = () => set(z + 0.5);
   ctrls.querySelector('.zmenos').onclick = () => set(z - 0.5);
@@ -257,7 +306,14 @@ function zoomable(visor, ctrls){
   visor.addEventListener('click', e => { if (visor.dataset.arrastrado){ delete visor.dataset.arrastrado; e.stopPropagation(); e.preventDefault(); } }, true);
   return set;
 }
-const zoomR = zoomable($('visor-r'), $('zoom-r'));
+function ajustarAlto(){
+  const t = $('texto'), v = $('visor-r');
+  if (innerWidth <= 900 || $('p1').hidden){ t.style.height = ''; return; }
+  t.style.height = Math.max(200, v.getBoundingClientRect().bottom - t.getBoundingClientRect().top) + 'px';
+}
+const zoomR = zoomable($('visor-r'), $('zoom-r'), ajustarAlto);
+window.addEventListener('resize', ajustarAlto);
+$('img').addEventListener('load', ajustarAlto);
 $('pag').onchange = () => cargarPagina($('pag').value);
 $('umbral').oninput = () => { estado.umbral = +$('umbral').value; $('umbral-v').textContent = estado.umbral; guardarEstado(); paso === 2 ? lista() : dibujar(); };
 document.querySelectorAll('.subpasos a').forEach(a => a.onclick = () => mostrar(+a.dataset.paso));
@@ -265,6 +321,7 @@ $('sig').onclick = () => mostrar(2);
 $('volver').onclick = () => mostrar(1);
 $('sig2').onclick = () => mostrar(3);
 $('exportar').onclick = exportar;
+$('estado-gh').hidden = true;
 $('borrar').onclick = () => {
   const b = $('borrar');
   if (b.dataset.seguro){ try { localStorage.removeItem(clave()); } catch(e){} delete b.dataset.seguro; b.textContent = 'Empezar de nuevo esta página'; cargarPagina(pg.nombre); }
