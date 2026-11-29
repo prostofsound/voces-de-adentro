@@ -27,7 +27,7 @@ Muchos archivos históricos están digitalizados solo como **imagen**: no se pue
 
 ## Pruébalo en 1 minuto
 
-1. En el [**Archivo**](https://prostofsound.github.io/voces-de-adentro/), busca **«ozono»** y abre una página: imagen, OCR y corrección lado a lado, con la palabra resaltada.
+1. En el [**Archivo**](https://prostofsound.github.io/voces-de-adentro/), busca una palabra y abre una página: imagen, OCR y corrección lado a lado, con la palabra resaltada.
 2. En [**Revisar**](https://prostofsound.github.io/voces-de-adentro/revisar.html), corrige una palabra y pulsa **«Guardar en el archivo»**. En unos minutos queda publicada.
 3. En el celular, abre [**Prueba con tus páginas**](https://prostofsound.github.io/voces-de-adentro/subir.html) y pasa a texto una foto **sin que la imagen salga de tu teléfono**.
 
