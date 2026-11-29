@@ -1,0 +1,5977 @@
+{
+ "nombre": "Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-29_p001",
+ "imagen": "paginas/Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-29_p001.jpg",
+ "ancho": 1300,
+ "alto": 1963,
+ "umbral": 70,
+ "revisor": "Ayelén",
+ "revisado": "2026-11-29T04:28:33.715Z",
+ "herramienta": "Voces de Adentro · revisar.html (servicio)",
+ "procedencia_ocr": {
+  "archivo_origen": "Memorias_de_la_Sociedad_Cientica__Antonio_Alzate.__(IA_memoriasdelasoci8788soci)-29.pdf",
+  "pagina_en_archivo": 1,
+  "paginas_en_archivo": 1,
+  "conversion": "pdftoppm (pdftoppm version 24.02.0) a 300 ppp",
+  "sha256_origen": "06269ad3d3ddbeae7063d21ad6ddf16ed54c3ed17ce61f3c39154e8aa5d15aeb",
+  "ancho_original": 1300,
+  "alto_original": 1963,
+  "ocr": {
+   "fecha": "2026-11-28T22:10:46Z",
+   "motor": "tesseract 5.3.4",
+   "modelos": "tessdata_best spa+spa_old",
+   "ampliacion": 3,
+   "preprocesado": "escala de grises, ampliación y autocontraste (1 %)",
+   "diccionario": "Hunspell es_VE (LibreOffice), sin distinguir tildes",
+   "umbral": 70,
+   "sospechosas": [
+    "do",
+    "so",
+    "cn",
+    "on"
+   ],
+   "herramienta": "ocr/ocr_paginas.py en GitHub Actions"
+  }
+ },
+ "palabras": [
+  {
+   "texto": "17",
+   "ocr": "17",
+   "conf": 96.8,
+   "linea": [
+    1,
+    1,
+    1
+   ],
+   "caja": [
+    557,
+    162,
+    25,
+    23
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "1°",
+   "ocr": "1°",
+   "conf": 96.8,
+   "linea": [
+    3,
+    1,
+    1
+   ],
+   "caja": [
+    176,
+    219,
+    30,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "Haciendo",
+   "ocr": "Haciendo",
+   "conf": 96.5,
+   "linea": [
+    3,
+    1,
+    1
+   ],
+   "caja": [
+    225,
+    219,
+    133,
+    27
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "pasar",
+   "ocr": "pasar",
+   "conf": 96.7,
+   "linea": [
+    3,
+    1,
+    1
+   ],
+   "caja": [
+    370,
+    228,
+    76,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "una",
+   "ocr": "una",
+   "conf": 96.7,
+   "linea": [
+    3,
+    1,
+    1
+   ],
+   "caja": [
+    457,
+    228,
+    51,
+    17
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "corriente",
+   "ocr": "corriente",
+   "conf": 96.1,
+   "linea": [
+    3,
+    1,
+    1
+   ],
+   "caja": [
+    520,
+    218,
+    125,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 96.7,
+   "linea": [
+    3,
+    1,
+    1
+   ],
+   "caja": [
+    657,
+    218,
+    31,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "oxígeno",
+   "ocr": "oxígeno",
+   "conf": 93.3,
+   "linea": [
+    3,
+    1,
+    1
+   ],
+   "caja": [
+    701,
+    218,
+    108,
+    31
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "ó",
+   "ocr": "ó",
+   "conf": 92.5,
+   "linea": [
+    3,
+    1,
+    1
+   ],
+   "caja": [
+    822,
+    218,
+    13,
+    22
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 97,
+   "linea": [
+    3,
+    1,
+    1
+   ],
+   "caja": [
+    848,
+    216,
+    32,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "aire",
+   "ocr": "aire",
+   "conf": 91.7,
+   "linea": [
+    3,
+    1,
+    1
+   ],
+   "caja": [
+    891,
+    216,
+    52,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "con-",
+   "ocr": "con-",
+   "conf": 92.2,
+   "linea": [
+    3,
+    1,
+    1
+   ],
+   "caja": [
+    956,
+    224,
+    57,
+    16
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "tenido",
+   "ocr": "tenido",
+   "conf": 96.2,
+   "linea": [
+    3,
+    1,
+    2
+   ],
+   "caja": [
+    127,
+    261,
+    86,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "en",
+   "ocr": "en",
+   "conf": 95.9,
+   "linea": [
+    3,
+    1,
+    2
+   ],
+   "caja": [
+    225,
+    271,
+    31,
+    16
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "un",
+   "ocr": "un",
+   "conf": 93.3,
+   "linea": [
+    3,
+    1,
+    2
+   ],
+   "caja": [
+    268,
+    271,
+    34,
+    16
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "gasómetro,",
+   "ocr": "gasómetro,",
+   "conf": 92.6,
+   "linea": [
+    3,
+    1,
+    2
+   ],
+   "caja": [
+    315,
+    263,
+    150,
+    31
+   ],
+   "marca_auto": "naranja",
+   "marca_final": null
+  },
+  {
+   "texto": "á",
+   "ocr": "á",
+   "conf": 93.2,
+   "linea": [
+    3,
+    1,
+    2
+   ],
+   "caja": [
+    479,
+    262,
+    13,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "través",
+   "ocr": "través",
+   "conf": 96.9,
+   "linea": [
+    3,
+    1,
+    2
+   ],
+   "caja": [
+    505,
+    262,
+    85,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 96.9,
+   "linea": [
+    3,
+    1,
+    2
+   ],
+   "caja": [
+    602,
+    260,
+    32,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "varios",
+   "ocr": "varios",
+   "conf": 92.3,
+   "linea": [
+    3,
+    1,
+    2
+   ],
+   "caja": [
+    646,
+    259,
+    83,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "frascos",
+   "ocr": "frascos",
+   "conf": 96.8,
+   "linea": [
+    3,
+    1,
+    2
+   ],
+   "caja": [
+    741,
+    259,
+    98,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "que",
+   "ocr": "que",
+   "conf": 93.1,
+   "linea": [
+    3,
+    1,
+    2
+   ],
+   "caja": [
+    852,
+    266,
+    49,
+    23
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "conten-",
+   "ocr": "conten-",
+   "conf": 90.4,
+   "linea": [
+    3,
+    1,
+    2
+   ],
+   "caja": [
+    911,
+    259,
+    102,
+    23
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "gan",
+   "ocr": "gan",
+   "conf": 96.1,
+   "linea": [
+    3,
+    1,
+    3
+   ],
+   "caja": [
+    128,
+    314,
+    50,
+    23
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "cilindros",
+   "ocr": "cilindros",
+   "conf": 96.7,
+   "linea": [
+    3,
+    1,
+    3
+   ],
+   "caja": [
+    185,
+    305,
+    118,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 97,
+   "linea": [
+    3,
+    1,
+    3
+   ],
+   "caja": [
+    312,
+    305,
+    31,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "fósforo",
+   "ocr": "fósforo",
+   "conf": 96.4,
+   "linea": [
+    3,
+    1,
+    3
+   ],
+   "caja": [
+    352,
+    305,
+    98,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "sumergidos",
+   "ocr": "sumergidos",
+   "conf": 96.9,
+   "linea": [
+    3,
+    1,
+    3
+   ],
+   "caja": [
+    460,
+    303,
+    158,
+    33
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "en",
+   "ocr": "en",
+   "conf": 96.3,
+   "linea": [
+    3,
+    1,
+    3
+   ],
+   "caja": [
+    629,
+    312,
+    31,
+    16
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "agua",
+   "ocr": "agua",
+   "conf": 96.9,
+   "linea": [
+    3,
+    1,
+    3
+   ],
+   "caja": [
+    670,
+    311,
+    66,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "hasta",
+   "ocr": "hasta",
+   "conf": 96.7,
+   "linea": [
+    3,
+    1,
+    3
+   ],
+   "caja": [
+    744,
+    301,
+    75,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "la",
+   "ocr": "la",
+   "conf": 96.7,
+   "linea": [
+    3,
+    1,
+    3
+   ],
+   "caja": [
+    828,
+    301,
+    24,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "mitad.",
+   "ocr": "mitad.",
+   "conf": 93.2,
+   "linea": [
+    3,
+    1,
+    3
+   ],
+   "caja": [
+    860,
+    299,
+    88,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "Pa-",
+   "ocr": "Pa-",
+   "conf": 92.6,
+   "linea": [
+    3,
+    1,
+    3
+   ],
+   "caja": [
+    967,
+    299,
+    47,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "ra",
+   "ocr": "ra",
+   "conf": 96.4,
+   "linea": [
+    3,
+    1,
+    4
+   ],
+   "caja": [
+    127,
+    355,
+    29,
+    17
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "obtener",
+   "ocr": "obtener",
+   "conf": 96.6,
+   "linea": [
+    3,
+    1,
+    4
+   ],
+   "caja": [
+    167,
+    347,
+    106,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "mayor",
+   "ocr": "mayor",
+   "conf": 96.3,
+   "linea": [
+    3,
+    1,
+    4
+   ],
+   "caja": [
+    285,
+    355,
+    88,
+    22
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "cantidad",
+   "ocr": "cantidad",
+   "conf": 96.4,
+   "linea": [
+    3,
+    1,
+    4
+   ],
+   "caja": [
+    384,
+    346,
+    119,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 96.4,
+   "linea": [
+    3,
+    1,
+    4
+   ],
+   "caja": [
+    515,
+    346,
+    31,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "ozono",
+   "ocr": "ozono",
+   "conf": 96.4,
+   "linea": [
+    3,
+    1,
+    4
+   ],
+   "caja": [
+    559,
+    353,
+    79,
+    17
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "se",
+   "ocr": "se",
+   "conf": 97,
+   "linea": [
+    3,
+    1,
+    4
+   ],
+   "caja": [
+    650,
+    353,
+    27,
+    16
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "empleará",
+   "ocr": "empleará",
+   "conf": 96.8,
+   "linea": [
+    3,
+    1,
+    4
+   ],
+   "caja": [
+    693,
+    343,
+    127,
+    32
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "el",
+   "ocr": "el",
+   "conf": 96.9,
+   "linea": [
+    3,
+    1,
+    4
+   ],
+   "caja": [
+    835,
+    341,
+    31,
+    41
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "oxígeno",
+   "ocr": "oxígeno",
+   "conf": 96.6,
+   "linea": [
+    3,
+    1,
+    4
+   ],
+   "caja": [
+    874,
+    342,
+    108,
+    32
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "y",
+   "ocr": "y",
+   "conf": 96.6,
+   "linea": [
+    3,
+    1,
+    4
+   ],
+   "caja": [
+    997,
+    349,
+    18,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "se",
+   "ocr": "se",
+   "conf": 93.2,
+   "linea": [
+    3,
+    1,
+    5
+   ],
+   "caja": [
+    128,
+    395,
+    28,
+    17
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "rodearán",
+   "ocr": "rodearán",
+   "conf": 89.3,
+   "linea": [
+    3,
+    1,
+    5
+   ],
+   "caja": [
+    167,
+    388,
+    124,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "á",
+   "ocr": "á",
+   "conf": 90.9,
+   "linea": [
+    3,
+    1,
+    5
+   ],
+   "caja": [
+    304,
+    389,
+    14,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "los",
+   "ocr": "los",
+   "conf": 93.3,
+   "linea": [
+    3,
+    1,
+    5
+   ],
+   "caja": [
+    330,
+    388,
+    37,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "frascos",
+   "ocr": "fr:.scos",
+   "conf": 46,
+   "linea": [
+    3,
+    1,
+    5
+   ],
+   "caja": [
+    379,
+    388,
+    98,
+    25
+   ],
+   "marca_auto": "roja",
+   "marca_final": "roja"
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 97,
+   "linea": [
+    3,
+    1,
+    5
+   ],
+   "caja": [
+    493,
+    386,
+    31,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "agua",
+   "ocr": "agua",
+   "conf": 93.1,
+   "linea": [
+    3,
+    1,
+    5
+   ],
+   "caja": [
+    537,
+    395,
+    66,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "fría;",
+   "ocr": "fría;",
+   "conf": 96.6,
+   "linea": [
+    3,
+    1,
+    5
+   ],
+   "caja": [
+    614,
+    386,
+    61,
+    32
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "el",
+   "ocr": "el",
+   "conf": 97,
+   "linea": [
+    3,
+    1,
+    5
+   ],
+   "caja": [
+    692,
+    385,
+    23,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "ozono",
+   "ocr": "ozono",
+   "conf": 96.8,
+   "linea": [
+    3,
+    1,
+    5
+   ],
+   "caja": [
+    727,
+    392,
+    80,
+    18
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "se",
+   "ocr": "se",
+   "conf": 96.8,
+   "linea": [
+    3,
+    1,
+    5
+   ],
+   "caja": [
+    823,
+    392,
+    28,
+    16
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "recibe",
+   "ocr": "recibe",
+   "conf": 93.3,
+   "linea": [
+    3,
+    1,
+    5
+   ],
+   "caja": [
+    863,
+    383,
+    85,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "des-",
+   "ocr": "des-",
+   "conf": 93.1,
+   "linea": [
+    3,
+    1,
+    5
+   ],
+   "caja": [
+    960,
+    382,
+    55,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "pués",
+   "ocr": "pués",
+   "conf": 96.9,
+   "linea": [
+    3,
+    1,
+    6
+   ],
+   "caja": [
+    127,
+    430,
+    65,
+    32
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 96.8,
+   "linea": [
+    3,
+    1,
+    6
+   ],
+   "caja": [
+    204,
+    430,
+    31,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "hacerlo",
+   "ocr": "hacerlo",
+   "conf": 96.9,
+   "linea": [
+    3,
+    1,
+    6
+   ],
+   "caja": [
+    246,
+    430,
+    102,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "pasar",
+   "ocr": "pasar",
+   "conf": 96.9,
+   "linea": [
+    3,
+    1,
+    6
+   ],
+   "caja": [
+    359,
+    439,
+    76,
+    23
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "por",
+   "ocr": "por",
+   "conf": 96.5,
+   "linea": [
+    3,
+    1,
+    6
+   ],
+   "caja": [
+    445,
+    438,
+    47,
+    23
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "un",
+   "ocr": "un",
+   "conf": 96.2,
+   "linea": [
+    3,
+    1,
+    6
+   ],
+   "caja": [
+    503,
+    438,
+    35,
+    16
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "frasco",
+   "ocr": "frasco",
+   "conf": 93.3,
+   "linea": [
+    3,
+    1,
+    6
+   ],
+   "caja": [
+    550,
+    429,
+    85,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "lavador.",
+   "ocr": "lavador.",
+   "conf": 92.5,
+   "linea": [
+    3,
+    1,
+    6
+   ],
+   "caja": [
+    646,
+    428,
+    111,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "La",
+   "ocr": "La",
+   "conf": 97,
+   "linea": [
+    3,
+    1,
+    6
+   ],
+   "caja": [
+    775,
+    427,
+    39,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "formación",
+   "ocr": "formación",
+   "conf": 95.8,
+   "linea": [
+    3,
+    1,
+    6
+   ],
+   "caja": [
+    827,
+    426,
+    140,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 96.1,
+   "linea": [
+    3,
+    1,
+    6
+   ],
+   "caja": [
+    983,
+    425,
+    32,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "ozono",
+   "ocr": "ozono",
+   "conf": 96.7,
+   "linea": [
+    3,
+    1,
+    7
+   ],
+   "caja": [
+    128,
+    479,
+    79,
+    17
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "se",
+   "ocr": "se",
+   "conf": 96.7,
+   "linea": [
+    3,
+    1,
+    7
+   ],
+   "caja": [
+    220,
+    480,
+    27,
+    16
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "debe",
+   "ocr": "debe",
+   "conf": 96.6,
+   "linea": [
+    3,
+    1,
+    7
+   ],
+   "caja": [
+    260,
+    472,
+    64,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "aquí",
+   "ocr": "aquí",
+   "conf": 96,
+   "linea": [
+    3,
+    1,
+    7
+   ],
+   "caja": [
+    336,
+    472,
+    59,
+    31
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "á",
+   "ocr": "4",
+   "conf": 78.3,
+   "linea": [
+    3,
+    1,
+    7
+   ],
+   "caja": [
+    407,
+    471,
+    14,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": "usuario"
+  },
+  {
+   "texto": "la",
+   "ocr": "la",
+   "conf": 96.8,
+   "linea": [
+    3,
+    1,
+    7
+   ],
+   "caja": [
+    435,
+    471,
+    23,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "oxidación",
+   "ocr": "oxidación",
+   "conf": 96.3,
+   "linea": [
+    3,
+    1,
+    7
+   ],
+   "caja": [
+    474,
+    470,
+    132,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "lenta",
+   "ocr": "lenta",
+   "conf": 96.6,
+   "linea": [
+    3,
+    1,
+    7
+   ],
+   "caja": [
+    622,
+    469,
+    70,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "del",
+   "ocr": "del",
+   "conf": 96.9,
+   "linea": [
+    3,
+    1,
+    7
+   ],
+   "caja": [
+    708,
+    469,
+    41,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "fósforo",
+   "ocr": "fósforo",
+   "conf": 96.9,
+   "linea": [
+    3,
+    1,
+    7
+   ],
+   "caja": [
+    763,
+    468,
+    97,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "en",
+   "ocr": "en",
+   "conf": 94.7,
+   "linea": [
+    3,
+    1,
+    7
+   ],
+   "caja": [
+    876,
+    476,
+    33,
+    16
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "el",
+   "ocr": "el",
+   "conf": 94.7,
+   "linea": [
+    3,
+    1,
+    7
+   ],
+   "caja": [
+    925,
+    467,
+    23,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "aire",
+   "ocr": "aire",
+   "conf": 96.5,
+   "linea": [
+    3,
+    1,
+    7
+   ],
+   "caja": [
+    964,
+    467,
+    51,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "húmedo.",
+   "ocr": "húmedo.",
+   "conf": 78.1,
+   "linea": [
+    3,
+    1,
+    8
+   ],
+   "caja": [
+    126,
+    513,
+    118,
+    27
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "2°",
+   "ocr": "2°",
+   "conf": 93.8,
+   "linea": [
+    3,
+    2,
+    1
+   ],
+   "caja": [
+    176,
+    555,
+    31,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "Tratando",
+   "ocr": "Tratando",
+   "conf": 96.3,
+   "linea": [
+    3,
+    2,
+    1
+   ],
+   "caja": [
+    225,
+    555,
+    129,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "el",
+   "ocr": "el",
+   "conf": 96.9,
+   "linea": [
+    3,
+    2,
+    1
+   ],
+   "caja": [
+    367,
+    554,
+    24,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "bióxido",
+   "ocr": "bióxido",
+   "conf": 95.9,
+   "linea": [
+    3,
+    2,
+    1
+   ],
+   "caja": [
+    401,
+    554,
+    102,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 96.6,
+   "linea": [
+    3,
+    2,
+    1
+   ],
+   "caja": [
+    516,
+    554,
+    31,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "bario",
+   "ocr": "bario",
+   "conf": 92.7,
+   "linea": [
+    3,
+    2,
+    1
+   ],
+   "caja": [
+    558,
+    553,
+    72,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "ó",
+   "ocr": "ó",
+   "conf": 92.7,
+   "linea": [
+    3,
+    2,
+    1
+   ],
+   "caja": [
+    640,
+    554,
+    12,
+    22
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "el",
+   "ocr": "el",
+   "conf": 93.3,
+   "linea": [
+    3,
+    2,
+    1
+   ],
+   "caja": [
+    665,
+    552,
+    23,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "permanganato",
+   "ocr": "permanganato",
+   "conf": 92.7,
+   "linea": [
+    3,
+    2,
+    1
+   ],
+   "caja": [
+    696,
+    552,
+    199,
+    33
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 93.3,
+   "linea": [
+    3,
+    2,
+    1
+   ],
+   "caja": [
+    906,
+    551,
+    31,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "pota-",
+   "ocr": "pota-",
+   "conf": 91.5,
+   "linea": [
+    3,
+    2,
+    1
+   ],
+   "caja": [
+    946,
+    552,
+    69,
+    31
+   ],
+   "marca_auto": "naranja",
+   "marca_final": null
+  },
+  {
+   "texto": "tasa",
+   "ocr": "tasa",
+   "conf": 92.9,
+   "linea": [
+    3,
+    2,
+    2
+   ],
+   "caja": [
+    128,
+    599,
+    57,
+    24
+   ],
+   "marca_auto": "naranja",
+   "marca_final": null
+  },
+  {
+   "texto": "á",
+   "ocr": "á",
+   "conf": 92.9,
+   "linea": [
+    3,
+    2,
+    2
+   ],
+   "caja": [
+    196,
+    597,
+    16,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "una",
+   "ocr": "una",
+   "conf": 95.8,
+   "linea": [
+    3,
+    2,
+    2
+   ],
+   "caja": [
+    219,
+    606,
+    53,
+    16
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "temperatura",
+   "ocr": "temperatura",
+   "conf": 96.4,
+   "linea": [
+    3,
+    2,
+    2
+   ],
+   "caja": [
+    277,
+    590,
+    177,
+    39
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "menor",
+   "ocr": "menor",
+   "conf": 96.7,
+   "linea": [
+    3,
+    2,
+    2
+   ],
+   "caja": [
+    461,
+    605,
+    89,
+    16
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 96.6,
+   "linea": [
+    3,
+    2,
+    2
+   ],
+   "caja": [
+    559,
+    596,
+    31,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "75°,",
+   "ocr": "759,",
+   "conf": 90.6,
+   "linea": [
+    3,
+    2,
+    2
+   ],
+   "caja": [
+    600,
+    596,
+    54,
+    32
+   ],
+   "marca_auto": null,
+   "marca_final": "usuario"
+  },
+  {
+   "texto": "por",
+   "ocr": "por",
+   "conf": 96.9,
+   "linea": [
+    3,
+    2,
+    2
+   ],
+   "caja": [
+    663,
+    603,
+    48,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "el",
+   "ocr": "el",
+   "conf": 96.9,
+   "linea": [
+    3,
+    2,
+    2
+   ],
+   "caja": [
+    719,
+    594,
+    24,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "ácido",
+   "ocr": "ácido",
+   "conf": 97,
+   "linea": [
+    3,
+    2,
+    2
+   ],
+   "caja": [
+    752,
+    594,
+    72,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "sulfúrico",
+   "ocr": "sulfúrico",
+   "conf": 92.1,
+   "linea": [
+    3,
+    2,
+    2
+   ],
+   "caja": [
+    834,
+    593,
+    124,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "mo-",
+   "ocr": "mo-",
+   "conf": 92.1,
+   "linea": [
+    3,
+    2,
+    2
+   ],
+   "caja": [
+    964,
+    602,
+    52,
+    16
+   ],
+   "marca_auto": "naranja",
+   "marca_final": "naranja"
+  },
+  {
+   "texto": "nohidratado",
+   "ocr": "nohidratado",
+   "conf": 91.4,
+   "linea": [
+    4,
+    1,
+    1
+   ],
+   "caja": [
+    128,
+    638,
+    168,
+    27
+   ],
+   "marca_auto": "naranja",
+   "marca_final": "naranja"
+  },
+  {
+   "texto": "(",
+   "ocr": "(",
+   "conf": 69,
+   "linea": [
+    4,
+    1,
+    1
+   ],
+   "caja": [
+    308,
+    638,
+    10,
+    32
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "Honzeau).",
+   "ocr": "Honzeau).",
+   "conf": 41.3,
+   "linea": [
+    4,
+    1,
+    1
+   ],
+   "caja": [
+    323,
+    638,
+    146,
+    33
+   ],
+   "marca_auto": "roja",
+   "marca_final": "roja"
+  },
+  {
+   "texto": "3",
+   "ocr": "3",
+   "conf": 95.2,
+   "linea": [
+    4,
+    1,
+    2
+   ],
+   "caja": [
+    214,
+    709,
+    15,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "Ba",
+   "ocr": "Ba",
+   "conf": 94.6,
+   "linea": [
+    4,
+    1,
+    2
+   ],
+   "caja": [
+    241,
+    708,
+    40,
+    27
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "O²",
+   "ocr": "O?",
+   "conf": 95,
+   "linea": [
+    4,
+    1,
+    2
+   ],
+   "caja": [
+    293,
+    708,
+    35,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": "usuario"
+  },
+  {
+   "texto": "+",
+   "ocr": "+",
+   "conf": 95.4,
+   "linea": [
+    4,
+    1,
+    2
+   ],
+   "caja": [
+    342,
+    711,
+    25,
+    27
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "3",
+   "ocr": "3",
+   "conf": 87.2,
+   "linea": [
+    4,
+    1,
+    2
+   ],
+   "caja": [
+    382,
+    709,
+    15,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "SO³,",
+   "ocr": "SO*,",
+   "conf": 81.6,
+   "linea": [
+    4,
+    1,
+    2
+   ],
+   "caja": [
+    409,
+    708,
+    58,
+    32
+   ],
+   "marca_auto": null,
+   "marca_final": "usuario"
+  },
+  {
+   "texto": "HO=3",
+   "ocr": "HO=3",
+   "conf": 79,
+   "linea": [
+    4,
+    1,
+    2
+   ],
+   "caja": [
+    478,
+    708,
+    100,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "Ba",
+   "ocr": "Ba",
+   "conf": 96.1,
+   "linea": [
+    4,
+    1,
+    2
+   ],
+   "caja": [
+    590,
+    707,
+    40,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "O,",
+   "ocr": "O,",
+   "conf": 93.1,
+   "linea": [
+    4,
+    1,
+    2
+   ],
+   "caja": [
+    641,
+    707,
+    30,
+    32
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "S0?+3",
+   "ocr": "S0?+3",
+   "conf": 27.8,
+   "linea": [
+    4,
+    1,
+    2
+   ],
+   "caja": [
+    685,
+    706,
+    108,
+    29
+   ],
+   "marca_auto": null,
+   "marca_final": "usuario"
+  },
+  {
+   "texto": "HO+0³",
+   "ocr": "HO+0?",
+   "conf": 85.6,
+   "linea": [
+    4,
+    1,
+    2
+   ],
+   "caja": [
+    805,
+    705,
+    121,
+    30
+   ],
+   "marca_auto": null,
+   "marca_final": "usuario"
+  },
+  {
+   "texto": "4",
+   "ocr": "4",
+   "conf": 91.4,
+   "linea": [
+    4,
+    1,
+    3
+   ],
+   "caja": [
+    208,
+    771,
+    17,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "KO,",
+   "ocr": "KO,",
+   "conf": 91.4,
+   "linea": [
+    4,
+    1,
+    3
+   ],
+   "caja": [
+    235,
+    771,
+    58,
+    33
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "Mn²",
+   "ocr": "Mn?",
+   "conf": 92.8,
+   "linea": [
+    4,
+    1,
+    3
+   ],
+   "caja": [
+    306,
+    771,
+    58,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": "usuario"
+  },
+  {
+   "texto": "0⁷",
+   "ocr": "07",
+   "conf": 94.7,
+   "linea": [
+    4,
+    1,
+    3
+   ],
+   "caja": [
+    376,
+    770,
+    36,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": "usuario"
+  },
+  {
+   "texto": "+2",
+   "ocr": "+2",
+   "conf": 96.1,
+   "linea": [
+    4,
+    1,
+    3
+   ],
+   "caja": [
+    424,
+    770,
+    45,
+    30
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "SO”,",
+   "ocr": "SO”,",
+   "conf": 41.2,
+   "linea": [
+    4,
+    1,
+    3
+   ],
+   "caja": [
+    482,
+    770,
+    58,
+    33
+   ],
+   "marca_auto": "roja",
+   "marca_final": null
+  },
+  {
+   "texto": "HO+HO=2",
+   "ocr": "HO+HO=2",
+   "conf": 69.6,
+   "linea": [
+    4,
+    1,
+    3
+   ],
+   "caja": [
+    557,
+    768,
+    184,
+    30
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "KO,",
+   "ocr": "KO,",
+   "conf": 93.1,
+   "linea": [
+    4,
+    1,
+    3
+   ],
+   "caja": [
+    753,
+    768,
+    57,
+    33
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "MnO⁵+",
+   "ocr": "MnO0*+",
+   "conf": 13.8,
+   "linea": [
+    4,
+    1,
+    3
+   ],
+   "caja": [
+    822,
+    767,
+    116,
+    30
+   ],
+   "marca_auto": null,
+   "marca_final": "usuario"
+  },
+  {
+   "texto": "2",
+   "ocr": "2",
+   "conf": 93.6,
+   "linea": [
+    4,
+    1,
+    4
+   ],
+   "caja": [
+    257,
+    831,
+    16,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "KO,",
+   "ocr": "KO,",
+   "conf": 93.3,
+   "linea": [
+    4,
+    1,
+    4
+   ],
+   "caja": [
+    284,
+    830,
+    58,
+    33
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "SO³+Mn²O⁷,",
+   "ocr": "SO?4+Mn?07,",
+   "conf": 36.5,
+   "linea": [
+    4,
+    1,
+    4
+   ],
+   "caja": [
+    354,
+    830,
+    190,
+    31
+   ],
+   "marca_auto": null,
+   "marca_final": "usuario"
+  },
+  {
+   "texto": "HO+2",
+   "ocr": "HO+2",
+   "conf": 58.3,
+   "linea": [
+    4,
+    1,
+    4
+   ],
+   "caja": [
+    550,
+    830,
+    99,
+    29
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "Mn²O⁴,HO+0³",
+   "ocr": "Mn?0%,HO+0*",
+   "conf": 14.8,
+   "linea": [
+    4,
+    1,
+    4
+   ],
+   "caja": [
+    661,
+    828,
+    228,
+    34
+   ],
+   "marca_auto": null,
+   "marca_final": "usuario"
+  },
+  {
+   "texto": "3",
+   "ocr": "3",
+   "conf": 84.5,
+   "linea": [
+    6,
+    1,
+    1
+   ],
+   "caja": [
+    178,
+    900,
+    15,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "°—",
+   "ocr": "*—",
+   "conf": 68.6,
+   "linea": [
+    6,
+    1,
+    1
+   ],
+   "caja": [
+    201,
+    903,
+    44,
+    21
+   ],
+   "marca_auto": null,
+   "marca_final": "usuario"
+  },
+  {
+   "texto": "Mezclando",
+   "ocr": "Mezclando",
+   "conf": 92.7,
+   "linea": [
+    6,
+    1,
+    1
+   ],
+   "caja": [
+    251,
+    900,
+    149,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "en",
+   "ocr": "en",
+   "conf": 95.5,
+   "linea": [
+    6,
+    1,
+    1
+   ],
+   "caja": [
+    410,
+    909,
+    32,
+    16
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "un",
+   "ocr": "un",
+   "conf": 96.2,
+   "linea": [
+    6,
+    1,
+    1
+   ],
+   "caja": [
+    451,
+    909,
+    35,
+    16
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "mortero",
+   "ocr": "mortero",
+   "conf": 96.6,
+   "linea": [
+    6,
+    1,
+    1
+   ],
+   "caja": [
+    494,
+    902,
+    111,
+    23
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 96.9,
+   "linea": [
+    6,
+    1,
+    1
+   ],
+   "caja": [
+    615,
+    900,
+    32,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "porcelana",
+   "ocr": "porcelana",
+   "conf": 96.6,
+   "linea": [
+    6,
+    1,
+    1
+   ],
+   "caja": [
+    654,
+    900,
+    136,
+    32
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "ácido",
+   "ocr": "ácido",
+   "conf": 93.3,
+   "linea": [
+    6,
+    1,
+    1
+   ],
+   "caja": [
+    797,
+    899,
+    72,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "oxálico",
+   "ocr": "oxálico",
+   "conf": 92.1,
+   "linea": [
+    6,
+    1,
+    1
+   ],
+   "caja": [
+    878,
+    899,
+    98,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "en",
+   "ocr": "en",
+   "conf": 96.8,
+   "linea": [
+    6,
+    1,
+    1
+   ],
+   "caja": [
+    985,
+    909,
+    32,
+    16
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "polvo",
+   "ocr": "polvo",
+   "conf": 93.6,
+   "linea": [
+    6,
+    1,
+    2
+   ],
+   "caja": [
+    130,
+    941,
+    74,
+    33
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "con",
+   "ocr": "con",
+   "conf": 93.3,
+   "linea": [
+    6,
+    1,
+    2
+   ],
+   "caja": [
+    216,
+    950,
+    48,
+    17
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "permanganato",
+   "ocr": "permanganato",
+   "conf": 92.3,
+   "linea": [
+    6,
+    1,
+    2
+   ],
+   "caja": [
+    275,
+    943,
+    200,
+    31
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 97,
+   "linea": [
+    6,
+    1,
+    2
+   ],
+   "caja": [
+    485,
+    942,
+    31,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "potasa.",
+   "ocr": "potasa.",
+   "conf": 96.8,
+   "linea": [
+    6,
+    1,
+    2
+   ],
+   "caja": [
+    525,
+    942,
+    97,
+    32
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "Esta",
+   "ocr": "Esta",
+   "conf": 96.7,
+   "linea": [
+    6,
+    1,
+    2
+   ],
+   "caja": [
+    642,
+    941,
+    62,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "reacción",
+   "ocr": "reacción",
+   "conf": 97,
+   "linea": [
+    6,
+    1,
+    2
+   ],
+   "caja": [
+    712,
+    941,
+    117,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "está",
+   "ocr": "está",
+   "conf": 93.3,
+   "linea": [
+    6,
+    1,
+    2
+   ],
+   "caja": [
+    838,
+    941,
+    55,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "acompa-",
+   "ocr": "acompa-",
+   "conf": 93,
+   "linea": [
+    6,
+    1,
+    2
+   ],
+   "caja": [
+    903,
+    950,
+    114,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "ñada",
+   "ocr": "ñada",
+   "conf": 92.7,
+   "linea": [
+    6,
+    1,
+    3
+   ],
+   "caja": [
+    130,
+    982,
+    67,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 96.5,
+   "linea": [
+    6,
+    1,
+    3
+   ],
+   "caja": [
+    208,
+    982,
+    32,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "un",
+   "ocr": "un",
+   "conf": 96.7,
+   "linea": [
+    6,
+    1,
+    3
+   ],
+   "caja": [
+    251,
+    991,
+    36,
+    17
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "ligero",
+   "ocr": "ligero",
+   "conf": 96.8,
+   "linea": [
+    6,
+    1,
+    3
+   ],
+   "caja": [
+    298,
+    982,
+    79,
+    33
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "silbido",
+   "ocr": "silbido",
+   "conf": 94.6,
+   "linea": [
+    6,
+    1,
+    3
+   ],
+   "caja": [
+    389,
+    982,
+    92,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "y",
+   "ocr": "y",
+   "conf": 96.7,
+   "linea": [
+    6,
+    1,
+    3
+   ],
+   "caja": [
+    491,
+    991,
+    17,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "elevación",
+   "ocr": "elevación",
+   "conf": 96.8,
+   "linea": [
+    6,
+    1,
+    3
+   ],
+   "caja": [
+    521,
+    982,
+    128,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 97,
+   "linea": [
+    6,
+    1,
+    3
+   ],
+   "caja": [
+    661,
+    982,
+    32,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "temperatura.",
+   "ocr": "temperatura.",
+   "conf": 93.2,
+   "linea": [
+    6,
+    1,
+    3
+   ],
+   "caja": [
+    704,
+    984,
+    180,
+    31
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "(Zinno),",
+   "ocr": "(Zinno),",
+   "conf": 88.4,
+   "linea": [
+    6,
+    1,
+    3
+   ],
+   "caja": [
+    906,
+    982,
+    110,
+    33
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "4",
+   "ocr": "4",
+   "conf": 60.2,
+   "linea": [
+    6,
+    2,
+    1
+   ],
+   "caja": [
+    178,
+    1023,
+    17,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "°.—",
+   "ocr": "°.—",
+   "conf": 60.2,
+   "linea": [
+    6,
+    2,
+    1
+   ],
+   "caja": [
+    201,
+    1023,
+    44,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "Virtiendo",
+   "ocr": "Virtiendo",
+   "conf": 92.3,
+   "linea": [
+    6,
+    2,
+    1
+   ],
+   "caja": [
+    251,
+    1023,
+    135,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "en",
+   "ocr": "en",
+   "conf": 96.8,
+   "linea": [
+    6,
+    2,
+    1
+   ],
+   "caja": [
+    399,
+    1033,
+    33,
+    16
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "una",
+   "ocr": "una",
+   "conf": 96.5,
+   "linea": [
+    6,
+    2,
+    1
+   ],
+   "caja": [
+    443,
+    1033,
+    52,
+    17
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "solución",
+   "ocr": "solución",
+   "conf": 96.2,
+   "linea": [
+    6,
+    2,
+    1
+   ],
+   "caja": [
+    506,
+    1024,
+    113,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 96.7,
+   "linea": [
+    6,
+    2,
+    1
+   ],
+   "caja": [
+    631,
+    1024,
+    31,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "óxido",
+   "ocr": "óxido",
+   "conf": 96.9,
+   "linea": [
+    6,
+    2,
+    1
+   ],
+   "caja": [
+    675,
+    1024,
+    75,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 96.8,
+   "linea": [
+    6,
+    2,
+    1
+   ],
+   "caja": [
+    762,
+    1025,
+    31,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "cobalto",
+   "ocr": "cobalto",
+   "conf": 96.3,
+   "linea": [
+    6,
+    2,
+    1
+   ],
+   "caja": [
+    806,
+    1025,
+    99,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "una",
+   "ocr": "una",
+   "conf": 93.1,
+   "linea": [
+    6,
+    2,
+    1
+   ],
+   "caja": [
+    917,
+    1034,
+    51,
+    17
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "so-",
+   "ocr": "so-",
+   "conf": 92.5,
+   "linea": [
+    6,
+    2,
+    1
+   ],
+   "caja": [
+    980,
+    1033,
+    37,
+    17
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "lución",
+   "ocr": "lución",
+   "conf": 94.7,
+   "linea": [
+    6,
+    2,
+    2
+   ],
+   "caja": [
+    129,
+    1065,
+    85,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "concentrada",
+   "ocr": "concentrada",
+   "conf": 96.8,
+   "linea": [
+    6,
+    2,
+    2
+   ],
+   "caja": [
+    225,
+    1066,
+    171,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 96.9,
+   "linea": [
+    6,
+    2,
+    2
+   ],
+   "caja": [
+    406,
+    1066,
+    32,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "cloruro",
+   "ocr": "cloruro",
+   "conf": 96.1,
+   "linea": [
+    6,
+    2,
+    2
+   ],
+   "caja": [
+    449,
+    1066,
+    91,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 97,
+   "linea": [
+    6,
+    2,
+    2
+   ],
+   "caja": [
+    551,
+    1067,
+    27,
+    23
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "cal.",
+   "ocr": "cal.",
+   "conf": 89.1,
+   "linea": [
+    6,
+    2,
+    2
+   ],
+   "caja": [
+    588,
+    1066,
+    42,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "(Zinno).",
+   "ocr": "(Zinno).",
+   "conf": 89.1,
+   "linea": [
+    6,
+    2,
+    2
+   ],
+   "caja": [
+    649,
+    1060,
+    110,
+    39
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "o",
+   "ocr": "o",
+   "conf": 46.6,
+   "linea": [
+    6,
+    3,
+    1
+   ],
+   "caja": [
+    179,
+    1108,
+    15,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "*—",
+   "ocr": "*—",
+   "conf": 33.1,
+   "linea": [
+    6,
+    3,
+    1
+   ],
+   "caja": [
+    201,
+    1111,
+    45,
+    21
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "Haciendo",
+   "ocr": "Haciendo",
+   "conf": 96.1,
+   "linea": [
+    6,
+    3,
+    1
+   ],
+   "caja": [
+    252,
+    1108,
+    133,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "pasar",
+   "ocr": "pasar",
+   "conf": 96.6,
+   "linea": [
+    6,
+    3,
+    1
+   ],
+   "caja": [
+    396,
+    1117,
+    76,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "una",
+   "ocr": "una",
+   "conf": 95.7,
+   "linea": [
+    6,
+    3,
+    1
+   ],
+   "caja": [
+    483,
+    1117,
+    52,
+    16
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "corriente",
+   "ocr": "corriente",
+   "conf": 96.8,
+   "linea": [
+    6,
+    3,
+    1
+   ],
+   "caja": [
+    546,
+    1108,
+    125,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 96.9,
+   "linea": [
+    6,
+    3,
+    1
+   ],
+   "caja": [
+    683,
+    1108,
+    31,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "oxígeno",
+   "ocr": "oxígeno",
+   "conf": 96.2,
+   "linea": [
+    6,
+    3,
+    1
+   ],
+   "caja": [
+    731,
+    1108,
+    109,
+    33
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "en",
+   "ocr": "en",
+   "conf": 95.8,
+   "linea": [
+    6,
+    3,
+    1
+   ],
+   "caja": [
+    857,
+    1117,
+    32,
+    17
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "un",
+   "ocr": "un",
+   "conf": 95.8,
+   "linea": [
+    6,
+    3,
+    1
+   ],
+   "caja": [
+    904,
+    1117,
+    36,
+    16
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "tubo",
+   "ocr": "tubo",
+   "conf": 96.6,
+   "linea": [
+    6,
+    3,
+    1
+   ],
+   "caja": [
+    955,
+    1109,
+    62,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 97,
+   "linea": [
+    6,
+    3,
+    2
+   ],
+   "caja": [
+    131,
+    1149,
+    32,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "porcelana",
+   "ocr": "porcelana",
+   "conf": 96.5,
+   "linea": [
+    6,
+    3,
+    2
+   ],
+   "caja": [
+    174,
+    1150,
+    135,
+    32
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "calentado",
+   "ocr": "calentado",
+   "conf": 96.7,
+   "linea": [
+    6,
+    3,
+    2
+   ],
+   "caja": [
+    320,
+    1150,
+    133,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "casi",
+   "ocr": "casi",
+   "conf": 92.9,
+   "linea": [
+    6,
+    3,
+    2
+   ],
+   "caja": [
+    466,
+    1151,
+    52,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "á",
+   "ocr": "á",
+   "conf": 92.9,
+   "linea": [
+    6,
+    3,
+    2
+   ],
+   "caja": [
+    530,
+    1152,
+    15,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "1,400°",
+   "ocr": "1,4009",
+   "conf": 88.4,
+   "linea": [
+    6,
+    3,
+    2
+   ],
+   "caja": [
+    557,
+    1152,
+    72,
+    31
+   ],
+   "marca_auto": null,
+   "marca_final": "usuario"
+  },
+  {
+   "texto": "en",
+   "ocr": "en",
+   "conf": 96.6,
+   "linea": [
+    6,
+    3,
+    2
+   ],
+   "caja": [
+    663,
+    1160,
+    32,
+    17
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "el",
+   "ocr": "el",
+   "conf": 96.9,
+   "linea": [
+    6,
+    3,
+    2
+   ],
+   "caja": [
+    707,
+    1152,
+    23,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "interior",
+   "ocr": "interior",
+   "conf": 96.4,
+   "linea": [
+    6,
+    3,
+    2
+   ],
+   "caja": [
+    741,
+    1151,
+    106,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "del",
+   "ocr": "del",
+   "conf": 96.8,
+   "linea": [
+    6,
+    3,
+    2
+   ],
+   "caja": [
+    859,
+    1152,
+    41,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "cual",
+   "ocr": "cual",
+   "conf": 93.2,
+   "linea": [
+    6,
+    3,
+    2
+   ],
+   "caja": [
+    912,
+    1152,
+    57,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "es-",
+   "ocr": "es-",
+   "conf": 92.2,
+   "linea": [
+    6,
+    3,
+    2
+   ],
+   "caja": [
+    980,
+    1160,
+    38,
+    17
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "tá",
+   "ocr": "tá",
+   "conf": 97,
+   "linea": [
+    6,
+    3,
+    3
+   ],
+   "caja": [
+    131,
+    1191,
+    27,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "otro",
+   "ocr": "otro",
+   "conf": 95,
+   "linea": [
+    6,
+    3,
+    3
+   ],
+   "caja": [
+    168,
+    1193,
+    56,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "tubo",
+   "ocr": "tubo",
+   "conf": 96.5,
+   "linea": [
+    6,
+    3,
+    3
+   ],
+   "caja": [
+    236,
+    1192,
+    62,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 97,
+   "linea": [
+    6,
+    3,
+    3
+   ],
+   "caja": [
+    311,
+    1192,
+    31,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "plata",
+   "ocr": "plata",
+   "conf": 96.8,
+   "linea": [
+    6,
+    3,
+    3
+   ],
+   "caja": [
+    353,
+    1192,
+    70,
+    33
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 96.8,
+   "linea": [
+    6,
+    3,
+    3
+   ],
+   "caja": [
+    435,
+    1193,
+    31,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "pequeño",
+   "ocr": "pequeño",
+   "conf": 96.7,
+   "linea": [
+    6,
+    3,
+    3
+   ],
+   "caja": [
+    477,
+    1197,
+    118,
+    34
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "diámetro",
+   "ocr": "diámetro",
+   "conf": 96.4,
+   "linea": [
+    6,
+    3,
+    3
+   ],
+   "caja": [
+    607,
+    1194,
+    123,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "que",
+   "ocr": "que",
+   "conf": 97,
+   "linea": [
+    6,
+    3,
+    3
+   ],
+   "caja": [
+    743,
+    1202,
+    49,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "debe",
+   "ocr": "debe",
+   "conf": 93.3,
+   "linea": [
+    6,
+    3,
+    3
+   ],
+   "caja": [
+    802,
+    1194,
+    64,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "mantener-",
+   "ocr": "mantener-",
+   "conf": 89.8,
+   "linea": [
+    6,
+    3,
+    3
+   ],
+   "caja": [
+    874,
+    1195,
+    144,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "se",
+   "ocr": "se",
+   "conf": 92,
+   "linea": [
+    6,
+    3,
+    4
+   ],
+   "caja": [
+    132,
+    1242,
+    29,
+    17
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "á",
+   "ocr": "á",
+   "conf": 92.3,
+   "linea": [
+    6,
+    3,
+    4
+   ],
+   "caja": [
+    171,
+    1234,
+    16,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "baja",
+   "ocr": "baja",
+   "conf": 96.2,
+   "linea": [
+    6,
+    3,
+    4
+   ],
+   "caja": [
+    197,
+    1234,
+    61,
+    33
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "temperatura",
+   "ocr": "temperatura",
+   "conf": 95.9,
+   "linea": [
+    6,
+    3,
+    4
+   ],
+   "caja": [
+    269,
+    1235,
+    174,
+    32
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "por",
+   "ocr": "por",
+   "conf": 96.5,
+   "linea": [
+    6,
+    3,
+    4
+   ],
+   "caja": [
+    453,
+    1243,
+    47,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "una",
+   "ocr": "una",
+   "conf": 96.8,
+   "linea": [
+    6,
+    3,
+    4
+   ],
+   "caja": [
+    511,
+    1243,
+    52,
+    17
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "corriente",
+   "ocr": "corriente",
+   "conf": 96.3,
+   "linea": [
+    6,
+    3,
+    4
+   ],
+   "caja": [
+    574,
+    1235,
+    126,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 96.9,
+   "linea": [
+    6,
+    3,
+    4
+   ],
+   "caja": [
+    711,
+    1236,
+    32,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "agua",
+   "ocr": "agua",
+   "conf": 96.8,
+   "linea": [
+    6,
+    3,
+    4
+   ],
+   "caja": [
+    759,
+    1244,
+    66,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "fría",
+   "ocr": "fría",
+   "conf": 92.9,
+   "linea": [
+    6,
+    3,
+    4
+   ],
+   "caja": [
+    839,
+    1235,
+    50,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "(Troost",
+   "ocr": "(Troost",
+   "conf": 87.7,
+   "linea": [
+    6,
+    3,
+    4
+   ],
+   "caja": [
+    915,
+    1235,
+    104,
+    32
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "y",
+   "ocr": "y",
+   "conf": 93.3,
+   "linea": [
+    6,
+    3,
+    5
+   ],
+   "caja": [
+    132,
+    1284,
+    18,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "Hautefeuille).",
+   "ocr": "Hautefeuille).",
+   "conf": 71.3,
+   "linea": [
+    6,
+    3,
+    5
+   ],
+   "caja": [
+    169,
+    1275,
+    184,
+    33
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "Propiedades",
+   "ocr": "Propiedades",
+   "conf": 96.2,
+   "linea": [
+    6,
+    4,
+    1
+   ],
+   "caja": [
+    178,
+    1317,
+    151,
+    37
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "físicas.",
+   "ocr": "físicas.",
+   "conf": 75.8,
+   "linea": [
+    6,
+    4,
+    1
+   ],
+   "caja": [
+    344,
+    1317,
+    100,
+    37
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "—",
+   "ocr": "—",
+   "conf": 75.8,
+   "linea": [
+    6,
+    4,
+    1
+   ],
+   "caja": [
+    453,
+    1332,
+    13,
+    4
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "El",
+   "ocr": "El",
+   "conf": 96.1,
+   "linea": [
+    6,
+    4,
+    1
+   ],
+   "caja": [
+    481,
+    1319,
+    26,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "ozono",
+   "ocr": "ozono",
+   "conf": 95.8,
+   "linea": [
+    6,
+    4,
+    1
+   ],
+   "caja": [
+    518,
+    1327,
+    80,
+    17
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "posee",
+   "ocr": "posee",
+   "conf": 95.9,
+   "linea": [
+    6,
+    4,
+    1
+   ],
+   "caja": [
+    609,
+    1324,
+    78,
+    28
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "un",
+   "ocr": "un",
+   "conf": 93.3,
+   "linea": [
+    6,
+    4,
+    1
+   ],
+   "caja": [
+    697,
+    1329,
+    37,
+    16
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "Olor",
+   "ocr": "elor",
+   "conf": 91.5,
+   "linea": [
+    6,
+    4,
+    1
+   ],
+   "caja": [
+    745,
+    1319,
+    54,
+    26
+   ],
+   "marca_auto": "naranja",
+   "marca_final": "naranja"
+  },
+  {
+   "texto": "muy",
+   "ocr": "muy",
+   "conf": 93.3,
+   "linea": [
+    6,
+    4,
+    1
+   ],
+   "caja": [
+    809,
+    1328,
+    62,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "penetran-",
+   "ocr": "penetran-",
+   "conf": 92.3,
+   "linea": [
+    6,
+    4,
+    1
+   ],
+   "caja": [
+    885,
+    1321,
+    133,
+    31
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "te",
+   "ocr": "te",
+   "conf": 96.6,
+   "linea": [
+    6,
+    4,
+    2
+   ],
+   "caja": [
+    131,
+    1361,
+    27,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "algo",
+   "ocr": "algo",
+   "conf": 95.8,
+   "linea": [
+    6,
+    4,
+    2
+   ],
+   "caja": [
+    169,
+    1359,
+    57,
+    33
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "parecido",
+   "ocr": "parecido",
+   "conf": 96.9,
+   "linea": [
+    6,
+    4,
+    2
+   ],
+   "caja": [
+    240,
+    1360,
+    118,
+    32
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "al",
+   "ocr": "al",
+   "conf": 96.7,
+   "linea": [
+    6,
+    4,
+    2
+   ],
+   "caja": [
+    375,
+    1360,
+    23,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "del",
+   "ocr": "del",
+   "conf": 96.9,
+   "linea": [
+    6,
+    4,
+    2
+   ],
+   "caja": [
+    414,
+    1361,
+    41,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "cangrejo",
+   "ocr": "cangrejo",
+   "conf": 96,
+   "linea": [
+    6,
+    4,
+    2
+   ],
+   "caja": [
+    470,
+    1362,
+    120,
+    32
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 96.5,
+   "linea": [
+    6,
+    4,
+    2
+   ],
+   "caja": [
+    602,
+    1362,
+    31,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "mar;",
+   "ocr": "mar;",
+   "conf": 96.8,
+   "linea": [
+    6,
+    4,
+    2
+   ],
+   "caja": [
+    644,
+    1370,
+    69,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "se",
+   "ocr": "se",
+   "conf": 96.5,
+   "linea": [
+    6,
+    4,
+    2
+   ],
+   "caja": [
+    729,
+    1370,
+    29,
+    17
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "debe",
+   "ocr": "debe",
+   "conf": 96.9,
+   "linea": [
+    6,
+    4,
+    2
+   ],
+   "caja": [
+    770,
+    1362,
+    65,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "respirar",
+   "ocr": "respirar",
+   "conf": 96.8,
+   "linea": [
+    6,
+    4,
+    2
+   ],
+   "caja": [
+    846,
+    1362,
+    110,
+    32
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "con",
+   "ocr": "con",
+   "conf": 97,
+   "linea": [
+    6,
+    4,
+    2
+   ],
+   "caja": [
+    970,
+    1371,
+    48,
+    17
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "precaución,",
+   "ocr": "precaución,",
+   "conf": 96.4,
+   "linea": [
+    6,
+    4,
+    3
+   ],
+   "caja": [
+    131,
+    1401,
+    160,
+    34
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "porque",
+   "ocr": "porque",
+   "conf": 96.6,
+   "linea": [
+    6,
+    4,
+    3
+   ],
+   "caja": [
+    308,
+    1411,
+    96,
+    23
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "determina",
+   "ocr": "determina",
+   "conf": 96.5,
+   "linea": [
+    6,
+    4,
+    3
+   ],
+   "caja": [
+    420,
+    1403,
+    140,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "la",
+   "ocr": "la",
+   "conf": 97,
+   "linea": [
+    6,
+    4,
+    3
+   ],
+   "caja": [
+    577,
+    1403,
+    25,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "inflamación",
+   "ocr": "inflamación",
+   "conf": 96.3,
+   "linea": [
+    6,
+    4,
+    3
+   ],
+   "caja": [
+    616,
+    1402,
+    160,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 96.8,
+   "linea": [
+    6,
+    4,
+    3
+   ],
+   "caja": [
+    792,
+    1403,
+    32,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "las",
+   "ocr": "las",
+   "conf": 96.8,
+   "linea": [
+    6,
+    4,
+    3
+   ],
+   "caja": [
+    838,
+    1403,
+    38,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "mucosas.",
+   "ocr": "mucosas.",
+   "conf": 95.9,
+   "linea": [
+    6,
+    4,
+    3
+   ],
+   "caja": [
+    892,
+    1412,
+    125,
+    17
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "Su",
+   "ocr": "Su",
+   "conf": 96.1,
+   "linea": [
+    6,
+    4,
+    4
+   ],
+   "caja": [
+    130,
+    1444,
+    39,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "sabor",
+   "ocr": "sabor",
+   "conf": 96.2,
+   "linea": [
+    6,
+    4,
+    4
+   ],
+   "caja": [
+    183,
+    1445,
+    76,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "es",
+   "ocr": "es",
+   "conf": 96.2,
+   "linea": [
+    6,
+    4,
+    4
+   ],
+   "caja": [
+    275,
+    1453,
+    27,
+    17
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "también",
+   "ocr": "también",
+   "conf": 96.6,
+   "linea": [
+    6,
+    4,
+    4
+   ],
+   "caja": [
+    318,
+    1446,
+    111,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "algo",
+   "ocr": "algo",
+   "conf": 96.8,
+   "linea": [
+    6,
+    4,
+    4
+   ],
+   "caja": [
+    445,
+    1446,
+    56,
+    31
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "semejante",
+   "ocr": "semejante",
+   "conf": 96.5,
+   "linea": [
+    6,
+    4,
+    4
+   ],
+   "caja": [
+    518,
+    1445,
+    141,
+    33
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "al",
+   "ocr": "al",
+   "conf": 96.5,
+   "linea": [
+    6,
+    4,
+    4
+   ],
+   "caja": [
+    675,
+    1445,
+    24,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "del",
+   "ocr": "del",
+   "conf": 96.8,
+   "linea": [
+    6,
+    4,
+    4
+   ],
+   "caja": [
+    714,
+    1445,
+    42,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "cangrejo",
+   "ocr": "cangrejo",
+   "conf": 96.5,
+   "linea": [
+    6,
+    4,
+    4
+   ],
+   "caja": [
+    771,
+    1445,
+    120,
+    33
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 96.6,
+   "linea": [
+    6,
+    4,
+    4
+   ],
+   "caja": [
+    907,
+    1446,
+    32,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "mar.",
+   "ocr": "mar.",
+   "conf": 96.3,
+   "linea": [
+    6,
+    4,
+    4
+   ],
+   "caja": [
+    954,
+    1455,
+    62,
+    16
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "Soret",
+   "ocr": "Soret",
+   "conf": 88.8,
+   "linea": [
+    6,
+    4,
+    5
+   ],
+   "caja": [
+    132,
+    1485,
+    75,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "ha",
+   "ocr": "ha",
+   "conf": 96.9,
+   "linea": [
+    6,
+    4,
+    5
+   ],
+   "caja": [
+    218,
+    1486,
+    34,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "deducido",
+   "ocr": "deducido",
+   "conf": 96.8,
+   "linea": [
+    6,
+    4,
+    5
+   ],
+   "caja": [
+    263,
+    1487,
+    124,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 96.9,
+   "linea": [
+    6,
+    4,
+    5
+   ],
+   "caja": [
+    400,
+    1487,
+    31,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "todos",
+   "ocr": "todos",
+   "conf": 96.7,
+   "linea": [
+    6,
+    4,
+    5
+   ],
+   "caja": [
+    442,
+    1487,
+    75,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "los",
+   "ocr": "los",
+   "conf": 96.5,
+   "linea": [
+    6,
+    4,
+    5
+   ],
+   "caja": [
+    528,
+    1486,
+    38,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "experimentos",
+   "ocr": "experimentos",
+   "conf": 96.8,
+   "linea": [
+    6,
+    4,
+    5
+   ],
+   "caja": [
+    579,
+    1486,
+    188,
+    33
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "que",
+   "ocr": "que",
+   "conf": 97,
+   "linea": [
+    6,
+    4,
+    5
+   ],
+   "caja": [
+    776,
+    1495,
+    50,
+    23
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "ha",
+   "ocr": "ha",
+   "conf": 96.2,
+   "linea": [
+    6,
+    4,
+    5
+   ],
+   "caja": [
+    835,
+    1486,
+    34,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "hecho",
+   "ocr": "hecho",
+   "conf": 97,
+   "linea": [
+    6,
+    4,
+    5
+   ],
+   "caja": [
+    877,
+    1486,
+    82,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "con",
+   "ocr": "con",
+   "conf": 96.5,
+   "linea": [
+    6,
+    4,
+    5
+   ],
+   "caja": [
+    969,
+    1495,
+    49,
+    17
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "objeto",
+   "ocr": "objeto",
+   "conf": 96.7,
+   "linea": [
+    6,
+    4,
+    6
+   ],
+   "caja": [
+    132,
+    1526,
+    86,
+    32
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 93.3,
+   "linea": [
+    6,
+    4,
+    6
+   ],
+   "caja": [
+    228,
+    1528,
+    33,
+    27
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "determinarle",
+   "ocr": "determinarle",
+   "conf": 92.3,
+   "linea": [
+    6,
+    4,
+    6
+   ],
+   "caja": [
+    273,
+    1528,
+    178,
+    25
+   ],
+   "marca_auto": "naranja",
+   "marca_final": null
+  },
+  {
+   "texto": "su",
+   "ocr": "su",
+   "conf": 96.6,
+   "linea": [
+    6,
+    4,
+    6
+   ],
+   "caja": [
+    461,
+    1537,
+    32,
+    16
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "densidad,",
+   "ocr": "densidad,",
+   "conf": 96.4,
+   "linea": [
+    6,
+    4,
+    6
+   ],
+   "caja": [
+    502,
+    1529,
+    130,
+    32
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "que",
+   "ocr": "que",
+   "conf": 96.9,
+   "linea": [
+    6,
+    4,
+    6
+   ],
+   "caja": [
+    645,
+    1537,
+    50,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "cuando",
+   "ocr": "cuando",
+   "conf": 96.2,
+   "linea": [
+    6,
+    4,
+    6
+   ],
+   "caja": [
+    707,
+    1528,
+    99,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "se",
+   "ocr": "se",
+   "conf": 96.9,
+   "linea": [
+    6,
+    4,
+    6
+   ],
+   "caja": [
+    819,
+    1537,
+    27,
+    16
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "trata",
+   "ocr": "trata",
+   "conf": 96.8,
+   "linea": [
+    6,
+    4,
+    6
+   ],
+   "caja": [
+    858,
+    1530,
+    67,
+    23
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "por",
+   "ocr": "por",
+   "conf": 96.9,
+   "linea": [
+    6,
+    4,
+    6
+   ],
+   "caja": [
+    936,
+    1537,
+    46,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "la",
+   "ocr": "la",
+   "conf": 96.7,
+   "linea": [
+    6,
+    4,
+    6
+   ],
+   "caja": [
+    992,
+    1529,
+    25,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "esencia",
+   "ocr": "esencia",
+   "conf": 96.7,
+   "linea": [
+    6,
+    4,
+    7
+   ],
+   "caja": [
+    132,
+    1568,
+    103,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 93.3,
+   "linea": [
+    6,
+    4,
+    7
+   ],
+   "caja": [
+    246,
+    1569,
+    31,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "trementina",
+   "ocr": "trementina",
+   "conf": 92.7,
+   "linea": [
+    6,
+    4,
+    7
+   ],
+   "caja": [
+    289,
+    1570,
+    155,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "ó",
+   "ocr": "ó",
+   "conf": 91.8,
+   "linea": [
+    6,
+    4,
+    7
+   ],
+   "caja": [
+    455,
+    1571,
+    14,
+    22
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 97,
+   "linea": [
+    6,
+    4,
+    7
+   ],
+   "caja": [
+    481,
+    1570,
+    31,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "canela,",
+   "ocr": "canela,",
+   "conf": 96.2,
+   "linea": [
+    6,
+    4,
+    7
+   ],
+   "caja": [
+    528,
+    1570,
+    95,
+    31
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "la",
+   "ocr": "la",
+   "conf": 92.9,
+   "linea": [
+    6,
+    4,
+    7
+   ],
+   "caja": [
+    638,
+    1570,
+    25,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "diminución",
+   "ocr": "diminución",
+   "conf": 90.8,
+   "linea": [
+    6,
+    4,
+    7
+   ],
+   "caja": [
+    679,
+    1569,
+    156,
+    26
+   ],
+   "marca_auto": "naranja",
+   "marca_final": null
+  },
+  {
+   "texto": "de",
+   "ocr": "de",
+   "conf": 97,
+   "linea": [
+    6,
+    4,
+    7
+   ],
+   "caja": [
+    850,
+    1570,
+    32,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "volumen",
+   "ocr": "volumen",
+   "conf": 96.1,
+   "linea": [
+    6,
+    4,
+    7
+   ],
+   "caja": [
+    898,
+    1570,
+    119,
+    27
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "que",
+   "ocr": "que",
+   "conf": 94.3,
+   "linea": [
+    6,
+    4,
+    8
+   ],
+   "caja": [
+    132,
+    1616,
+    50,
+    28
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "experimenta",
+   "ocr": "experimenta",
+   "conf": 96.5,
+   "linea": [
+    6,
+    4,
+    8
+   ],
+   "caja": [
+    194,
+    1613,
+    174,
+    33
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "es",
+   "ocr": "es",
+   "conf": 96.5,
+   "linea": [
+    6,
+    4,
+    8
+   ],
+   "caja": [
+    380,
+    1622,
+    27,
+    17
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "el",
+   "ocr": "el",
+   "conf": 96.8,
+   "linea": [
+    6,
+    4,
+    8
+   ],
+   "caja": [
+    420,
+    1613,
+    22,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "doble",
+   "ocr": "doble",
+   "conf": 96.9,
+   "linea": [
+    6,
+    4,
+    8
+   ],
+   "caja": [
+    455,
+    1613,
+    73,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "del",
+   "ocr": "del",
+   "conf": 96.8,
+   "linea": [
+    6,
+    4,
+    8
+   ],
+   "caja": [
+    541,
+    1613,
+    41,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "que",
+   "ocr": "que",
+   "conf": 97,
+   "linea": [
+    6,
+    4,
+    8
+   ],
+   "caja": [
+    593,
+    1622,
+    50,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "se",
+   "ocr": "se",
+   "conf": 96.6,
+   "linea": [
+    6,
+    4,
+    8
+   ],
+   "caja": [
+    658,
+    1622,
+    29,
+    17
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "le",
+   "ocr": "le",
+   "conf": 96.8,
+   "linea": [
+    6,
+    4,
+    8
+   ],
+   "caja": [
+    701,
+    1612,
+    24,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "hace",
+   "ocr": "hace",
+   "conf": 97,
+   "linea": [
+    6,
+    4,
+    8
+   ],
+   "caja": [
+    740,
+    1612,
+    65,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "aumentar",
+   "ocr": "aumentar",
+   "conf": 93.3,
+   "linea": [
+    6,
+    4,
+    8
+   ],
+   "caja": [
+    821,
+    1614,
+    134,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "tra-",
+   "ocr": "tra-",
+   "conf": 92.9,
+   "linea": [
+    6,
+    4,
+    8
+   ],
+   "caja": [
+    967,
+    1615,
+    49,
+    23
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "tando",
+   "ocr": "tando",
+   "conf": 96.9,
+   "linea": [
+    6,
+    4,
+    9
+   ],
+   "caja": [
+    132,
+    1655,
+    78,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "ese",
+   "ocr": "ese",
+   "conf": 96.3,
+   "linea": [
+    6,
+    4,
+    9
+   ],
+   "caja": [
+    222,
+    1663,
+    43,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "gas",
+   "ocr": "gas",
+   "conf": 96.7,
+   "linea": [
+    6,
+    4,
+    9
+   ],
+   "caja": [
+    277,
+    1664,
+    46,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "por",
+   "ocr": "por",
+   "conf": 96.3,
+   "linea": [
+    6,
+    4,
+    9
+   ],
+   "caja": [
+    333,
+    1664,
+    48,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "el",
+   "ocr": "el",
+   "conf": 96.4,
+   "linea": [
+    6,
+    4,
+    9
+   ],
+   "caja": [
+    391,
+    1656,
+    25,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "calor.",
+   "ocr": "calor.",
+   "conf": 96.5,
+   "linea": [
+    6,
+    4,
+    9
+   ],
+   "caja": [
+    427,
+    1655,
+    74,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "De",
+   "ocr": "De",
+   "conf": 96.5,
+   "linea": [
+    6,
+    4,
+    9
+   ],
+   "caja": [
+    520,
+    1655,
+    40,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "esto",
+   "ocr": "esto",
+   "conf": 96.5,
+   "linea": [
+    6,
+    4,
+    9
+   ],
+   "caja": [
+    572,
+    1657,
+    55,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "dedujo",
+   "ocr": "dedujo",
+   "conf": 96.9,
+   "linea": [
+    6,
+    4,
+    9
+   ],
+   "caja": [
+    640,
+    1655,
+    95,
+    33
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "que",
+   "ocr": "que",
+   "conf": 96.5,
+   "linea": [
+    6,
+    4,
+    9
+   ],
+   "caja": [
+    746,
+    1663,
+    50,
+    24
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "la",
+   "ocr": "la",
+   "conf": 96.5,
+   "linea": [
+    6,
+    4,
+    9
+   ],
+   "caja": [
+    807,
+    1655,
+    26,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "densidad",
+   "ocr": "densidad",
+   "conf": 96.8,
+   "linea": [
+    6,
+    4,
+    9
+   ],
+   "caja": [
+    844,
+    1654,
+    123,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "del",
+   "ocr": "del",
+   "conf": 96.9,
+   "linea": [
+    6,
+    4,
+    9
+   ],
+   "caja": [
+    976,
+    1654,
+    40,
+    25
+   ],
+   "marca_auto": null,
+   "marca_final": null
+  },
+  {
+   "texto": "",
+   "ocr": "Lo",
+   "conf": 41.6,
+   "linea": [
+    8,
+    1,
+    1
+   ],
+   "caja": [
+    160,
+    1275,
+    5,
+    26
+   ],
+   "marca_auto": null,
+   "marca_final": "usuario"
+  },
+  {
+   "texto": "",
+   "ocr": "h",
+   "conf": 49,
+   "linea": [
+    8,
+    1,
+    1
+   ],
+   "caja": [
+    158,
+    1273,
+    10,
+    5
+   ],
+   "marca_auto": null,
+   "marca_final": "usuario"
+  }
+ ]
+}
